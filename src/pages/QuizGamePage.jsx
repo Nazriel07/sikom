@@ -8,7 +8,6 @@ import {
   Flame,
   Heart,
   RotateCcw,
-  SkipForward,
   Trophy,
   XCircle,
 } from 'lucide-react';
@@ -181,10 +180,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
     }
   };
 
-  const advanceQuestion = (skipResetStreak = false) => {
-    if (skipResetStreak) {
-      setStreak(0);
-    }
+  const advanceQuestion = () => {
     if (lives <= 0 || index + 1 >= totalQuestions) {
       setFinished(true);
       return;
@@ -194,14 +190,6 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
     setIsChecked(false);
     setTimedOut(false);
     setTimeLeft(QUESTION_SECONDS);
-  };
-
-  const handleSkip = () => {
-    if (isChecked) {
-      advanceQuestion(false);
-      return;
-    }
-    advanceQuestion(true);
   };
 
   const handleRestart = () => {
@@ -226,7 +214,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
             Evaluasi Interaktif &bull; Sistem Komputer
           </span>
           <h1 className="text-xl font-extrabold text-[#18191D] sm:text-2xl">
-            Mode Game &amp; Kuis Interaktif
+            Game dan Kuis
           </h1>
         </div>
         <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
@@ -493,7 +481,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
               </div>
               <ActionButton
                 variant="peach"
-                onClick={() => advanceQuestion(false)}
+                onClick={advanceQuestion}
                 className="w-full shrink-0 py-2.5 text-xs sm:w-auto"
               >
                 {lives <= 0 || index + 1 >= totalQuestions ? 'Lihat Hasil →' : 'Soal Berikutnya →'}
@@ -505,19 +493,14 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
             <p className="text-xs font-medium text-[#5F6472]">
               Pilih opsi A–D lalu tekan Cek Jawaban untuk memeriksa diagnosis dan klaim +{POINTS_PER_CORRECT} XP.
             </p>
-            <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
-              <ActionButton variant="outline" onClick={handleSkip} className="w-full text-xs sm:w-auto">
-                <SkipForward className="h-4 w-4" /> Lewati Soal
-              </ActionButton>
-              <ActionButton
-                variant="dark"
-                onClick={handleCheckAnswer}
-                disabled={selectedOption === null || isChecked}
-                className="w-full px-5 text-xs sm:w-auto sm:px-6"
-              >
-                <Check className="h-4 w-4" /> Cek Jawaban
-              </ActionButton>
-            </div>
+            <ActionButton
+              variant="dark"
+              onClick={handleCheckAnswer}
+              disabled={selectedOption === null || isChecked}
+              className="w-full px-6 text-xs sm:w-auto"
+            >
+              <Check className="h-4 w-4" /> Cek Jawaban
+            </ActionButton>
           </section>
         </>
       )}

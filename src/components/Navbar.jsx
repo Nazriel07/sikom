@@ -1,4 +1,4 @@
-import { Cpu, Zap } from 'lucide-react';
+import { Zap } from 'lucide-react';
 import ActionButton from './ActionButton';
 
 const NAV_ITEMS = [
@@ -17,8 +17,12 @@ export default function Navbar({ activeTab, onSelectTab, xp, onStartLearning }) 
           onClick={() => onSelectTab('beranda')}
           className="flex items-center gap-2.5 text-left transition-opacity hover:opacity-90 sm:gap-3"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#7D78E8] text-white shadow-md shadow-[#7D78E8]/25 sm:h-10 sm:w-10">
-            <Cpu className="h-4 w-4 sm:h-5 sm:w-5" />
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6F6F9] shadow-md shadow-black/20 sm:h-10 sm:w-10">
+            <img
+              src="/logo-siskom.jpg"
+              alt="Logo SISKOM"
+              className="h-full w-full scale-125 object-cover"
+            />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-base font-extrabold tracking-tight text-white sm:text-lg">

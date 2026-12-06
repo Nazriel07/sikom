@@ -120,7 +120,7 @@ export default function SimulationPage({
       setFeedback({
         type: 'info',
         title: `Slot ${target?.slotLabel}`,
-        message: `Pilih atau seret komponen ${target?.name} dari panel kiri ke slot ini.`,
+        message: `Pilih atau seret komponen ${target?.name} dari daftar komponen ke slot ini.`,
       });
     }
   };
@@ -159,46 +159,48 @@ export default function SimulationPage({
   };
 
   return (
-    <div className="mx-auto flex max-w-[1360px] flex-col gap-5 px-5 py-6 sm:px-8 lg:px-12 lg:py-7">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-4 sm:gap-5 sm:px-6 sm:py-6 lg:px-12 lg:py-7">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div>
-          <span className="text-[11px] font-bold tracking-wider text-[#7D78E8] uppercase">
+          <span className="text-[10px] font-bold tracking-wider text-[#7D78E8] uppercase sm:text-[11px]">
             Ruang praktik
           </span>
-          <h1 className="text-2xl font-extrabold text-[#18191D] sm:text-[28px]">Rakit PC Impianmu</h1>
+          <h1 className="text-xl font-extrabold text-[#18191D] sm:text-2xl lg:text-[28px]">
+            Rakit PC Impianmu
+          </h1>
           <p className="mt-0.5 text-xs text-[#5F6472] sm:text-sm">
             Kenali komponen, pasang dengan tepat, lalu nyalakan rakitanmu.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-full border border-[#E6E8EF] bg-white px-4 py-2 text-[11px] font-bold tracking-wider text-[#5F6472]">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <span className="rounded-full border border-[#E6E8EF] bg-white px-3 py-1.5 text-[10px] font-bold tracking-wider text-[#5F6472] sm:px-4 sm:py-2 sm:text-[11px]">
             MISI 02 &bull; SISTEM KOMPUTER
           </span>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E8EF] bg-white px-4 py-2 text-xs font-bold text-[#18191D] hover:bg-[#F6F6F9]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E6E8EF] bg-white px-3.5 py-1.5 text-xs font-bold text-[#18191D] hover:bg-[#F6F6F9] sm:px-4 sm:py-2"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reset
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <BentoCard className="flex flex-col justify-between gap-4 p-5 lg:col-span-3">
-          <div className="flex flex-col gap-3.5">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-12">
+        <BentoCard className="flex flex-col justify-between gap-3.5 p-4 sm:p-5 md:col-span-12 lg:col-span-3">
+          <div className="flex flex-col gap-3">
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h2 className="text-[17px] font-bold text-[#18191D]">Komponen</h2>
-                <p className="text-[11px] text-[#5F6472]">Seret atau klik lalu pilih slot</p>
+                <h2 className="text-base font-bold text-[#18191D] sm:text-[17px]">Komponen</h2>
+                <p className="text-[11px] text-[#5F6472]">Seret atau ketuk lalu pilih slot</p>
               </div>
               <span className="rounded-full bg-[#EEEEFC] px-2.5 py-1 text-[10px] font-bold text-[#7D78E8]">
                 {totalParts} ITEM
               </span>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex gap-2.5 overflow-x-auto pb-1 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 md:grid-cols-3 lg:grid-cols-1 lg:gap-3">
               {PC_COMPONENTS.map((part) => {
                 const IconComp = PART_ICON_MAP[part.id] || Cpu;
                 const isInstalled = installedParts.includes(part.id);
@@ -231,7 +233,7 @@ export default function SimulationPage({
                         setSelectedPartId(isSelected ? null : part.id);
                       }
                     }}
-                    className={`flex items-center justify-between gap-2.5 rounded-2xl border p-3 transition-all select-none ${
+                    className={`flex min-w-[205px] shrink-0 items-center justify-between gap-2 rounded-2xl border p-3 transition-all select-none sm:min-w-0 ${
                       isInstalled
                         ? 'cursor-default border-emerald-200 bg-emerald-50/70 opacity-75'
                         : isSelected
@@ -239,16 +241,18 @@ export default function SimulationPage({
                           : 'cursor-grab border-[#E6E8EF] bg-white hover:border-[#7D78E8]/50 hover:shadow-xs'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                       <span
-                        className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12"
                         style={{ backgroundColor: part.tintBg, color: part.accentColor }}
                       >
                         <IconComp className="h-5 w-5" />
                       </span>
-                      <div className="flex flex-col">
-                        <span className="text-xs font-bold text-[#18191D]">{part.name}</span>
-                        <span className="text-[11px] text-[#5F6472]">{part.spec}</span>
+                      <div className="flex min-w-0 flex-col">
+                        <span className="truncate text-xs font-bold text-[#18191D]">{part.name}</span>
+                        <span className="truncate text-[10px] text-[#5F6472] sm:text-[11px]">
+                          {part.spec}
+                        </span>
                         <span className="mt-1 w-fit rounded-full bg-[#F5F5F8] px-2 py-0.5 text-[9px] font-bold text-[#5F6472]">
                           {isInstalled ? 'TERPASANG' : part.tag}
                         </span>
@@ -265,7 +269,7 @@ export default function SimulationPage({
             </div>
           </div>
 
-          <div className="rounded-2xl bg-[#EEEEFC] p-3.5">
+          <div className="hidden rounded-2xl bg-[#EEEEFC] p-3.5 lg:block">
             <div className="flex items-center gap-2">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#7D78E8] text-white">
                 <Info className="h-3 w-3" />
@@ -273,31 +277,31 @@ export default function SimulationPage({
               <span className="text-xs font-bold text-[#18191D]">Tips merakit</span>
             </div>
             <p className="mt-1.5 text-[11px] leading-relaxed text-[#6763B8]">
-              Cocokkan bentuk konektor dengan slot pada motherboard atau klik komponen lalu klik slot target.
+              Cocokkan bentuk konektor dengan slot pada motherboard atau ketuk komponen lalu ketuk slot target.
             </p>
           </div>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between gap-4 p-5 lg:col-span-6">
+        <BentoCard className="flex flex-col justify-between gap-4 p-4 sm:p-5 md:col-span-7 lg:col-span-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-[17px] font-bold text-[#18191D]">Area perakitan</h2>
+              <h2 className="text-base font-bold text-[#18191D] sm:text-[17px]">Area perakitan</h2>
               <p className="text-[11px] text-[#5F6472]">Motherboard &middot; ATX</p>
             </div>
-            <span className="rounded-full bg-[#F3F3F6] px-3.5 py-1.5 text-[11px] font-bold text-[#5F6472]">
+            <span className="rounded-full bg-[#F3F3F6] px-3 py-1 text-[10px] font-bold text-[#5F6472] sm:px-3.5 sm:py-1.5 sm:text-[11px]">
               {installedCount} / {totalParts} TERPASANG
             </span>
           </div>
 
-          <div className="relative flex flex-col justify-between rounded-[20px] bg-[#F7F7FA] p-5">
-            <div className="mb-4 flex items-start justify-between">
+          <div className="relative flex flex-col justify-between rounded-[20px] bg-[#F7F7FA] p-3.5 sm:p-5">
+            <div className="mb-3 flex flex-wrap items-start justify-between gap-2 sm:mb-4">
               <div>
                 <div className="text-xs font-bold text-[#5F6472]">ASUS PRIME B650</div>
                 <div className="text-[10px] text-[#858894]">ATX &middot; Socket AM5 &middot; DDR5</div>
               </div>
               {selectedPartId && (
                 <span className="rounded-full bg-[#7D78E8] px-3 py-1 text-[10px] font-bold text-white">
-                  Mode Klik: Pilih Slot Target
+                  Ketuk Slot Target
                 </span>
               )}
             </div>
@@ -317,7 +321,7 @@ export default function SimulationPage({
                 onClick={() => {
                   if (!hasMainboard) handleClickSlot('mainboard');
                 }}
-                className={`relative rounded-[28px] border p-4 transition-all ${
+                className={`relative rounded-[22px] border p-2.5 transition-all sm:rounded-[28px] sm:p-4 ${
                   hasMainboard
                     ? isPoweredOn
                       ? 'border-[#7D78E8] bg-[#E8EBF1] shadow-[0_0_28px_rgba(125,120,232,0.28)]'
@@ -327,17 +331,17 @@ export default function SimulationPage({
                       : 'cursor-pointer border-2 border-dashed border-[#38A779]/70 bg-white/80 hover:bg-[#E8F7F0]/60'
                 }`}
               >
-                <div className="relative rounded-[22px] border border-[#DCE0E8] bg-[#F0F2F6] p-5">
+                <div className="relative rounded-[18px] border border-[#DCE0E8] bg-[#F0F2F6] p-3 sm:rounded-[22px] sm:p-5">
                   {!hasMainboard && (
-                    <div className="mb-3 flex items-center justify-center">
-                      <span className="rounded-full bg-[#E8F7F0] px-3 py-1 text-[10px] font-bold text-[#38A779]">
+                    <div className="mb-2.5 flex items-center justify-center sm:mb-3">
+                      <span className="rounded-full bg-[#E8F7F0] px-2.5 py-1 text-center text-[10px] font-bold text-[#38A779] sm:px-3">
                         Langkah 1: Pasang Mainboard di sini
                       </span>
                     </div>
                   )}
 
-                  <div className="grid grid-cols-12 gap-3">
-                    <div className="col-span-8 flex flex-col gap-3">
+                  <div className="grid grid-cols-12 gap-2 sm:gap-3">
+                    <div className="col-span-8 flex flex-col gap-2.5 sm:gap-3">
                       <button
                         type="button"
                         onDragOver={(e) => {
@@ -350,7 +354,7 @@ export default function SimulationPage({
                           e.stopPropagation();
                           handleClickSlot('cpu');
                         }}
-                        className={`flex h-32 flex-col items-center justify-center rounded-2xl border transition-all ${
+                        className={`flex h-24 flex-col items-center justify-center rounded-2xl border transition-all sm:h-32 ${
                           installedParts.includes('cpu')
                             ? 'border-solid border-[#7D78E8] bg-[#7D78E8] text-white shadow-md'
                             : hoverSlotId === 'cpu'
@@ -359,15 +363,15 @@ export default function SimulationPage({
                         }`}
                       >
                         <div
-                          className={`flex h-20 w-24 flex-col items-center justify-center rounded-xl ${
+                          className={`flex h-16 w-20 flex-col items-center justify-center rounded-xl sm:h-20 sm:w-24 ${
                             installedParts.includes('cpu') ? 'bg-[#1E2025] text-white' : 'bg-[#EEEEFC] text-[#7D78E8]'
                           }`}
                         >
-                          <span className="text-sm font-extrabold">
+                          <span className="text-xs font-extrabold sm:text-sm">
                             {installedParts.includes('cpu') ? 'Ryzen 5' : 'CPU'}
                           </span>
-                          <span className="text-[9px] font-bold tracking-wide">
-                            {installedParts.includes('cpu') ? 'AM5 TERPASANG' : 'SOKET PROSESOR'}
+                          <span className="text-[8px] font-bold tracking-wide sm:text-[9px]">
+                            {installedParts.includes('cpu') ? 'AM5 OK' : 'SOKET CPU'}
                           </span>
                         </div>
                       </button>
@@ -384,7 +388,7 @@ export default function SimulationPage({
                           e.stopPropagation();
                           handleClickSlot('ssd');
                         }}
-                        className={`flex h-10 items-center justify-center rounded-lg border text-[10px] font-bold transition-all ${
+                        className={`flex h-9 items-center justify-center rounded-lg border text-[9px] font-bold transition-all sm:h-10 sm:text-[10px] ${
                           installedParts.includes('ssd')
                             ? 'border-solid border-[#7D78E8] bg-[#7D78E8] text-white'
                             : hoverSlotId === 'ssd'
@@ -392,16 +396,16 @@ export default function SimulationPage({
                               : 'border-dashed border-[#7D78E8] bg-white text-[#7D78E8] hover:bg-[#EEEEFC]/60'
                         }`}
                       >
-                        {installedParts.includes('ssd') ? 'NVMe 1 TB TERPASANG' : 'M.2 NVMe'}
+                        {installedParts.includes('ssd') ? 'NVMe 1 TB OK' : 'M.2 NVMe'}
                       </button>
 
-                      <div className="flex flex-col gap-2 pt-1">
-                        <div className="h-2 w-4/5 rounded-full bg-[#D8DCE5]" />
-                        <div className="h-2 w-3/5 rounded-full bg-[#D8DCE5]" />
+                      <div className="flex flex-col gap-1.5 pt-0.5 sm:gap-2 sm:pt-1">
+                        <div className="h-1.5 w-4/5 rounded-full bg-[#D8DCE5] sm:h-2" />
+                        <div className="h-1.5 w-3/5 rounded-full bg-[#D8DCE5] sm:h-2" />
                       </div>
                     </div>
 
-                    <div className="col-span-4 flex flex-col justify-between gap-3">
+                    <div className="col-span-4 flex flex-col justify-between gap-2 sm:gap-3">
                       <button
                         type="button"
                         onDragOver={(e) => {
@@ -414,13 +418,13 @@ export default function SimulationPage({
                           e.stopPropagation();
                           handleClickSlot('ram');
                         }}
-                        className="flex flex-col items-center gap-1.5 rounded-xl p-1"
+                        className="flex flex-col items-center gap-1 rounded-xl p-0.5 sm:gap-1.5 sm:p-1"
                       >
-                        <div className="flex gap-2">
+                        <div className="flex gap-1.5 sm:gap-2">
                           {[0, 1].map((slotIdx) => (
                             <div
                               key={slotIdx}
-                              className={`h-28 w-5 rounded-md border transition-all ${
+                              className={`h-20 w-4 rounded-md border transition-all sm:h-28 sm:w-5 ${
                                 installedParts.includes('ram')
                                   ? 'border-solid border-[#F79B59] bg-[#F79B59]'
                                   : hoverSlotId === 'ram'
@@ -430,8 +434,8 @@ export default function SimulationPage({
                             />
                           ))}
                         </div>
-                        <span className="text-[9px] font-bold text-[#B87849]">
-                          {installedParts.includes('ram') ? '16 GB DDR5' : 'DIMM A1 / A2'}
+                        <span className="text-center text-[8px] font-bold text-[#B87849] sm:text-[9px]">
+                          {installedParts.includes('ram') ? 'DDR5 OK' : 'DIMM A1/A2'}
                         </span>
                       </button>
 
@@ -447,7 +451,7 @@ export default function SimulationPage({
                           e.stopPropagation();
                           handleClickSlot('psu');
                         }}
-                        className={`flex h-9 items-center justify-center rounded-lg border text-[9px] font-bold transition-all ${
+                        className={`flex h-8 items-center justify-center rounded-lg border text-[8px] font-bold transition-all sm:h-9 sm:text-[9px] ${
                           installedParts.includes('psu')
                             ? 'border-solid border-[#F79B59] bg-[#F79B59] text-[#18191D]'
                             : hoverSlotId === 'psu'
@@ -458,7 +462,7 @@ export default function SimulationPage({
                         {installedParts.includes('psu') ? '24-PIN OK' : '24-PIN'}
                       </button>
 
-                      <div className="flex h-12 items-center justify-center rounded-xl bg-[#DDE1EA] text-[10px] font-bold text-[#7C8190]">
+                      <div className="flex h-10 items-center justify-center rounded-xl bg-[#DDE1EA] text-[9px] font-bold text-[#7C8190] sm:h-12 sm:text-[10px]">
                         B650
                       </div>
                     </div>
@@ -467,8 +471,8 @@ export default function SimulationPage({
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3.5 py-2 text-[11px] font-semibold text-[#18191D] shadow-2xs">
+            <div className="mt-3 flex items-center justify-between sm:mt-4">
+              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#18191D] shadow-2xs sm:px-3.5 sm:py-2">
                 <span
                   className={`h-2.5 w-2.5 rounded-full ${
                     isPoweredOn ? 'bg-emerald-500' : allInstalled ? 'bg-[#7D78E8]' : 'bg-[#F79B59]'
@@ -485,9 +489,9 @@ export default function SimulationPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-3.5 rounded-[18px] bg-[#1E2025] p-4 text-white">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#33353C] text-[#F79B59]">
-              <Sparkles className="h-5 w-5" />
+          <div className="flex items-center gap-3 rounded-[18px] bg-[#1E2025] p-3.5 text-white sm:gap-3.5 sm:p-4">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#33353C] text-[#F79B59] sm:h-11 sm:w-11">
+              <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
             </span>
             <div className="flex flex-col gap-0.5">
               <span
@@ -506,10 +510,10 @@ export default function SimulationPage({
           </div>
         </BentoCard>
 
-        <div className="flex flex-col gap-5 lg:col-span-3">
-          <BentoCard className="flex flex-col gap-4 p-5">
+        <div className="flex flex-col gap-4 sm:gap-5 md:col-span-5 lg:col-span-3">
+          <BentoCard className="flex flex-col gap-4 p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-[17px] font-bold text-[#18191D]">Status rakitan</h2>
+              <h2 className="text-base font-bold text-[#18191D] sm:text-[17px]">Status rakitan</h2>
               <span
                 className={`rounded-full px-2.5 py-1 text-[9px] font-bold ${
                   isPoweredOn
@@ -526,7 +530,9 @@ export default function SimulationPage({
             <div>
               <span className="text-[11px] font-semibold text-[#5F6472]">Kompatibilitas</span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold text-[#18191D]">{compatPercent}%</span>
+                <span className="text-2xl font-extrabold text-[#18191D] sm:text-3xl">
+                  {compatPercent}%
+                </span>
                 <span className="text-[11px] text-[#5F6472]">
                   {allInstalled
                     ? 'Semua komponen cocok'
@@ -546,7 +552,7 @@ export default function SimulationPage({
               {PC_COMPONENTS.map((part) => {
                 const done = installedParts.includes(part.id);
                 return (
-                  <div key={part.id} className="flex items-center justify-between py-2.5 text-[11px]">
+                  <div key={part.id} className="flex items-center justify-between py-2 text-[11px] sm:py-2.5">
                     <div className="flex items-center gap-2">
                       <span
                         className={`flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold ${
@@ -566,9 +572,9 @@ export default function SimulationPage({
             </div>
           </BentoCard>
 
-          <BentoCard variant="peachTint" className="flex flex-col gap-3.5 p-5">
+          <BentoCard variant="peachTint" className="flex flex-col gap-3.5 p-4 sm:p-5">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#F79B59]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#F79B59] sm:h-11 sm:w-11">
                 <Zap className="h-5 w-5" />
               </span>
               <div>
@@ -595,10 +601,10 @@ export default function SimulationPage({
             </span>
           </BentoCard>
 
-          <BentoCard variant="dark" className="flex flex-col justify-between gap-4 p-5">
+          <BentoCard variant="dark" className="flex flex-col justify-between gap-4 p-4 sm:p-5">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-[17px] font-bold text-white">
+                <h2 className="text-base font-bold text-white sm:text-[17px]">
                   {isPoweredOn ? 'PC Berhasil Menyala!' : 'Siap menyalakan PC?'}
                 </h2>
                 <Power className={`h-4 w-4 ${isPoweredOn ? 'text-emerald-400' : 'text-[#F79B59]'}`} />

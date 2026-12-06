@@ -23,7 +23,7 @@ const POINTS_PER_CORRECT = 50;
 function DiagnosticIllustration({ visualType }) {
   if (visualType === 'cpu') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="44" y="10" width="92" height="72" rx="14" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
         <rect x="64" y="24" width="52" height="44" rx="10" fill="#1E2025" stroke="#F79B59" strokeWidth="2" />
         <circle cx="90" cy="46" r="11" fill="#7D78E8" fillOpacity="0.3" stroke="#7D78E8" strokeWidth="1.5" />
@@ -40,7 +40,7 @@ function DiagnosticIllustration({ visualType }) {
 
   if (visualType === 'psu') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="24" y="12" width="132" height="68" rx="12" fill="#2B2E36" stroke="#F79B59" strokeWidth="2" />
         <circle cx="64" cy="46" r="22" fill="#1E2025" stroke="#7D78E8" strokeWidth="2" />
         <path d="M98 30h42M98 46h42M98 62h30" stroke="#7D78E8" strokeWidth="2.4" strokeLinecap="round" />
@@ -51,7 +51,7 @@ function DiagnosticIllustration({ visualType }) {
 
   if (visualType === 'ssd') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="16" y="22" width="148" height="48" rx="10" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
         <rect x="34" y="34" width="32" height="24" rx="5" fill="#1E2025" stroke="#F79B59" strokeWidth="1.8" />
         <rect x="74" y="34" width="32" height="24" rx="5" fill="#1E2025" stroke="#7D78E8" strokeWidth="1.8" />
@@ -63,7 +63,7 @@ function DiagnosticIllustration({ visualType }) {
 
   if (visualType === 'gpu') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="14" y="16" width="152" height="56" rx="12" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
         <circle cx="58" cy="44" r="18" fill="#1E2025" stroke="#F79B59" strokeWidth="2" />
         <circle cx="114" cy="44" r="18" fill="#1E2025" stroke="#7D78E8" strokeWidth="2" />
@@ -76,7 +76,7 @@ function DiagnosticIllustration({ visualType }) {
 
   if (visualType === 'io') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="20" y="16" width="60" height="44" rx="8" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
         <rect x="100" y="16" width="60" height="44" rx="8" fill="#2B2E36" stroke="#F79B59" strokeWidth="2" />
         <path d="M32 32h36M32 42h24" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" />
@@ -89,7 +89,7 @@ function DiagnosticIllustration({ visualType }) {
 
   if (visualType === 'binary') {
     return (
-      <svg viewBox="0 0 180 92" className="h-[92px] w-[180px]" fill="none" aria-hidden="true">
+      <svg viewBox="0 0 180 92" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
         <rect x="14" y="18" width="152" height="56" rx="12" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
         <rect x="28" y="30" width="26" height="32" rx="6" fill="#1E2025" stroke="#F79B59" strokeWidth="1.8" />
         <rect x="60" y="30" width="26" height="32" rx="6" fill="#1E2025" stroke="#7D78E8" strokeWidth="1.8" />
@@ -103,7 +103,7 @@ function DiagnosticIllustration({ visualType }) {
   }
 
   return (
-    <svg viewBox="0 0 180 84" className="h-[84px] w-[180px]" fill="none" aria-hidden="true">
+    <svg viewBox="0 0 180 84" className="h-auto w-full max-w-[160px] sm:max-w-[180px]" fill="none" aria-hidden="true">
       <rect x="6" y="10" width="168" height="58" rx="10" fill="#2B2E36" stroke="#7D78E8" strokeWidth="2" />
       <rect x="18" y="20" width="24" height="32" rx="4" fill="#1E2025" stroke="#F79B59" strokeWidth="1.6" />
       <rect x="50" y="20" width="24" height="32" rx="4" fill="#1E2025" stroke="#7D78E8" strokeWidth="1.6" />
@@ -219,68 +219,53 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
   };
 
   return (
-    <div className="mx-auto flex max-w-[1360px] flex-col gap-5 px-5 py-6 sm:px-8 lg:px-12 lg:py-7">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="mx-auto flex max-w-[1360px] flex-col gap-4 px-4 py-4 sm:gap-5 sm:px-6 sm:py-6 lg:px-12 lg:py-7">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div>
-          <span className="text-[11px] font-bold tracking-wider text-[#7D78E8] uppercase">
+          <span className="text-[10px] font-bold tracking-wider text-[#7D78E8] uppercase sm:text-[11px]">
             Evaluasi Interaktif &bull; Sistem Komputer
           </span>
-          <h1 className="text-2xl font-extrabold text-[#18191D]">Mode Game &amp; Kuis Interaktif</h1>
+          <h1 className="text-xl font-extrabold text-[#18191D] sm:text-2xl">
+            Mode Game &amp; Kuis Interaktif
+          </h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2.5">
-          <ActionButton variant="outline" onClick={onBack} className="py-2 text-xs">
-            <ArrowLeft className="h-4 w-4" /> Kembali ke Beranda
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
+          <ActionButton variant="outline" onClick={onBack} className="w-full py-2 text-xs sm:w-auto">
+            <ArrowLeft className="h-4 w-4" /> Beranda
           </ActionButton>
-          <ActionButton variant="dark" onClick={onGoToSimulation} className="py-2 text-xs">
+          <ActionButton variant="dark" onClick={onGoToSimulation} className="w-full py-2 text-xs sm:w-auto">
             <Cpu className="h-4 w-4 text-[#F79B59]" /> Mode Simulasi
           </ActionButton>
         </div>
       </div>
 
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <BentoCard variant="periwinkle" className="flex flex-col justify-between gap-3 p-6">
+      <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <BentoCard variant="periwinkle" className="flex flex-col justify-between gap-3 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
             <span className="rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold tracking-wide uppercase">
               Skor Poin &amp; Streak
             </span>
-            <span className="text-xs font-semibold text-white/90">+{POINTS_PER_CORRECT} XP / Benar</span>
+            <span className="text-[11px] font-semibold text-white/90 sm:text-xs">
+              +{POINTS_PER_CORRECT} XP / Benar
+            </span>
           </div>
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-4xl font-extrabold tracking-tight">{quizScore}</span>
-            <span className="text-sm font-bold text-white/90">Poin XP</span>
+          <div className="flex items-baseline gap-2">
+            <span className="text-3xl font-extrabold tracking-tight sm:text-4xl">{quizScore}</span>
+            <span className="text-xs font-bold text-white/90 sm:text-sm">Poin XP</span>
           </div>
-          <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#1E2025] px-3 py-1.5 text-[11px] font-bold text-white">
+          <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#1E2025] px-3 py-1.5 text-[10px] font-bold text-white sm:text-[11px]">
             <Flame className="h-3.5 w-3.5 fill-[#F79B59] text-[#F79B59]" />
             <span>
               {streak > 0
-                ? `Streak ${streak}x Jawaban Benar Beruntun!`
+                ? `Streak ${streak}x Benar Beruntun!`
                 : 'Jawab benar untuk mulai Streak'}
             </span>
           </div>
         </BentoCard>
 
-        <BentoCard className="flex flex-col justify-between gap-3 p-6">
+        <BentoCard variant="peach" className="flex flex-col justify-between gap-3 p-5 sm:p-6 lg:order-3">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[15px] font-bold text-[#18191D]">Progres Nomor Soal</h2>
-            <span className="rounded-full bg-[#EEEEFC] px-3 py-1 text-xs font-bold text-[#7D78E8]">
-              Soal {index + 1} / {totalQuestions}
-            </span>
-          </div>
-          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F6F6F9]">
-            <div
-              className="h-full rounded-full bg-[#7D78E8] transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-semibold text-[#5F6472]">Topik: {q.topic}</span>
-            <span className="font-bold text-[#18191D]">{progressPercent}% Selesai</span>
-          </div>
-        </BentoCard>
-
-        <BentoCard variant="peach" className="flex flex-col justify-between gap-3 p-6">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-[15px] font-bold text-[#18191D]">Timer &amp; Sisa Nyawa</h2>
+            <h2 className="text-sm font-bold text-[#18191D] sm:text-[15px]">Timer &amp; Sisa Nyawa</h2>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E2025] px-2.5 py-1 text-[10px] font-bold text-white">
               <Clock className="h-3 w-3 text-[#F79B59]" />
               Countdown
@@ -290,7 +275,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-baseline gap-1.5">
               <span
-                className={`text-3xl font-extrabold tracking-tight ${
+                className={`text-2xl font-extrabold tracking-tight sm:text-3xl ${
                   timeLeft <= 10 && !isChecked ? 'text-rose-900' : 'text-[#18191D]'
                 }`}
               >
@@ -325,72 +310,93 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
               : 'Jawab tepat waktu agar nyawa tetap aman.'}
           </p>
         </BentoCard>
+
+        <BentoCard className="flex flex-col justify-between gap-3 p-5 sm:col-span-2 sm:p-6 lg:order-2 lg:col-span-1">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold text-[#18191D] sm:text-[15px]">Progres Nomor Soal</h2>
+            <span className="rounded-full bg-[#EEEEFC] px-3 py-1 text-xs font-bold text-[#7D78E8]">
+              Soal {index + 1} / {totalQuestions}
+            </span>
+          </div>
+          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#F6F6F9]">
+            <div
+              className="h-full rounded-full bg-[#7D78E8] transition-all duration-300"
+              style={{ width: `${progressPercent}%` }}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-2 text-xs">
+            <span className="truncate font-semibold text-[#5F6472]">Topik: {q.topic}</span>
+            <span className="shrink-0 font-bold text-[#18191D]">{progressPercent}% Selesai</span>
+          </div>
+        </BentoCard>
       </section>
 
       {finished ? (
-        <BentoCard className="flex flex-col items-center gap-5 p-8 text-center">
-          <span className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#FFF1E6] text-[#F79B59]">
-            <Trophy className="h-8 w-8" />
+        <BentoCard className="flex flex-col items-center gap-5 p-6 text-center sm:p-8">
+          <span className="flex h-14 w-14 items-center justify-center rounded-3xl bg-[#FFF1E6] text-[#F79B59] sm:h-16 sm:w-16">
+            <Trophy className="h-7 w-7 sm:h-8 sm:w-8" />
           </span>
           <div className="flex flex-col gap-1.5">
-            <h2 className="text-2xl font-extrabold text-[#18191D]">
+            <h2 className="text-xl font-extrabold text-[#18191D] sm:text-2xl">
               {lives === 0 ? 'Nyawa Habis — Sesi Selesai!' : 'Kuis Selesai!'}
             </h2>
-            <p className="text-sm text-[#5F6472]">
+            <p className="text-xs text-[#5F6472] sm:text-sm">
               Kamu menjawab benar <strong className="text-[#18191D]">{correctCount}</strong> dari{' '}
               {totalQuestions} soal dengan total <strong className="text-[#7D78E8]">{quizScore} XP</strong>.
             </p>
           </div>
 
-          <div className="grid w-full max-w-xl grid-cols-3 gap-3">
-            <div className="rounded-2xl bg-[#F6F6F9] p-4">
-              <div className="text-xs font-semibold text-[#5F6472]">Skor XP</div>
-              <div className="mt-1 text-xl font-extrabold text-[#7D78E8]">{quizScore}</div>
+          <div className="grid w-full max-w-xl grid-cols-3 gap-2 sm:gap-3">
+            <div className="rounded-2xl bg-[#F6F6F9] p-3 sm:p-4">
+              <div className="text-[11px] font-semibold text-[#5F6472] sm:text-xs">Skor XP</div>
+              <div className="mt-1 text-lg font-extrabold text-[#7D78E8] sm:text-xl">{quizScore}</div>
             </div>
-            <div className="rounded-2xl bg-[#F6F6F9] p-4">
-              <div className="text-xs font-semibold text-[#5F6472]">Streak Terbaik</div>
-              <div className="mt-1 text-xl font-extrabold text-[#18191D]">{bestStreak}x</div>
+            <div className="rounded-2xl bg-[#F6F6F9] p-3 sm:p-4">
+              <div className="text-[11px] font-semibold text-[#5F6472] sm:text-xs">Streak Terbaik</div>
+              <div className="mt-1 text-lg font-extrabold text-[#18191D] sm:text-xl">{bestStreak}x</div>
             </div>
-            <div className="rounded-2xl bg-[#F6F6F9] p-4">
-              <div className="text-xs font-semibold text-[#5F6472]">Sisa Nyawa</div>
-              <div className="mt-1 text-xl font-extrabold text-[#F79B59]">{lives}/{MAX_LIVES}</div>
+            <div className="rounded-2xl bg-[#F6F6F9] p-3 sm:p-4">
+              <div className="text-[11px] font-semibold text-[#5F6472] sm:text-xs">Sisa Nyawa</div>
+              <div className="mt-1 text-lg font-extrabold text-[#F79B59] sm:text-xl">
+                {lives}/{MAX_LIVES}
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <ActionButton variant="periwinkle" onClick={handleRestart}>
+          <div className="flex w-full flex-col items-center justify-center gap-2.5 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
+            <ActionButton variant="periwinkle" onClick={handleRestart} className="w-full sm:w-auto">
               <RotateCcw className="h-4 w-4" /> Main Lagi
             </ActionButton>
-            <ActionButton variant="dark" onClick={onGoToSimulation}>
+            <ActionButton variant="dark" onClick={onGoToSimulation} className="w-full sm:w-auto">
               <Cpu className="h-4 w-4 text-[#F79B59]" /> Lanjut Mode Simulasi
             </ActionButton>
-            <ActionButton variant="outline" onClick={onBack}>
+            <ActionButton variant="outline" onClick={onBack} className="w-full sm:w-auto">
               Kembali ke Beranda
             </ActionButton>
           </div>
         </BentoCard>
       ) : (
         <>
-          <BentoCard className="grid grid-cols-1 items-center gap-6 p-6 lg:grid-cols-12 lg:p-7">
-            <div className="flex flex-col gap-4 lg:col-span-8">
+          <BentoCard className="grid grid-cols-1 items-center gap-5 p-5 sm:gap-6 sm:p-6 lg:grid-cols-12 lg:p-7">
+            <div className="flex flex-col gap-3.5 sm:gap-4 lg:col-span-8">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#EEEEFC] px-3 py-1 text-[11px] font-bold text-[#7D78E8]">
+                <span className="rounded-full bg-[#EEEEFC] px-3 py-1 text-[10px] font-bold text-[#7D78E8] sm:text-[11px]">
                   STUDI KASUS #{String(index + 1).padStart(2, '0')}
                 </span>
-                <span className="rounded-full bg-[#FFF1E6] px-3 py-1 text-[11px] font-bold text-[#18191D]">
+                <span className="rounded-full bg-[#FFF1E6] px-3 py-1 text-[10px] font-bold text-[#18191D] sm:text-[11px]">
                   {q.category}
                 </span>
               </div>
 
-              <h2 className="text-lg font-extrabold leading-relaxed text-[#18191D] sm:text-[20px]">
+              <h2 className="text-base font-extrabold leading-relaxed text-[#18191D] sm:text-lg lg:text-[20px]">
                 {q.question}
               </h2>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {q.symptoms.map((sym) => (
                   <span
                     key={sym}
-                    className="rounded-full border border-[#E6E8EF] bg-[#F6F6F9] px-3 py-1.5 text-xs font-semibold text-[#5F6472]"
+                    className="rounded-full border border-[#E6E8EF] bg-[#F6F6F9] px-2.5 py-1 text-[11px] font-semibold text-[#5F6472] sm:px-3 sm:py-1.5 sm:text-xs"
                   >
                     {sym}
                   </span>
@@ -398,7 +404,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#1E2025] p-5 text-white lg:col-span-4">
+            <div className="flex flex-col items-center justify-between gap-3 rounded-2xl bg-[#1E2025] p-4 text-white sm:p-5 lg:col-span-4">
               <div className="flex w-full items-center justify-between">
                 <span className="rounded-full bg-[#2B2E36] px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#F79B59]">
                   ILUSTRASI KOMPONEN
@@ -419,7 +425,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
             </div>
           </BentoCard>
 
-          <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <section className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
             {q.options.map((opt, i) => {
               const isSelected = selectedOption === i;
               const isCorrect = i === q.answerIndex;
@@ -447,14 +453,14 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
                   type="button"
                   onClick={() => handleSelectOption(i)}
                   disabled={isChecked}
-                  className={`flex items-center gap-3.5 rounded-3xl px-5 py-4 text-left transition-all ${cardClasses}`}
+                  className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-left transition-all sm:gap-3.5 sm:rounded-3xl sm:px-5 sm:py-4 ${cardClasses}`}
                 >
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold transition-colors ${badgeClasses}`}
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold transition-colors sm:h-10 sm:w-10 sm:rounded-2xl sm:text-sm ${badgeClasses}`}
                   >
                     {optionLetters[i]}
                   </span>
-                  <span className="flex-1 text-sm font-semibold leading-snug text-[#18191D]">
+                  <span className="flex-1 text-[13px] font-semibold leading-snug text-[#18191D] sm:text-sm">
                     {opt}
                   </span>
                   {!isChecked && isSelected && (
@@ -474,7 +480,7 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
           </section>
 
           {isChecked && (
-            <BentoCard variant="dark" className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center">
+            <BentoCard variant="dark" className="flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
               <div className="flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#F79B59]">
                   {timedOut
@@ -488,26 +494,26 @@ export default function QuizGamePage({ onBack, onGoToSimulation, onEarnXp }) {
               <ActionButton
                 variant="peach"
                 onClick={() => advanceQuestion(false)}
-                className="shrink-0 py-2.5 text-xs"
+                className="w-full shrink-0 py-2.5 text-xs sm:w-auto"
               >
                 {lives <= 0 || index + 1 >= totalQuestions ? 'Lihat Hasil →' : 'Soal Berikutnya →'}
               </ActionButton>
             </BentoCard>
           )}
 
-          <section className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <section className="flex flex-col justify-between gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
             <p className="text-xs font-medium text-[#5F6472]">
               Pilih opsi A–D lalu tekan Cek Jawaban untuk memeriksa diagnosis dan klaim +{POINTS_PER_CORRECT} XP.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <ActionButton variant="outline" onClick={handleSkip} className="text-xs">
+            <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+              <ActionButton variant="outline" onClick={handleSkip} className="w-full text-xs sm:w-auto">
                 <SkipForward className="h-4 w-4" /> Lewati Soal
               </ActionButton>
               <ActionButton
                 variant="dark"
                 onClick={handleCheckAnswer}
                 disabled={selectedOption === null || isChecked}
-                className="px-6 text-xs"
+                className="w-full px-5 text-xs sm:w-auto sm:px-6"
               >
                 <Check className="h-4 w-4" /> Cek Jawaban
               </ActionButton>

@@ -12,7 +12,7 @@ export default function BentoCard({
   };
 
   return (
-    <div className={`rounded-3xl ${variantStyles[variant] || variantStyles.white} ${className}`}>
+    <div className={`rounded-2xl sm:rounded-3xl ${variantStyles[variant] || variantStyles.white} ${className}`}>
       {children}
     </div>
   );

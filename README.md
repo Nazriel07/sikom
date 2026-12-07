@@ -1,6 +1,6 @@
-# SISKOM — Media Pembelajaran Interaktif Sistem Komputer
+# SIKOM — Media Pembelajaran Interaktif Sistem Komputer
 
-**SISKOM** adalah website media pembelajaran interaktif mengenai **Sistem Komputer** yang dirancang agar siswa dapat mempelajari komponen komputer, cara perakitan, serta sistem bilangan secara visual, aman, dan menyenangkan langsung melalui browser.
+**SIKOM** adalah website media pembelajaran interaktif mengenai **Sistem Komputer** yang dirancang agar siswa dapat mempelajari komponen komputer, cara perakitan, serta sistem bilangan secara visual, aman, dan menyenangkan langsung melalui browser.
 
 ---
 
@@ -9,7 +9,7 @@
 Website ini terdiri dari beberapa bagian utama yang dapat diakses melalui menu navigasi:
 
 ### 1. Beranda (`#beranda`)
-- Pengenalan singkat media pembelajaran **SISKOM**.
+- Pengenalan singkat media pembelajaran **SIKOM**.
 - Ilustrasi interaktif CPU beserta siklus dasar kerja komputer (**Input → Proses → Output**).
 - Tombol pintas untuk langsung menuju materi **Penjelasan** atau **Simulasi**.
 

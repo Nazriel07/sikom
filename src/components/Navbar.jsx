@@ -21,13 +21,13 @@ export default function Navbar({ activeTab, onSelectTab, xp, onStartLearning }) 
           <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6F6F9] shadow-md shadow-black/20 sm:h-10 sm:w-10">
             <img
               src={logoSiskom}
-              alt="Logo SISKOM"
+              alt="Logo SIKOM"
               className="h-full w-full scale-125 object-cover"
             />
           </span>
           <span className="flex flex-col leading-tight">
             <span className="text-base font-extrabold tracking-tight text-white sm:text-lg">
-              SISKOM
+              SIKOM
             </span>
             <span className="text-[10px] font-medium text-[#A9B0BE] sm:text-[11px]">
               Informatika SMA/SMK

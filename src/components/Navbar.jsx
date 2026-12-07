@@ -1,4 +1,5 @@
 import { Zap } from 'lucide-react';
+import logoSiskom from '../assets/logo-siskom.jpg';
 import ActionButton from './ActionButton';
 
 const NAV_ITEMS = [
@@ -19,7 +20,7 @@ export default function Navbar({ activeTab, onSelectTab, xp, onStartLearning }) 
         >
           <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F6F6F9] shadow-md shadow-black/20 sm:h-10 sm:w-10">
             <img
-              src="/logo-siskom.jpg"
+              src={logoSiskom}
               alt="Logo SISKOM"
               className="h-full w-full scale-125 object-cover"
             />

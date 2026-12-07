@@ -40,3 +40,190 @@
     color: var(--text-primary);
   }
 }
+
+/* === Animasi simulasi perakitan & alur data === */
+@keyframes part-drop {
+  0% {
+    opacity: 0.25;
+    transform: translateY(-26px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slot-drop {
+  animation: part-drop 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slot-flash {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(125, 120, 232, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(125, 120, 232, 0.22);
+  }
+}
+
+.animate-slot-flash {
+  animation: slot-flash 0.7s ease-out 2;
+}
+
+@keyframes power-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 18px rgba(125, 120, 232, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 36px rgba(125, 120, 232, 0.48);
+  }
+}
+
+.animate-power-glow {
+  animation: power-glow 1.8s ease-in-out infinite;
+}
+
+@keyframes flow-move {
+  from {
+    transform: translateX(-12px);
+  }
+  to {
+    transform: translateX(44px);
+  }
+}
+
+.flow-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: #7d78e8;
+  box-shadow: 0 0 8px rgba(125, 120, 232, 0.65);
+  animation: flow-move 2s linear infinite;
+}
+
+.flow-dot--delay {
+  animation-delay: -1s;
+  opacity: 0.5;
+}
+
+.flow-live .flow-dot {
+  background: #f79b59;
+  box-shadow: 0 0 10px rgba(247, 155, 89, 0.85);
+  animation-duration: 1.1s;
+}
+
+@keyframes node-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.flow-node {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.flow-live .flow-node {
+  border-color: rgba(247, 155, 89, 0.5);
+  box-shadow: 0 8px 20px rgba(247, 155, 89, 0.12);
+}
+
+.flow-live .flow-node--input,
+.flow-live .flow-node--process,
+.flow-live .flow-node--output {
+  animation: node-pulse 2.2s ease-in-out infinite;
+}
+
+.flow-live .flow-node--process {
+  animation-delay: 0.45s;
+}
+
+.flow-live .flow-node--output {
+  animation-delay: 0.9s;
+}
+
+@keyframes power-wave {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.power-wave {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 35%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, #f79b59, transparent);
+  animation: power-wave 1.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.power-live .power-wave {
+  animation-play-state: running;
+}
+
+@keyframes fan-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fan-rotor {
+  animation: fan-spin var(--fan-duration, 1.2s) linear infinite;
+  animation-play-state: paused;
+  transform-origin: center;
+}
+
+.fan-running .fan-rotor {
+  animation-play-state: running;
+}
+
+@keyframes packet-slide {
+  0% {
+    transform: translateX(-25%);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(125%);
+    opacity: 0.35;
+  }
+}
+
+.packet-dot {
+  animation: packet-slide 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,9 +1,22 @@
-import { ArrowRight, Cpu, MemoryStick, Monitor } from 'lucide-react';
+import {
+  ArrowRight,
+  Cpu,
+  Keyboard,
+  Monitor,
+  Network,
+  PackageOpen,
+  UserRound,
+  Workflow,
+} from 'lucide-react';
 
 const ICON_MAP = {
-  cpu: Cpu,
-  ram: MemoryStick,
-  io: Monitor,
+  definisi: Network,
+  input: Keyboard,
+  process: Cpu,
+  output: Monitor,
+  software: PackageOpen,
+  brainware: UserRound,
+  'sistem-kerja': Workflow,
 };
 
 export default function CategoryCard({ module, onOpen, className = '' }) {

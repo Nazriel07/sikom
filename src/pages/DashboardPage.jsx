@@ -189,7 +189,7 @@ export default function DashboardPage({
           Eksplorasi Kategori Materi
         </h2>
         <span className="text-xs font-medium text-[#5F6472] sm:text-[13px]">
-          Kurikulum Informatika SMA/SMK &bull; 3 Pilar Utama
+          Kurikulum Informatika &bull; 7 Modul Materi
         </span>
       </div>
 

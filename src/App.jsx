@@ -27,11 +27,9 @@ export default function App() {
   };
 
   const handleInstallPart = (partId) => {
-    setInstalledParts((prev) => {
-      if (prev.includes(partId)) return prev;
-      setXp((curr) => curr + 20);
-      return [...prev, partId];
-    });
+    if (installedParts.includes(partId)) return;
+    setInstalledParts((prev) => [...prev, partId]);
+    setXp((prev) => prev + 20);
   };
 
   const handleResetAssembly = () => {

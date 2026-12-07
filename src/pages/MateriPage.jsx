@@ -6,17 +6,25 @@ import {
   Gamepad2,
   Layers,
   Lightbulb,
-  MemoryStick,
+  Keyboard,
   Monitor,
+  Network,
+  PackageOpen,
+  UserRound,
+  Workflow,
 } from 'lucide-react';
 import ActionButton from '../components/ActionButton';
 import BentoCard from '../components/BentoCard';
 import { IPOS_PIPELINE } from '../data/siskomData';
 
 const ICON_MAP = {
-  cpu: Cpu,
-  ram: MemoryStick,
-  io: Monitor,
+  definisi: Network,
+  input: Keyboard,
+  process: Cpu,
+  output: Monitor,
+  software: PackageOpen,
+  brainware: UserRound,
+  'sistem-kerja': Workflow,
 };
 
 export default function MateriPage({
@@ -191,6 +199,34 @@ export default function MateriPage({
           </section>
         </>
       )}
+
+      <section className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
+        <BentoCard className="flex flex-col gap-3 p-5 sm:p-6">
+          <span className="w-fit rounded-full bg-[#EEEEFC] px-3 py-1 text-[10px] font-bold text-[#7D78E8]">
+            PEMBUKAAN • 2–5 MENIT
+          </span>
+          <h2 className="text-base font-extrabold text-[#18191D] sm:text-lg">
+            Pertanyaan Pemantik &amp; Pre-Test
+          </h2>
+          <p className="text-xs leading-relaxed text-[#5F6472] sm:text-sm">
+            Mulai dengan refleksi: “Apa saja bagian komputer yang kalian gunakan setiap hari?”
+            Setelah itu, kerjakan pre-test Google Form sebagai pemetaan pemahaman awal, bukan penilaian akhir.
+          </p>
+        </BentoCard>
+
+        <BentoCard className="flex flex-col gap-3 p-5 sm:p-6">
+          <span className="w-fit rounded-full bg-[#FFF1E6] px-3 py-1 text-[10px] font-bold text-[#F79B59]">
+            AKTIVITAS • GAME FUNGSI
+          </span>
+          <h2 className="text-base font-extrabold text-[#18191D] sm:text-lg">
+            Ice-Breaking Memasangkan Komponen
+          </h2>
+          <p className="text-xs leading-relaxed text-[#5F6472] sm:text-sm">
+            Peserta dibagi menjadi dua kelompok: pemegang kartu fungsi dan kartu nama komponen.
+            Baca fungsi, cari pasangan yang sesuai, lalu presentasikan hasil bersama pengajar.
+          </p>
+        </BentoCard>
+      </section>
 
       <BentoCard variant="peach" className="flex flex-col gap-4 p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:flex-wrap sm:items-center">

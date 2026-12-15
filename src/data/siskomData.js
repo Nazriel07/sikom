@@ -6,7 +6,7 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Sekumpulan perangkat yang saling terhubung dan bekerja sistematis menerima data, mengolahnya, dan menghasilkan informasi.',
     meta: '3 Komponen • Dasar',
-    accentColor: '#0E7490',
+    accentColor: '#00647D',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
@@ -70,7 +70,7 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Pusat kendali dan ruang kerja utama tempat seluruh data mentah dihitung, diterjemahkan, dan diolah menjadi informasi.',
     meta: '3 Komponen • Proses',
-    accentColor: '#0E7490',
+    accentColor: '#00647D',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
@@ -134,9 +134,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Sekumpulan data elektronik, program, dan instruksi digital untuk mengatur serta mengendalikan cara kerja hardware.',
     meta: '4 Kategori • Software',
-    accentColor: '#1E7E4C',
+    accentColor: '#2C694E',
     tintBg: '#AEEECB',
-    iconColor: '#1E7E4C',
+    iconColor: '#2C694E',
     overview:
       'Software atau perangkat lunak adalah sekumpulan data elektronik, program, dan instruksi digital yang tersimpan di dalam komputer untuk mengatur serta mengendalikan cara kerja perangkat keras (hardware). Berbeda dengan hardware, software tidak memiliki bentuk fisik yang bisa disentuh dan berupa kode-kode perintah yang membuat komputer dapat menjalankan berbagai tugas sesuai keinginan pengguna.',
     subTopics: [
@@ -531,7 +531,7 @@ export const POWER_WORKLOAD_PROFILES = [
     rails: [
       { label: '+12V (CPU & GPU)', percent: 18, color: '#A6331B' },
       { label: '+5V (SSD & USB)', percent: 25, color: '#C84B31' },
-      { label: '+3.3V (Chipset Board)', percent: 22, color: '#1E7E4C' },
+      { label: '+3.3V (Chipset Board)', percent: 22, color: '#2C694E' },
     ],
     summary: 'Konsumsi daya rendah, kipas berputar pelan menjaga suhu tetap sejuk.',
   },
@@ -546,7 +546,7 @@ export const POWER_WORKLOAD_PROFILES = [
     rails: [
       { label: '+12V (CPU & GPU)', percent: 45, color: '#A6331B' },
       { label: '+5V (SSD & USB)', percent: 48, color: '#C84B31' },
-      { label: '+3.3V (Chipset Board)', percent: 38, color: '#1E7E4C' },
+      { label: '+3.3V (Chipset Board)', percent: 38, color: '#2C694E' },
     ],
     summary: 'Beban prosesor meningkat, suplai +12V naik dan RPM kipas menyesuaikan suhu.',
   },
@@ -561,7 +561,7 @@ export const POWER_WORKLOAD_PROFILES = [
     rails: [
       { label: '+12V (CPU & GPU)', percent: 82, color: '#A6331B' },
       { label: '+5V (SSD & USB)', percent: 68, color: '#C84B31' },
-      { label: '+3.3V (Chipset Board)', percent: 56, color: '#1E7E4C' },
+      { label: '+3.3V (Chipset Board)', percent: 56, color: '#2C694E' },
     ],
     summary: 'Beban puncak aktif: kipas berputar cepat dan PSU menyalurkan daya tinggi stabil.',
   },
@@ -576,7 +576,7 @@ export const PC_COMPONENTS = [
     slotLabel: 'Motherboard ATX',
     compatText: 'Mainboard ↔ ATX',
     tintBg: '#DDF6E8',
-    accentColor: '#1E7E4C',
+    accentColor: '#2C694E',
     hint: 'Pasang Mainboard terlebih dahulu sebagai papan sirkuit utama tempat semua komponen terhubung.',
   },
   {

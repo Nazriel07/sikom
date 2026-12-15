@@ -77,19 +77,19 @@ export default function MateriPage({
     return (
       <div className="mx-auto flex max-w-[1360px] flex-col gap-5 px-4 py-6 sm:px-6 lg:px-12 lg:py-8">
         {/* Top Navigation Bar: Kembali ke Daftar Materi, Kembali ke Beranda, & Next/Prev */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F0DBD7] bg-white px-4 py-3 shadow-[0_6px_22px_rgba(37,25,22,0.03)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E0BFB9] bg-white px-4 py-3 shadow-[0_6px_22px_rgba(37,25,22,0.03)]">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => onChangeViewMode?.('list')}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#F0DBD7] bg-[#FFF8F6] px-3.5 py-1.5 text-xs font-bold text-[#251916] transition hover:border-[#A6331B]/50 hover:bg-[#FFF0EE]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E0BFB9] bg-[#FFF8F6] px-3.5 py-1.5 text-xs font-bold text-[#251916] transition hover:border-[#A6331B]/50 hover:bg-[#FFF0EE]"
             >
               <ArrowLeft className="h-3.5 w-3.5 text-[#A6331B]" /> Daftar Materi
             </button>
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#F0DBD7] bg-white px-3.5 py-1.5 text-xs font-bold text-[#6E5E5A] transition hover:border-[#A6331B]/50 hover:text-[#251916]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E0BFB9] bg-white px-3.5 py-1.5 text-xs font-bold text-[#58413C] transition hover:border-[#A6331B]/50 hover:text-[#251916]"
             >
               <Home className="h-3.5 w-3.5 text-[#A6331B]" /> Halaman Utama
             </button>
@@ -103,7 +103,7 @@ export default function MateriPage({
               type="button"
               disabled={!prevModule}
               onClick={() => prevModule && openModuleDetail(prevModule.id)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F0DBD7] bg-white px-3 py-1.5 text-xs font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E0BFB9] bg-white px-3 py-1.5 text-xs font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ArrowLeft className="h-3.5 w-3.5" /> Sebelumnya
             </button>
@@ -195,7 +195,7 @@ export default function MateriPage({
           <h2 className="text-lg font-extrabold text-[#251916] sm:text-xl">
             Rincian Materi: {activeModule.title}
           </h2>
-          <span className="text-xs font-medium text-[#6E5E5A]">
+          <span className="text-xs font-medium text-[#58413C]">
             {activeModule.subTopics.length} Pembahasan Inti
           </span>
         </div>
@@ -221,7 +221,7 @@ export default function MateriPage({
                   style={{ color: activeModule.iconColor || activeModule.accentColor }}
                 />
               </div>
-              <p className="text-xs leading-relaxed text-[#6E5E5A] sm:text-sm">{topic.detail}</p>
+              <p className="text-xs leading-relaxed text-[#58413C] sm:text-sm">{topic.detail}</p>
             </BentoCard>
           ))}
         </section>
@@ -241,7 +241,7 @@ export default function MateriPage({
 
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             {IPOS_PIPELINE.map((item) => (
-              <div key={item.id} className="rounded-2xl border border-[#F0DBD7] bg-white/90 p-4">
+              <div key={item.id} className="rounded-2xl border border-[#E0BFB9] bg-white/90 p-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#A6331B]">TAHAP {item.step}</span>
                   <span className="rounded-full bg-[#3B2D2A] px-2.5 py-0.5 text-[10px] font-bold text-white">
@@ -249,14 +249,14 @@ export default function MateriPage({
                   </span>
                 </div>
                 <h3 className="mt-1.5 text-sm font-bold text-[#251916] sm:text-base">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#6E5E5A]">{item.detail}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#58413C]">{item.detail}</p>
               </div>
             ))}
           </div>
         </BentoCard>
 
         {/* Bottom Next / Back Navigation Bar */}
-        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#F0DBD7] bg-white p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#E0BFB9] bg-white p-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-2">
             {prevModule ? (
               <ActionButton
@@ -315,7 +315,7 @@ export default function MateriPage({
           <h1 className="text-2xl font-extrabold tracking-tight text-[#251916] sm:text-[30px]">
             Eksplorasi Kategori Materi
           </h1>
-          <p className="mt-1 max-w-[660px] text-xs leading-relaxed text-[#6E5E5A] sm:text-sm">
+          <p className="mt-1 max-w-[660px] text-xs leading-relaxed text-[#58413C] sm:text-sm">
             Ringkasan lengkap Sistem Komputer untuk Multimedia: dari konsep dasar, perangkat
             input–proses–output, software, hingga peran brainware. Klik kartu mana saja untuk
             langsung membuka materinya.
@@ -323,7 +323,7 @@ export default function MateriPage({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[11px] font-medium text-[#6E5E5A]">
+          <span className="font-mono text-[11px] font-medium text-[#58413C]">
             Kurikulum Multimedia &bull; {modules.length} Kategori Materi
           </span>
           <ActionButton variant="outline" onClick={onBack} className="py-2 text-xs">
@@ -333,7 +333,7 @@ export default function MateriPage({
       </div>
 
       {/* Horizontal Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#F0DBD7] bg-[#FFF0EE] p-1.5 sm:w-fit sm:rounded-full">
+      <div className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#E0BFB9] bg-[#FFF0EE] p-1.5 sm:w-fit sm:rounded-full">
         {FILTER_TABS.map((tab) => {
           const isActive = filterTab === tab.id;
           const label = tab.id === 'all' ? `${tab.label} (${modules.length})` : tab.label;
@@ -344,8 +344,8 @@ export default function MateriPage({
               onClick={() => setFilterTab(tab.id)}
               className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
                 isActive
-                  ? 'border border-[#F0DBD7] bg-white text-[#A6331B] shadow-2xs'
-                  : 'text-[#6E5E5A] hover:text-[#251916]'
+                  ? 'border border-[#E0BFB9] bg-white text-[#A6331B] shadow-2xs'
+                  : 'text-[#58413C] hover:text-[#251916]'
               }`}
             >
               {label}

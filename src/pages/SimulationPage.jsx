@@ -190,19 +190,19 @@ export default function SimulationPage({
           <h1 className="text-xl font-extrabold text-[#251916] sm:text-2xl lg:text-[28px]">
             Simulasi PC 3D Interaktif
           </h1>
-          <p className="mt-0.5 text-xs text-[#6E5E5A] sm:text-sm">
+          <p className="mt-0.5 text-xs text-[#58413C] sm:text-sm">
             Putar model 3D, klik komponen untuk inspeksi, lalu simulasikan POST, kipas, airflow, dan daya.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
-          <span className="rounded-full border border-[#F0DBD7] bg-white px-3 py-1.5 text-[10px] font-bold tracking-wider text-[#6E5E5A] sm:px-4 sm:py-2 sm:text-[11px]">
+          <span className="rounded-full border border-[#E0BFB9] bg-white px-3 py-1.5 font-mono text-[10px] font-bold tracking-wider text-[#58413C] sm:px-4 sm:py-2 sm:text-[11px]">
             MISI 02 &bull; SISTEM KOMPUTER
           </span>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F0DBD7] bg-white px-3.5 py-1.5 text-xs font-bold text-[#251916] hover:bg-[#FFF0EE] sm:px-4 sm:py-2"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E0BFB9] bg-white px-3.5 py-1.5 text-xs font-bold text-[#251916] hover:bg-[#FFF0EE] sm:px-4 sm:py-2"
           >
             <RotateCcw className="h-3.5 w-3.5" /> Reset
           </button>
@@ -210,7 +210,7 @@ export default function SimulationPage({
       </div>
 
       {/* Kontrol Tur & Simulasi Otomatis */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F0DBD7] bg-white px-3 py-2.5 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E0BFB9] bg-white px-3 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -233,7 +233,7 @@ export default function SimulationPage({
             type="button"
             onClick={handleStopAutoTour}
             disabled={!autoTourPlaying && !isBooting && !isPoweredOn}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#F0DBD7] bg-[#FFF8F6] px-3 py-1.5 text-[11px] font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-45 sm:text-xs"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E0BFB9] bg-[#FFF8F6] px-3 py-1.5 text-[11px] font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-45 sm:text-xs"
           >
             <Square className="h-3 w-3 fill-current" /> Stop
           </button>
@@ -247,7 +247,7 @@ export default function SimulationPage({
                 className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:px-3 sm:text-[11px] ${
                   speedId === option.id
                     ? 'bg-white text-[#A6331B] shadow-2xs'
-                    : 'text-[#6E5E5A] hover:text-[#251916]'
+                    : 'text-[#58413C] hover:text-[#251916]'
                 }`}
               >
                 {option.label}
@@ -255,12 +255,12 @@ export default function SimulationPage({
             ))}
           </div>
 
-          <span className="text-[10px] font-semibold text-[#6E5E5A] sm:text-[11px]">
+          <span className="font-mono text-[10px] font-semibold text-[#58413C] sm:text-[11px]">
             Dieksplorasi {exploredCount} / {totalParts}
           </span>
         </div>
 
-        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#6E5E5A] sm:text-[11px]">
+        <div className="flex items-center gap-1.5 text-[10px] font-semibold text-[#58413C] sm:text-[11px]">
           <Activity
             className={`h-3.5 w-3.5 ${autoTourPlaying || isBooting ? 'animate-pulse text-[#A6331B]' : ''}`}
           />
@@ -294,7 +294,7 @@ export default function SimulationPage({
                 <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#A6331B]">
                   <Activity className="h-3.5 w-3.5 animate-pulse" /> Sesi POST berjalan
                 </span>
-                <span className="text-[10px] font-bold text-[#6E5E5A]">
+                <span className="text-[10px] font-bold text-[#58413C]">
                   {Math.min(bootStep + 1, BOOT_STEPS.length)}/{BOOT_STEPS.length}
                 </span>
               </div>
@@ -330,24 +330,24 @@ export default function SimulationPage({
           )}
 
           {/* Panel Penjelasan Lebar & Jelas */}
-          <div className="flex flex-col gap-3 rounded-[20px] bg-[#3B2D2A] p-4 text-white sm:p-5">
+          <div className="flex flex-col gap-3 rounded-[20px] border border-[#58413C]/40 bg-[#3B2D2A] p-4 text-[#FFEDE9] sm:p-5">
             {activeBootStepObj ? (
               <div className="flex items-start gap-3.5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A6331B] text-white">
                   <Activity className="h-5 w-5 animate-pulse" />
                 </span>
                 <div className="flex flex-col gap-1">
-                  <span className="text-xs font-extrabold tracking-wide text-[#FBE3DE] uppercase">
+                  <span className="text-xs font-extrabold tracking-wide text-[#FFB4A4] uppercase">
                     POST Step {bootStep + 1}/{BOOT_STEPS.length} &bull; Memeriksa {activeBootStepObj.label}
                   </span>
-                  <p className="text-xs leading-relaxed text-[#F4E2DF] sm:text-sm">
+                  <p className="text-xs leading-relaxed text-[#F5DDD9] sm:text-sm">
                     {activeBootStepObj.detail} — Sistem memeriksa kesiapan tegangan dan komunikasi bus sebelum booting penuh.
                   </p>
                 </div>
               </div>
             ) : activeInspectMeta ? (
               <>
-                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-3">
+                <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#58413C]/60 pb-3">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A6331B] text-white">
                       {(() => {
@@ -360,39 +360,39 @@ export default function SimulationPage({
                         <span className="rounded-full bg-[#A6331B] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
                           {activeInspectMeta.badge}
                         </span>
-                        <span className="text-xs font-semibold text-[#F29D89]">
+                        <span className="font-mono text-xs font-semibold text-[#FFB4A4]">
                           {activeInspectMeta.spec}
                         </span>
                       </div>
-                      <h3 className="mt-1 text-base font-extrabold text-white sm:text-lg">
+                      <h3 className="mt-1 text-base font-extrabold text-[#FFEDE9] sm:text-lg">
                         {activeInspectMeta.name}
                       </h3>
                     </div>
                   </div>
 
-                  <div className="rounded-xl border border-white/10 bg-[#291D1A] px-3 py-2 text-xs">
-                    <span className="text-[#D5CAC7]">Jalur Daya: </span>
-                    <span className="font-mono font-bold text-[#FBE3DE]">
+                  <div className="rounded-xl border border-[#58413C]/70 bg-[#291D1A] px-3 py-2 text-xs">
+                    <span className="text-[#E0BFB9]">Jalur Daya: </span>
+                    <span className="font-mono font-bold text-[#77D2F3]">
                       {activeInspectMeta.powerRail}
                     </span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
-                  <div className="rounded-2xl bg-[#291D1A] p-3.5">
-                    <div className="text-[10px] font-extrabold tracking-wider text-[#F29D89] uppercase">
+                  <div className="rounded-2xl border border-[#58413C]/50 bg-[#291D1A] p-3.5">
+                    <div className="text-[10px] font-extrabold tracking-wider text-[#FFB4A4] uppercase">
                       Fungsi Utama Komponen
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#FFF8F6] sm:text-[13px]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#FFEDE9] sm:text-[13px]">
                       {activeInspectMeta.role}
                     </p>
                   </div>
 
-                  <div className="rounded-2xl bg-[#291D1A] p-3.5">
-                    <div className="text-[10px] font-extrabold tracking-wider text-[#AEEECB] uppercase">
+                  <div className="rounded-2xl border border-[#58413C]/50 bg-[#291D1A] p-3.5">
+                    <div className="text-[10px] font-extrabold tracking-wider text-[#95D4B3] uppercase">
                       Cara Kerja di Sistem PC
                     </div>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#F4E2DF] sm:text-[13px]">
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#F5DDD9] sm:text-[13px]">
                       {activeInspectMeta.howItWorks}
                     </p>
                   </div>
@@ -400,14 +400,14 @@ export default function SimulationPage({
               </>
             ) : (
               <div className="flex items-start gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#291D1A] text-[#F29D89]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#291D1A] text-[#FFB4A4]">
                   <Sparkles className="h-5 w-5" />
                 </span>
                 <div className="flex flex-col gap-1">
-                  <span className="text-sm font-extrabold text-white">
+                  <span className="text-sm font-extrabold text-[#FFEDE9]">
                     {isPoweredOn ? 'PC Menyala Normal — Simulasi Aktif' : 'Eksplorasi & Simulasi Model PC 3D'}
                   </span>
-                  <p className="text-xs leading-relaxed text-[#F4E2DF] sm:text-[13px]">
+                  <p className="text-xs leading-relaxed text-[#F5DDD9] sm:text-[13px]">
                     {isPoweredOn
                       ? 'Seluruh komponen POST normal: 10 kipas berputar sesuai beban kerja, partikel airflow mengalir dari depan ke belakang/atas, dan pulsa daya aktif dari PSU. Klik komponen mana saja untuk melihat penjelasan lengkapnya.'
                       : 'Klik komponen pada model 3D atau dari daftar Komponen 3D di sebelah kanan untuk melihat fungsi dan cara kerjanya secara lengkap.'}
@@ -424,9 +424,9 @@ export default function SimulationPage({
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-[#251916] sm:text-[17px]">Komponen 3D</h2>
-                <p className="text-[11px] text-[#6E5E5A]">Klik untuk menyorot &amp; lihat penjelasan</p>
+                <p className="text-[11px] text-[#58413C]">Klik untuk menyorot &amp; lihat penjelasan</p>
               </div>
-              <span className="rounded-full bg-[#FFE9E5] px-2.5 py-1 text-[10px] font-bold text-[#A6331B]">
+              <span className="rounded-full bg-[#FFE9E5] px-2.5 py-1 font-mono text-[10px] font-bold text-[#A6331B]">
                 {progressPercent}%
               </span>
             </div>
@@ -447,7 +447,7 @@ export default function SimulationPage({
                     className={`flex items-center justify-between gap-3 rounded-2xl border p-2.5 text-left transition-all ${
                       isSelected
                         ? 'border-2 border-[#A6331B] bg-[#FFF0EE] shadow-xs'
-                        : 'border-[#F0DBD7] bg-white hover:border-[#A6331B]/50 hover:bg-[#FFF8F6]'
+                        : 'border-[#E0BFB9] bg-white hover:border-[#8C716B] hover:bg-[#FFF8F6]'
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
@@ -462,7 +462,7 @@ export default function SimulationPage({
                       </span>
                       <div className="min-w-0">
                         <div className="truncate text-xs font-bold text-[#251916]">{meta.name}</div>
-                        <div className="truncate text-[10px] text-[#6E5E5A]">{meta.spec}</div>
+                        <div className="truncate text-[10px] text-[#58413C]">{meta.spec}</div>
                       </div>
                     </div>
 
@@ -471,8 +471,8 @@ export default function SimulationPage({
                         isSelected
                           ? 'bg-[#A6331B] text-white'
                           : isExplored
-                            ? 'bg-emerald-100 text-emerald-700'
-                            : 'bg-[#FFF0EE] text-[#6E5E5A]'
+                            ? 'bg-[#AEEECB] text-[#2C694E]'
+                            : 'bg-[#FFF0EE] text-[#58413C]'
                       }`}
                     >
                       {isSelected ? 'DISOROT' : isExplored ? 'DICEK' : meta.badge}
@@ -516,7 +516,7 @@ export default function SimulationPage({
               />
             </div>
 
-            <span className="text-[10px] font-medium text-[#6E5E5A]">
+            <span className="font-mono text-[10px] font-medium text-[#58413C]">
               PSU &rarr; Motherboard &rarr; CPU, RAM, SSD &amp; GPU
             </span>
           </BentoCard>
@@ -525,12 +525,12 @@ export default function SimulationPage({
           <BentoCard variant="dark" className="flex flex-col justify-between gap-4 p-4 sm:p-5">
             <div className="flex flex-col gap-1.5">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-white sm:text-[17px]">
+                <h2 className="text-base font-bold text-[#FFEDE9] sm:text-[17px]">
                   {isPoweredOn ? 'PC Berhasil Menyala!' : 'Siap menyalakan PC 3D?'}
                 </h2>
-                <Power className={`h-4 w-4 ${isPoweredOn ? 'text-emerald-400' : 'text-[#F29D89]'}`} />
+                <Power className={`h-4 w-4 ${isPoweredOn ? 'text-[#95D4B3]' : 'text-[#FFB4A4]'}`} />
               </div>
-              <p className="text-[11px] leading-relaxed text-[#D5CAC7]">
+              <p className="text-[11px] leading-relaxed text-[#E0BFB9]">
                 {isPoweredOn
                   ? 'Semua jalur daya dan komponen POST normal. Coba ubah beban kerja di viewer 3D atau lanjut ke Mode Game & Kuis!'
                   : 'Tekan tombol di bawah atau tombol power pada model 3D untuk memulai urutan POST.'}
@@ -545,7 +545,7 @@ export default function SimulationPage({
                 <button
                   type="button"
                   onClick={handleTogglePower}
-                  className="w-full rounded-2xl border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/10"
+                  className="w-full rounded-2xl border border-[#58413C] bg-[#291D1A] px-4 py-2 text-xs font-bold text-[#FFEDE9] transition hover:bg-[#342724]"
                 >
                   Matikan PC
                 </button>
@@ -566,7 +566,7 @@ export default function SimulationPage({
               </ActionButton>
             )}
 
-            <span className="text-[10px] text-[#D5CAC7]">
+            <span className="text-[10px] text-[#E0BFB9]">
               Simulasi 3D interaktif &middot; aman tanpa komponen sungguhan
             </span>
           </BentoCard>

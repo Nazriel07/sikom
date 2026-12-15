@@ -239,7 +239,7 @@ export default function DashboardPage({
                 <span className="rounded-full bg-[#A6331B] px-2.5 py-1 text-[10px] font-bold text-white">
                   CPU
                 </span>
-                <span className="rounded-full bg-[#1E7E4C] px-2.5 py-1 text-[10px] font-bold text-white">
+                <span className="rounded-full bg-[#2C694E] px-2.5 py-1 text-[10px] font-bold text-white">
                   OUT
                 </span>
               </div>
@@ -285,7 +285,7 @@ export default function DashboardPage({
                 </span>
               </div>
 
-              <div className="h-2 w-full overflow-hidden rounded-full bg-[#F0DBD7]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E0BFB9]">
                 <div
                   className="h-full rounded-full bg-[#291D1A] transition-all duration-500"
                   style={{ width: `${Math.max(6, progressPercent)}%` }}
@@ -293,13 +293,13 @@ export default function DashboardPage({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-medium text-[#6E5E5A]">
+                <span className="font-mono text-xs font-medium text-[#58413C]">
                   {installedCount}/{totalParts} Komponen &bull; Sistem Multimedia
                 </span>
                 <button
                   type="button"
                   onClick={onStartSimulation}
-                  className="inline-flex items-center gap-1 rounded-full border border-[#F0DBD7] bg-white px-4 py-1.5 text-xs font-bold text-[#251916] shadow-2xs transition-transform hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#E0BFB9] bg-white px-4 py-1.5 text-xs font-bold text-[#251916] shadow-2xs transition-transform hover:-translate-y-0.5"
                 >
                   Lanjutkan <ArrowRight className="h-3.5 w-3.5 text-[#A6331B]" />
                 </button>
@@ -310,14 +310,14 @@ export default function DashboardPage({
       </div>
 
       {/* Middle Band: 4 Pilar Materi Sistem Komputer Multimedia */}
-      <section className="border-y border-[#F0DBD7] bg-[#FFF0EE] py-10 sm:py-12">
+      <section className="border-y border-[#E0BFB9] bg-[#FFF0EE] py-10 sm:py-12">
         <div className="mx-auto flex max-w-[1360px] flex-col gap-6 px-4 sm:px-6 lg:px-12">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-xl font-extrabold text-[#251916] sm:text-[26px]">
                 4 Pilar Materi Sistem Komputer Multimedia
               </h2>
-              <p className="mt-1 max-w-[660px] text-xs leading-relaxed text-[#6E5E5A] sm:text-sm">
+              <p className="mt-1 max-w-[660px] text-xs leading-relaxed text-[#58413C] sm:text-sm">
                 Disusun langsung dari modul Sistem Komputer untuk Multimedia: mulai dari definisi
                 sistem, perangkat keras, perangkat lunak, hingga peran pengguna.
               </p>
@@ -339,14 +339,14 @@ export default function DashboardPage({
                   key={pillar.id}
                   type="button"
                   onClick={() => handlePillarAction(pillar)}
-                  className="group flex flex-col justify-between gap-4 rounded-2xl border border-[#F0DBD7] bg-white p-5 text-left transition-all hover:-translate-y-1 hover:border-[#A6331B]/45 hover:shadow-[0_12px_28px_rgba(166,51,27,0.08)] sm:rounded-3xl sm:p-6"
+                  className="group flex flex-col justify-between gap-4 rounded-2xl border border-[#E0BFB9] bg-white p-5 text-left transition-all hover:-translate-y-1 hover:border-[#A6331B]/45 hover:shadow-[0_12px_28px_rgba(166,51,27,0.08)] sm:rounded-3xl sm:p-6"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFE9E5] text-[#A6331B]">
                         <IconComp className="h-5 w-5" />
                       </span>
-                      <span className="font-mono text-[11px] font-medium text-[#6E5E5A]">
+                      <span className="font-mono text-[11px] font-medium text-[#58413C]">
                         {pillar.bab}
                       </span>
                     </div>
@@ -355,7 +355,7 @@ export default function DashboardPage({
                       <h3 className="text-base font-extrabold text-[#251916] sm:text-lg">
                         {pillar.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-[#6E5E5A] sm:text-[13px]">
+                      <p className="mt-1 text-xs leading-relaxed text-[#58413C] sm:text-[13px]">
                         {pillar.desc}
                       </p>
                     </div>
@@ -366,7 +366,7 @@ export default function DashboardPage({
                           key={item}
                           className="flex items-center gap-2 text-xs font-medium text-[#251916]"
                         >
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#1E7E4C]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[#2C694E]" />
                           <span>{item}</span>
                         </li>
                       ))}
@@ -374,7 +374,7 @@ export default function DashboardPage({
                   </div>
 
                   <div className="flex w-full items-center justify-between border-t border-[#F4E2DF] pt-3">
-                    <span className="font-mono text-[11px] font-semibold text-[#0E7490]">
+                    <span className="font-mono text-[11px] font-semibold text-[#00647D]">
                       {pillar.footerLeft}
                     </span>
                     <span className="text-xs font-bold text-[#A6331B] transition-transform group-hover:translate-x-0.5">
@@ -391,7 +391,7 @@ export default function DashboardPage({
       {/* Bottom Highlight Section: Belajar Sambil Bermain di Ruang Simulasi */}
       <section className="mx-auto w-full max-w-[1360px] px-4 pt-8 pb-4 sm:px-6 lg:px-12 lg:pt-10">
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-10">
-          <div className="flex items-center justify-center rounded-3xl border border-[#F0DBD7] bg-[#FAEBCE] p-6 md:col-span-5">
+          <div className="flex items-center justify-center rounded-3xl border border-[#E0BFB9] bg-[#FAEBCE] p-6 md:col-span-5">
             <IsometricBoardIllustration />
           </div>
 
@@ -399,7 +399,7 @@ export default function DashboardPage({
             <h2 className="text-xl font-extrabold text-[#251916] sm:text-[26px]">
               Belajar Sambil Bermain di Ruang Simulasi
             </h2>
-            <p className="text-xs leading-relaxed text-[#6E5E5A] sm:text-sm">
+            <p className="text-xs leading-relaxed text-[#58413C] sm:text-sm">
               Uji pemahamanmu lewat simulasi 3D komponen komputer multimedia dan tantangan game
               kuis dengan sistem skor, nyawa, serta bonus streak.
             </p>

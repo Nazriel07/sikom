@@ -8,6 +8,7 @@ import {
   Cpu,
   Eye,
   Fan,
+  Grid3x3,
   Layers,
   Maximize2,
   Minimize2,
@@ -55,9 +56,10 @@ export default function Pc3DViewer({
   const [loadError, setLoadError] = useState(null);
 
   // Interactive 3D visual simulation controls
-  const [rgbModeId, setRgbModeId] = useState('default');
+  const [rgbModeId, setRgbModeId] = useState('periwinkle');
   const [isExploded, setIsExploded] = useState(false);
   const [xrayCase, setXrayCase] = useState(false);
+  const [showWireframe, setShowWireframe] = useState(false);
   const [showAirflow, setShowAirflow] = useState(true);
   const [showPowerFlow, setShowPowerFlow] = useState(true);
   const [activeCameraId, setActiveCameraId] = useState('isometric');
@@ -79,6 +81,7 @@ export default function Pc3DViewer({
     rgbModeId,
     isExploded,
     xrayCase,
+    showWireframe,
     showAirflow,
     showPowerFlow,
   };
@@ -158,23 +161,23 @@ export default function Pc3DViewer({
     rimLight.position.set(-4.5, 3.0, -3.5);
     scene.add(rimLight);
 
-    // Dynamic internal RGB lights
-    const rgbLightTop = new THREE.PointLight('#A6331B', 0, 4.2, 1.5);
+    // Dynamic internal RGB lights (Warm Lab Terracotta + Deep Teal)
+    const rgbLightTop = new THREE.PointLight('#C84B31', 0, 4.2, 1.5);
     rgbLightTop.position.set(0.1, 0.75, 0.45);
     scene.add(rgbLightTop);
 
-    const rgbLightFront = new THREE.PointLight('#38BDF8', 0, 4.2, 1.5);
+    const rgbLightFront = new THREE.PointLight('#77D2F3', 0, 4.2, 1.5);
     rgbLightFront.position.set(1.4, -0.1, 0.35);
     scene.add(rgbLightFront);
 
-    // Studio floor disk & subtle grid
+    // Studio floor disk & subtle grid matching dark SiskomLab tokens
     const floorGeo = new THREE.CircleGeometry(3.3, 48);
     const floorMat = new THREE.MeshStandardMaterial({
       color: '#160B09',
       roughness: 0.72,
       metalness: 0.15,
       transparent: true,
-      opacity: 0.85,
+      opacity: 0.88,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
@@ -182,7 +185,7 @@ export default function Pc3DViewer({
     floorMesh.receiveShadow = true;
     scene.add(floorMesh);
 
-    const gridHelper = new THREE.GridHelper(6.6, 18, '#523E3A', '#291D1A');
+    const gridHelper = new THREE.GridHelper(6.6, 18, '#58413C', '#291D1A');
     gridHelper.position.y = -2.135;
     scene.add(gridHelper);
 
@@ -229,7 +232,7 @@ export default function Pc3DViewer({
 
       for (let i = 0; i < AIRFLOW_COUNT; i++) {
         const mat = new THREE.MeshBasicMaterial({
-          color: '#38BDF8',
+          color: '#77D2F3',
           transparent: true,
           opacity: 0.85,
         });
@@ -251,11 +254,11 @@ export default function Pc3DViewer({
       const psuCenter = partCenters.psu || new THREE.Vector3(-0.6, -1.3, 0.2);
       const mbCenter = partCenters.mainboard || new THREE.Vector3(0, 0.1, -0.18);
       const targets = [
-        { key: 'mainboard', color: '#F29D89', pt: mbCenter.clone().add(new THREE.Vector3(0.45, 0, 0.08)) },
-        { key: 'cpu', color: '#A6331B', pt: partCenters.cpu || new THREE.Vector3(0, 0.45, 0.1) },
-        { key: 'ram', color: '#F59E0B', pt: partCenters.ram || new THREE.Vector3(0.6, 0.45, 0.12) },
-        { key: 'ssd', color: '#1E7E4C', pt: partCenters.ssd || new THREE.Vector3(1.1, -0.9, 0.12) },
-        { key: 'gpu', color: '#38BDF8', pt: partCenters.gpu || new THREE.Vector3(-0.2, -0.45, 0.35) },
+        { key: 'mainboard', color: '#FFB4A4', pt: mbCenter.clone().add(new THREE.Vector3(0.45, 0, 0.08)) },
+        { key: 'cpu', color: '#C84B31', pt: partCenters.cpu || new THREE.Vector3(0, 0.45, 0.1) },
+        { key: 'ram', color: '#E0BFB9', pt: partCenters.ram || new THREE.Vector3(0.6, 0.45, 0.12) },
+        { key: 'ssd', color: '#95D4B3', pt: partCenters.ssd || new THREE.Vector3(1.1, -0.9, 0.12) },
+        { key: 'gpu', color: '#77D2F3', pt: partCenters.gpu || new THREE.Vector3(-0.2, -0.45, 0.35) },
       ];
 
       targets.forEach((target) => {
@@ -511,8 +514,9 @@ export default function Pc3DViewer({
 
     let prevTime = performance.now();
     const tmpColor = new THREE.Color();
-    const tmpHotColor = new THREE.Color('#EF4444');
-    const tmpCoolColor = new THREE.Color('#38BDF8');
+    const tmpHotColor = new THREE.Color('#C84B31');
+    const tmpCoolColor = new THREE.Color('#77D2F3');
+    const tmpWarmColor = new THREE.Color('#FFB4A4');
 
     const animate = (now) => {
       if (disposed) return;
@@ -564,8 +568,8 @@ export default function Pc3DViewer({
           rgbLightTop.color.setHSL((tSec * 0.18) % 1, 0.82, 0.6);
           rgbLightFront.color.setHSL((tSec * 0.18 + 0.35) % 1, 0.82, 0.6);
         } else if (st.rgbModeId === 'periwinkle') {
-          rgbLightTop.color.set('#A6331B');
-          rgbLightFront.color.set('#F29D89');
+          rgbLightTop.color.set('#C84B31');
+          rgbLightFront.color.set('#77D2F3');
         } else if (st.rgbModeId === 'thermal') {
           const heatRatio =
             st.workload.id === 'render' ? 0.9 : st.workload.id === 'belajar' ? 0.45 : 0.1;
@@ -573,8 +577,8 @@ export default function Pc3DViewer({
           rgbLightTop.color.copy(tmpColor);
           rgbLightFront.color.copy(tmpColor);
         } else {
-          rgbLightTop.color.set('#8B5CF6');
-          rgbLightFront.color.set('#38BDF8');
+          rgbLightTop.color.set('#007F9D');
+          rgbLightFront.color.set('#A6331B');
         }
         const pulse = st.isBooting ? 0.7 + 0.5 * Math.sin(tSec * 8) : 1;
         rgbLightTop.intensity = 2.4 * pulse;
@@ -592,27 +596,44 @@ export default function Pc3DViewer({
         const mat = mesh.material;
 
         mesh.position.copy(rec.explodeLocalDelta).multiplyScalar(currentExplode);
-        mat.color.copy(rec.origColor);
+        mat.wireframe = Boolean(st.showWireframe);
 
-        if (st.xrayCase && rec.isCaseShell) {
-          mat.transparent = true;
-          mat.opacity = 0.15;
-          mat.depthWrite = false;
+        if (st.showWireframe) {
+          const wireHex = PART_META[partId]?.darkAccent || '#FFB4A4';
+          mat.color.set(wireHex);
+          mat.transparent = rec.isCaseShell || rec.isAcrylic;
+          mat.opacity = rec.isCaseShell ? 0.35 : rec.isAcrylic ? 0.2 : 1;
+          mat.depthWrite = !(rec.isCaseShell || rec.isAcrylic);
         } else {
-          mat.transparent = rec.origTransparent;
-          mat.opacity = rec.origOpacity;
-          mat.depthWrite = rec.origDepthWrite;
+          mat.color.copy(rec.origColor);
+
+          if (st.xrayCase && rec.isCaseShell) {
+            mat.transparent = true;
+            mat.opacity = 0.16;
+            mat.depthWrite = false;
+          } else {
+            mat.transparent = rec.origTransparent;
+            mat.opacity = rec.origOpacity;
+            mat.depthWrite = rec.origDepthWrite;
+          }
         }
 
         if (!mat.emissive) continue;
 
-        if (rec.isEmisRoxo || rec.isEmisAzul) {
+        if (st.showWireframe) {
+          const isFocus =
+            activeHoverPart === partId ||
+            st.selectedInspectId === partId ||
+            activeBootPart === partId;
+          mat.emissive.set(PART_META[partId]?.darkAccent || '#FFB4A4');
+          mat.emissiveIntensity = isFocus ? 1.4 : 0.45;
+        } else if (rec.isEmisRoxo || rec.isEmisAzul) {
           if (lightsActive && !rgbOff) {
             if (st.rgbModeId === 'rainbow') {
               const hueShift = rec.isEmisRoxo ? 0 : 0.35;
               mat.emissive.setHSL((tSec * 0.18 + hueShift) % 1, 0.85, 0.55);
             } else if (st.rgbModeId === 'periwinkle') {
-              mat.emissive.set(rec.isEmisRoxo ? '#A6331B' : '#F29D89');
+              mat.emissive.set(rec.isEmisRoxo ? '#C84B31' : '#77D2F3');
             } else if (st.rgbModeId === 'thermal') {
               const heatRatio =
                 st.workload.id === 'render' ? 0.9 : st.workload.id === 'belajar' ? 0.45 : 0.1;
@@ -633,11 +654,11 @@ export default function Pc3DViewer({
             (hoveredPartLocal === 'power_io' && rec.isPowerIo);
 
           if (isPostHighlight) {
-            mat.emissive.set('#A6331B');
+            mat.emissive.set('#C84B31');
             mat.emissiveIntensity = 0.55 + 0.3 * Math.sin(tSec * 9);
           } else if (isInteractiveHighlight) {
-            mat.emissive.set(PART_META[partId]?.accentColor || '#A6331B');
-            mat.emissiveIntensity = 0.38;
+            mat.emissive.set(PART_META[partId]?.darkAccent || '#FFB4A4');
+            mat.emissiveIntensity = 0.42;
           } else {
             mat.emissive.copy(rec.origEmissive);
             mat.emissiveIntensity = rec.origEmissiveIntensity;
@@ -668,7 +689,7 @@ export default function Pc3DViewer({
           }
 
           p.material.color.copy(tmpCoolColor).lerp(
-            st.workload.id === 'render' ? tmpHotColor : new THREE.Color('#F79B59'),
+            st.workload.id === 'render' ? tmpHotColor : tmpWarmColor,
             Math.max(0, (t - 0.35) / 0.65),
           );
           p.material.opacity = Math.sin(t * Math.PI) * 0.85;
@@ -768,15 +789,15 @@ export default function Pc3DViewer({
     <div
       className={
         isExpanded
-          ? 'fixed inset-3 z-50 flex flex-col overflow-hidden rounded-[26px] border border-[#3B2D2A] bg-[#160B09] shadow-2xl sm:inset-6'
-          : 'relative flex flex-col overflow-hidden rounded-[22px] border border-[#3B2D2A] bg-[#160B09]'
+          ? 'fixed inset-3 z-50 flex flex-col overflow-hidden rounded-[26px] border border-[#58413C] bg-[#1C110E] shadow-2xl sm:inset-6'
+          : 'relative flex flex-col overflow-hidden rounded-[22px] border border-[#58413C] bg-[#1C110E]'
       }
     >
       {/* Top 3D Viewport Header */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#291D1A]/95 px-3 py-2.5 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#40312E] bg-[#291D1A] px-3 py-2.5 sm:px-4">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A6331B]/25 px-3 py-1 text-[10px] font-bold text-[#FBE3DE] sm:text-[11px]">
-            <Box className="h-3.5 w-3.5 text-[#F29D89]" /> Model PC 3D Interaktif (pc.glb)
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#A6331B]/30 px-3 py-1 text-[10px] font-bold text-[#FFB4A4] sm:text-[11px]">
+            <Box className="h-3.5 w-3.5 text-[#FFB4A4]" /> Model PC 3D Interaktif (pc.glb)
           </span>
         </div>
 
@@ -789,7 +810,7 @@ export default function Pc3DViewer({
               className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
                 activeCameraId === cam.id
                   ? 'bg-[#A6331B] text-white'
-                  : 'text-[#D5CAC7] hover:bg-white/10 hover:text-white'
+                  : 'text-[#E0BFB9] hover:bg-[#342724] hover:text-[#FFEDE9]'
               }`}
             >
               {cam.label}
@@ -799,7 +820,7 @@ export default function Pc3DViewer({
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             title={isExpanded ? 'Kecilkan layar' : 'Perbesar tampilan 3D'}
-            className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+            className="ml-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#342724] text-[#F5DDD9] transition hover:bg-[#40312E]"
           >
             {isExpanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
           </button>
@@ -817,21 +838,21 @@ export default function Pc3DViewer({
           className="h-full w-full"
           style={{
             background:
-              'radial-gradient(circle at 50% 42%, #3B2D2A 0%, #221512 62%, #160B09 100%)',
+              'radial-gradient(circle at 50% 42%, #342724 0%, #1C110E 62%, #160B09 100%)',
           }}
         />
 
         {/* Loading Overlay */}
         {!isLoaded && !loadError && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-[#160B09]/92 p-6 text-center">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#A6331B]/25 text-[#F29D89]">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#A6331B]/25 text-[#FFB4A4]">
               <Cpu className="h-6 w-6 animate-spin" />
             </div>
             <div>
-              <p className="text-xs font-bold text-white">Memuat Model 3D PC...</p>
-              <p className="mt-0.5 text-[11px] text-[#D5CAC7]">{loadProgress}% selesai</p>
+              <p className="text-xs font-bold text-[#FFEDE9]">Memuat Model 3D PC...</p>
+              <p className="mt-0.5 font-mono text-[11px] text-[#E0BFB9]">{loadProgress}% selesai</p>
             </div>
-            <div className="h-1.5 w-44 overflow-hidden rounded-full bg-white/10">
+            <div className="h-1.5 w-44 overflow-hidden rounded-full bg-[#342724]">
               <div
                 className="h-full rounded-full bg-[#A6331B] transition-all duration-200"
                 style={{ width: `${Math.max(8, loadProgress)}%` }}
@@ -842,7 +863,7 @@ export default function Pc3DViewer({
 
         {loadError && (
           <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-2 bg-[#160B09]/95 p-6 text-center">
-            <p className="text-xs font-bold text-rose-400">{loadError}</p>
+            <p className="text-xs font-bold text-[#FFB4AB]">{loadError}</p>
           </div>
         )}
 
@@ -851,52 +872,52 @@ export default function Pc3DViewer({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md ${
               isPoweredOn
-                ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40'
+                ? 'bg-[#12533A]/85 text-[#95D4B3] ring-1 ring-[#95D4B3]/40'
                 : isBooting
-                  ? 'bg-[#A6331B]/35 text-[#FBE3DE] ring-1 ring-[#F29D89]/50'
-                  : 'bg-black/45 text-[#D5CAC7] ring-1 ring-white/10'
+                  ? 'bg-[#A6331B]/45 text-[#FFEDE9] ring-1 ring-[#FFB4A4]/50'
+                  : 'bg-[#291D1A]/85 text-[#E0BFB9] ring-1 ring-[#58413C]'
             }`}
           >
             <span
               className={`h-2 w-2 rounded-full ${
                 isPoweredOn
-                  ? 'animate-pulse bg-emerald-400'
+                  ? 'animate-pulse bg-[#95D4B3]'
                   : isBooting
-                    ? 'animate-ping bg-[#F29D89]'
-                    : 'bg-[#8F7F7B]'
+                    ? 'animate-ping bg-[#FFB4A4]'
+                    : 'bg-[#A78A84]'
               }`}
             />
             {isPoweredOn ? 'PC MENYALA' : isBooting ? 'POST AKTIF' : 'SIAGA (MATI)'}
           </span>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white/90 ring-1 ring-white/10 backdrop-blur-md">
-            <Fan className={`h-3 w-3 text-[#38BDF8] ${displayedRpm > 0 ? 'animate-spin' : ''}`} />
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#291D1A]/85 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F5DDD9] ring-1 ring-[#58413C] backdrop-blur-md">
+            <Fan className={`h-3 w-3 text-[#77D2F3] ${displayedRpm > 0 ? 'animate-spin' : ''}`} />
             {displayedRpm} RPM
           </span>
 
-          <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white/90 ring-1 ring-white/10 backdrop-blur-md">
-            <Thermometer className="h-3 w-3 text-[#F29D89]" />
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#291D1A]/85 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F5DDD9] ring-1 ring-[#58413C] backdrop-blur-md">
+            <Thermometer className="h-3 w-3 text-[#FFB4A4]" />
             {displayedTemp}°C
           </span>
 
-          <span className="hidden items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white/90 ring-1 ring-white/10 backdrop-blur-md sm:inline-flex">
-            <Zap className="h-3 w-3 text-[#F59E0B]" />
+          <span className="hidden items-center gap-1 rounded-full bg-[#291D1A]/85 px-2.5 py-1 font-mono text-[10px] font-bold text-[#F5DDD9] ring-1 ring-[#58413C] backdrop-blur-md sm:inline-flex">
+            <Zap className="h-3 w-3 text-[#FFB4A4]" />
             {displayedWatts} W
           </span>
         </div>
 
         {/* Hover Tooltip Pill */}
         {hoveredInfo && (
-          <div className="pointer-events-none absolute right-3 top-3 z-10 max-w-[300px] rounded-2xl border border-[#F29D89]/35 bg-[#1E1210]/95 px-3.5 py-2.5 text-right shadow-lg backdrop-blur-md">
-            <div className="text-xs font-extrabold text-white">{hoveredInfo.name}</div>
-            <div className="mt-0.5 text-[11px] font-medium text-[#FBE3DE]">{hoveredInfo.subtitle}</div>
+          <div className="pointer-events-none absolute right-3 top-3 z-10 max-w-[300px] rounded-2xl border border-[#58413C] bg-[#291D1A]/95 px-3.5 py-2.5 text-right shadow-lg backdrop-blur-md">
+            <div className="text-xs font-extrabold text-[#FFEDE9]">{hoveredInfo.name}</div>
+            <div className="mt-0.5 text-[11px] font-medium text-[#E0BFB9]">{hoveredInfo.subtitle}</div>
           </div>
         )}
 
         {/* Compact POST Boot Sequence Overlay */}
         {isBooting && (
-          <div className="pointer-events-none absolute top-12 left-3 z-10 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#A6331B]/50 bg-[#291D1A]/90 px-3 py-2 backdrop-blur-md">
-            <span className="text-[10px] font-bold text-[#FBE3DE]">POST:</span>
+          <div className="pointer-events-none absolute top-12 left-3 z-10 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#C84B31]/60 bg-[#291D1A]/92 px-3 py-2 backdrop-blur-md">
+            <span className="text-[10px] font-bold text-[#FFB4A4]">POST:</span>
             {BOOT_STEP_PART.map((partKey, idx) => {
               const label = partKey === 'mainboard' ? 'POST' : partKey.toUpperCase();
               const done = idx < bootStep;
@@ -904,12 +925,12 @@ export default function Pc3DViewer({
               return (
                 <span
                   key={partKey}
-                  className={`rounded-full px-2 py-0.5 text-[9px] font-bold ${
+                  className={`rounded-full px-2 py-0.5 font-mono text-[9px] font-bold ${
                     done
-                      ? 'bg-emerald-500/25 text-emerald-300'
+                      ? 'bg-[#12533A] text-[#95D4B3]'
                       : active
                         ? 'animate-pulse bg-[#A6331B] text-white'
-                        : 'bg-white/10 text-[#D5CAC7]'
+                        : 'bg-[#342724] text-[#E0BFB9]'
                   }`}
                 >
                   {label}
@@ -921,16 +942,16 @@ export default function Pc3DViewer({
 
         {/* Interactive Component Inspector Card (shown inside canvas in Fullscreen mode) */}
         {isExpanded && inspectedMeta && (
-          <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-[#F29D89]/35 bg-[#1D110F]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:w-[440px] md:w-[500px] sm:p-5">
+          <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-[#8C716B]/50 bg-[#291D1A]/95 p-4 text-[#F5DDD9] shadow-2xl backdrop-blur-md sm:left-auto sm:w-[480px] md:w-[560px] sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <span className="inline-block rounded-full bg-[#A6331B] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
                   {inspectedMeta.badge}
                 </span>
-                <h3 className="mt-1.5 text-sm font-extrabold text-white sm:text-base">
+                <h3 className="mt-1.5 text-sm font-extrabold text-[#FFEDE9] sm:text-base">
                   {inspectedMeta.name}
                 </h3>
-                <p className="text-[11px] font-semibold text-[#F29D89] sm:text-xs">
+                <p className="font-mono text-[11px] font-semibold text-[#FFB4A4] sm:text-xs">
                   {inspectedMeta.spec}
                 </p>
               </div>
@@ -938,52 +959,52 @@ export default function Pc3DViewer({
                 type="button"
                 onClick={() => onInspectPart?.(null)}
                 aria-label="Tutup panel penjelasan"
-                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#FBE3DE] transition hover:bg-white/20 hover:text-white"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#342724] text-[#E0BFB9] transition hover:bg-[#40312E] hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-3">
-              <div>
-                <div className="text-[10px] font-bold tracking-wider text-[#F29D89] uppercase">
+            <div className="mt-3 grid grid-cols-1 gap-2.5 border-t border-[#58413C]/60 pt-3 sm:grid-cols-2">
+              <div className="rounded-xl bg-[#342724] p-3">
+                <div className="text-[10px] font-bold tracking-wider text-[#FFB4A4] uppercase">
                   Fungsi Utama
                 </div>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#FFF8F6] sm:text-[13px]">
+                <p className="mt-1 text-xs leading-relaxed text-[#FFEDE9] sm:text-[13px]">
                   {inspectedMeta.role}
                 </p>
               </div>
 
               {inspectedMeta.howItWorks && (
-                <div>
-                  <div className="text-[10px] font-bold tracking-wider text-[#D5CAC7] uppercase">
+                <div className="rounded-xl bg-[#342724] p-3">
+                  <div className="text-[10px] font-bold tracking-wider text-[#95D4B3] uppercase">
                     Cara Kerja di Sistem
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#E6D5D1] sm:text-xs">
+                  <p className="mt-1 text-xs leading-relaxed text-[#F5DDD9] sm:text-[13px]">
                     {inspectedMeta.howItWorks}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#291D1A] px-3 py-2 text-[11px]">
-              <span className="font-semibold text-[#D5CAC7]">Jalur Daya:</span>
-              <span className="font-mono font-bold text-[#FBE3DE]">{inspectedMeta.powerRail}</span>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#58413C]/60 bg-[#160B09] px-3 py-2 text-[11px]">
+              <span className="font-semibold text-[#E0BFB9]">Jalur Daya:</span>
+              <span className="font-mono font-bold text-[#77D2F3]">{inspectedMeta.powerRail}</span>
             </div>
           </div>
         )}
 
         {/* Navigation Hint */}
         {(!isExpanded || !inspectedMeta) && (
-          <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-full bg-black/45 px-3 py-1 text-[10px] font-medium text-[#D5CAC7] ring-1 ring-white/10 backdrop-blur-md sm:inline-flex">
-            <RotateCcw className="h-3 w-3 text-[#F29D89]" />
+          <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-full bg-[#291D1A]/85 px-3 py-1 text-[10px] font-medium text-[#E0BFB9] ring-1 ring-[#58413C] backdrop-blur-md sm:inline-flex">
+            <RotateCcw className="h-3 w-3 text-[#FFB4A4]" />
             Seret untuk putar &bull; Scroll untuk zoom &bull; Klik komponen untuk inspeksi
           </div>
         )}
       </div>
 
       {/* Bottom Interactive 3D Simulation Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#291D1A] px-3 py-3 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#40312E] bg-[#291D1A] px-3 py-3 sm:px-4">
         <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
@@ -991,7 +1012,7 @@ export default function Pc3DViewer({
             disabled={isBooting}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-50 ${
               isPoweredOn
-                ? 'bg-emerald-500 text-[#160B09] shadow-[0_0_16px_rgba(16,185,129,0.45)]'
+                ? 'bg-[#2C694E] text-white shadow-[0_0_16px_rgba(44,105,78,0.45)]'
                 : 'bg-[#A6331B] text-white hover:bg-[#C84B31]'
             }`}
           >
@@ -999,7 +1020,7 @@ export default function Pc3DViewer({
             {isBooting ? 'POST...' : isPoweredOn ? 'Matikan PC' : 'Nyalakan PC (POST)'}
           </button>
 
-          <div className="flex items-center gap-1 rounded-full bg-[#3B2D2A] p-0.5">
+          <div className="flex items-center gap-1 rounded-full bg-[#342724] p-0.5">
             {POWER_WORKLOAD_PROFILES.map((prof) => (
               <button
                 key={prof.id}
@@ -1008,7 +1029,7 @@ export default function Pc3DViewer({
                 className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
                   workloadId === prof.id
                     ? 'bg-[#A6331B] text-white'
-                    : 'text-[#D5CAC7] hover:text-white'
+                    : 'text-[#E0BFB9] hover:text-white'
                 }`}
               >
                 {prof.id === 'idle' ? 'Idle' : prof.id === 'belajar' ? 'Belajar' : 'Render 3D'}
@@ -1024,7 +1045,7 @@ export default function Pc3DViewer({
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
               isExploded
                 ? 'bg-[#A6331B] text-white'
-                : 'bg-[#3B2D2A] text-[#F4E2DF] hover:bg-[#4B3A36]'
+                : 'bg-[#342724] text-[#F5DDD9] hover:bg-[#40312E]'
             }`}
           >
             <Layers className="h-3 w-3" /> {isExploded ? 'Satukan' : 'Bongkar 3D'}
@@ -1036,7 +1057,7 @@ export default function Pc3DViewer({
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
               xrayCase
                 ? 'bg-[#A6331B] text-white'
-                : 'bg-[#3B2D2A] text-[#F4E2DF] hover:bg-[#4B3A36]'
+                : 'bg-[#342724] text-[#F5DDD9] hover:bg-[#40312E]'
             }`}
           >
             <Eye className="h-3 w-3" /> X-Ray Casing
@@ -1044,11 +1065,23 @@ export default function Pc3DViewer({
 
           <button
             type="button"
+            onClick={() => setShowWireframe((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
+              showWireframe
+                ? 'bg-[#C84B31] text-white ring-1 ring-[#FFB4A4]/50'
+                : 'bg-[#342724] text-[#F5DDD9] hover:bg-[#40312E]'
+            }`}
+          >
+            <Grid3x3 className="h-3 w-3" /> Wireframe
+          </button>
+
+          <button
+            type="button"
             onClick={() => setShowAirflow((prev) => !prev)}
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
               showAirflow
-                ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/40'
-                : 'bg-[#3B2D2A] text-[#D5CAC7] hover:bg-[#4B3A36]'
+                ? 'bg-[#007F9D]/30 text-[#77D2F3] ring-1 ring-[#77D2F3]/40'
+                : 'bg-[#342724] text-[#E0BFB9] hover:bg-[#40312E]'
             }`}
           >
             <Wind className="h-3 w-3" /> Airflow
@@ -1059,8 +1092,8 @@ export default function Pc3DViewer({
             onClick={() => setShowPowerFlow((prev) => !prev)}
             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
               showPowerFlow
-                ? 'bg-[#A6331B]/30 text-[#FBE3DE] ring-1 ring-[#F29D89]/40'
-                : 'bg-[#3B2D2A] text-[#D5CAC7] hover:bg-[#4B3A36]'
+                ? 'bg-[#A6331B]/35 text-[#FFB4A4] ring-1 ring-[#FFB4A4]/40'
+                : 'bg-[#342724] text-[#E0BFB9] hover:bg-[#40312E]'
             }`}
           >
             <Zap className="h-3 w-3" /> Aliran Daya
@@ -1069,7 +1102,7 @@ export default function Pc3DViewer({
           <button
             type="button"
             onClick={handleCycleRgb}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#3B2D2A] px-2.5 py-1.5 text-[10px] font-bold text-[#F4E2DF] transition hover:bg-[#4B3A36]"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#342724] px-2.5 py-1.5 text-[10px] font-bold text-[#F5DDD9] transition hover:bg-[#40312E]"
           >
             <span
               className="h-2.5 w-2.5 rounded-full"

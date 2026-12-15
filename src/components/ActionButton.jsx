@@ -11,7 +11,7 @@ export default function ActionButton({
     peach: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
     primary: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
     white: 'bg-white text-[#251916] hover:bg-[#FFF0EE]',
-    outline: 'border border-[#F0DBD7] bg-white text-[#251916] hover:bg-[#FFF0EE]',
+    outline: 'border border-[#E0BFB9] bg-white text-[#251916] hover:bg-[#FFF0EE]',
     periwinkle: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
   };
 

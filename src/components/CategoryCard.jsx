@@ -26,7 +26,7 @@ export default function CategoryCard({ module, onOpen, className = '' }) {
     <button
       type="button"
       onClick={() => onOpen(module)}
-      className={`group flex flex-col justify-between gap-4 rounded-2xl border border-[#F0DBD7] bg-white p-5 text-left shadow-[0_6px_22px_rgba(37,25,22,0.03)] transition-all hover:-translate-y-1 hover:border-[#A6331B]/45 hover:shadow-[0_12px_28px_rgba(166,51,27,0.09)] sm:rounded-3xl sm:p-6 ${className}`}
+      className={`group flex flex-col justify-between gap-4 rounded-2xl border border-[#E0BFB9] bg-white p-5 text-left shadow-[0_6px_22px_rgba(37,25,22,0.03)] transition-all hover:-translate-y-1 hover:border-[#A6331B]/45 hover:shadow-[0_12px_28px_rgba(166,51,27,0.09)] sm:rounded-3xl sm:p-6 ${className}`}
     >
       <div className="flex w-full items-center justify-between gap-2">
         <span
@@ -38,14 +38,14 @@ export default function CategoryCard({ module, onOpen, className = '' }) {
         >
           <IconComponent className="h-5 w-5" />
         </span>
-        <span className="rounded-full border border-[#F0DBD7] bg-[#FFF8F6] px-3 py-1 text-[11px] font-semibold text-[#6E5E5A]">
+        <span className="rounded-full border border-[#E0BFB9] bg-[#FFF8F6] px-3 py-1 text-[11px] font-semibold text-[#58413C]">
           {module.tag}
         </span>
       </div>
 
       <div className="flex flex-col gap-1.5">
         <h3 className="text-base font-extrabold text-[#251916] sm:text-[18px]">{module.title}</h3>
-        <p className="text-[13px] leading-relaxed text-[#6E5E5A]">{module.shortDesc}</p>
+        <p className="text-[13px] leading-relaxed text-[#58413C]">{module.shortDesc}</p>
       </div>
 
       {module.subTopics?.length > 0 && (

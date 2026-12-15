@@ -1,43 +1,65 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Work Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
   --color-canvas: #FFF8F6;
   --color-card: #FFFFFF;
   --color-dark-slate: #3B2D2A;
   --color-dark-pill: #291D1A;
-  --color-periwinkle: #A6331B;
-  --color-peach: #C84B31;
-  --color-tint-periwinkle: #FFF0EE;
-  --color-tint-peach: #FBE3DE;
-  --color-tint-slate: #F7ECEA;
+  --color-primary: #A6331B;
+  --color-primary-container: #C84B31;
+  --color-secondary: #2C694E;
+  --color-secondary-container: #AEEECB;
+  --color-tertiary: #00647D;
+  --color-tertiary-container: #007F9D;
   --color-ink: #251916;
-  --color-ink-muted: #6E5E5A;
-  --color-border-subtle: #F0DBD7;
+  --color-ink-muted: #58413C;
+  --color-outline: #8C716B;
+  --color-border-subtle: #E0BFB9;
 }
 
 @layer base {
   :root {
     --surface-canvas: #FFF8F6;
     --surface-card: #FFFFFF;
+    --surface-low: #FFF0EE;
+    --surface-container: #FFE9E5;
+    --surface-high: #FBE3DE;
+    --surface-highest: #F5DDD9;
     --surface-dark-slate: #3B2D2A;
     --surface-dark-pill: #291D1A;
     --brand-primary: #A6331B;
-    --brand-accent: #C84B31;
-    --tint-blush: #FFF0EE;
-    --tint-peach: #FBE3DE;
-    --tint-slate: #F7ECEA;
+    --brand-primary-container: #C84B31;
+    --brand-secondary: #2C694E;
+    --brand-tertiary: #00647D;
     --text-primary: #251916;
-    --text-muted: #6E5E5A;
-    --text-on-dark: #FFFFFF;
-    --text-on-dark-muted: #D5CAC7;
-    --border-subtle: #F0DBD7;
+    --text-muted: #58413C;
+    --text-on-dark: #FFEDE9;
+    --text-on-dark-muted: #E0BFB9;
+    --outline-variant: #E0BFB9;
   }
 
   body {
     font-family: var(--font-sans);
     background-color: var(--surface-canvas);
     color: var(--text-primary);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 }
 
@@ -134,8 +156,8 @@
 
 .flow-node {
   transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .flow-live .flow-node {

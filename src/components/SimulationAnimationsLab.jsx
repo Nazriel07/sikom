@@ -32,7 +32,7 @@ const STAGE_ICON_MAP = {
 const STAGE_STYLE_MAP = {
   input: { bg: '#FFE9E5', color: '#A6331B' },
   process: { bg: '#FBE3DE', color: '#C84B31' },
-  output: { bg: '#DDF6E8', color: '#1E7E4C' },
+  output: { bg: '#DDF6E8', color: '#2C694E' },
   storage: { bg: '#F7ECEA', color: '#3B2D2A' },
 };
 
@@ -45,7 +45,7 @@ const LAB_SPEEDS = [
 const CPU_UNITS = [
   { id: 'ram', title: 'RAM Memori', subtitle: 'Penyimpan Instruksi', icon: MemoryStick, color: '#C84B31', bg: '#FBE3DE' },
   { id: 'cu', title: 'Control Unit', subtitle: 'Fetch & Decode', icon: Layers, color: '#A6331B', bg: '#FFE9E5' },
-  { id: 'alu', title: 'ALU', subtitle: 'Aritmetika & Logika', icon: Cpu, color: '#1E7E4C', bg: '#DDF6E8' },
+  { id: 'alu', title: 'ALU', subtitle: 'Aritmetika & Logika', icon: Cpu, color: '#2C694E', bg: '#DDF6E8' },
   { id: 'register', title: 'Register ACC', subtitle: 'Hasil Sementara', icon: Database, color: '#3B2D2A', bg: '#F7ECEA' },
 ];
 
@@ -82,13 +82,13 @@ function SimulationControlBar({
           type="button"
           onClick={onStop}
           disabled={!isPlaying && !hasStarted}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#F0DBD7] bg-white px-3 py-1.5 text-[11px] font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-45"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E0BFB9] bg-white px-3 py-1.5 text-[11px] font-bold text-[#251916] transition hover:bg-[#FFF0EE] disabled:cursor-not-allowed disabled:opacity-45"
         >
           <Square className="h-3 w-3 fill-current" /> Stop
         </button>
       </div>
 
-      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#6E5E5A]">
+      <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-[#58413C]">
         <span
           className={`h-2 w-2 rounded-full ${
             isPlaying ? 'animate-pulse bg-emerald-500' : hasStarted ? 'bg-[#C84B31]' : 'bg-[#D5CAC7]'
@@ -105,7 +105,7 @@ function BusConnector({ active, completed }) {
     <div className="flex w-7 shrink-0 items-center sm:w-9" aria-hidden="true">
       <div
         className={`relative h-1.5 w-full overflow-hidden rounded-full transition-colors ${
-          active ? 'bg-[#FBE3DE]' : completed ? 'bg-[#A6331B]/40' : 'bg-[#F0DBD7]'
+          active ? 'bg-[#FBE3DE]' : completed ? 'bg-[#A6331B]/40' : 'bg-[#E0BFB9]'
         }`}
       >
         {active && (
@@ -248,7 +248,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
             <h2 className="text-base font-bold text-[#251916] sm:text-[17px]">
               Simulasi Alur Data (Input &rarr; Proses &rarr; Output &rarr; Storage)
             </h2>
-            <p className="mt-0.5 text-[11px] text-[#6E5E5A] sm:text-xs">
+            <p className="mt-0.5 text-[11px] text-[#58413C] sm:text-xs">
               Tekan Play untuk melihat perjalanan paket data biner, atau Stop untuk menghentikan animasi.
             </p>
           </div>
@@ -263,7 +263,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                   className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
                     iposSpeedId === speed.id
                       ? 'bg-white text-[#A6331B] shadow-2xs'
-                      : 'text-[#6E5E5A] hover:text-[#251916]'
+                      : 'text-[#58413C] hover:text-[#251916]'
                   }`}
                 >
                   {speed.label}
@@ -278,7 +278,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                     ? 'bg-[#FFE9E5] text-[#A6331B]'
                     : iposStep >= 0
                       ? 'bg-[#FBE3DE] text-[#A6331B]'
-                      : 'bg-[#FFF0EE] text-[#6E5E5A]'
+                      : 'bg-[#FFF0EE] text-[#58413C]'
               }`}
             >
               {iposPlaying
@@ -305,7 +305,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                   iposScenarioId === scenario.id
                     ? 'border-[#A6331B] bg-[#FFE9E5] text-[#A6331B]'
-                    : 'border-[#F0DBD7] bg-white text-[#6E5E5A] hover:border-[#A6331B]/40'
+                    : 'border-[#E0BFB9] bg-white text-[#58413C] hover:border-[#A6331B]/40'
                 }`}
               >
                 {scenario.label}
@@ -349,7 +349,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                       ? 'border-2 border-[#A6331B] bg-[#FFF0EE]/75 shadow-[0_8px_20px_rgba(166,51,27,0.16)] -translate-y-0.5'
                       : isCompleted
                         ? 'border-emerald-200 bg-emerald-50/40'
-                        : 'border-[#F0DBD7] bg-white'
+                        : 'border-[#E0BFB9] bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -382,13 +382,13 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                     className={`mt-2.5 rounded-xl px-2.5 py-1.5 font-mono text-[10px] font-bold transition-colors ${
                       isActive
                         ? 'bg-[#3B2D2A] text-[#FBE3DE]'
-                        : 'bg-[#FFF8F6] text-[#6E5E5A]'
+                        : 'bg-[#FFF8F6] text-[#58413C]'
                     }`}
                   >
                     {stage.packet}
                   </div>
 
-                  <p className="mt-2 text-[10px] leading-relaxed text-[#6E5E5A]">{stage.detail}</p>
+                  <p className="mt-2 text-[10px] leading-relaxed text-[#58413C]">{stage.detail}</p>
                 </div>
               </Fragment>
             );
@@ -424,7 +424,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 <h2 className="text-base font-bold text-[#251916] sm:text-[17px]">
                   Simulasi Siklus CPU (Fetch &ndash; Decode &ndash; Execute &ndash; Store)
                 </h2>
-                <p className="mt-0.5 text-[11px] text-[#6E5E5A]">
+                <p className="mt-0.5 text-[11px] text-[#58413C]">
                   Amati bagaimana RAM, Control Unit, ALU, dan Register bekerja menjalankan 1 instruksi.
                 </p>
               </div>
@@ -446,7 +446,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                     className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                       cpuPresetId === preset.id
                         ? 'border-[#A6331B] bg-[#FFE9E5] text-[#A6331B]'
-                        : 'border-[#F0DBD7] bg-white text-[#6E5E5A] hover:border-[#A6331B]/40'
+                        : 'border-[#E0BFB9] bg-white text-[#58413C] hover:border-[#A6331B]/40'
                     }`}
                   >
                     {preset.label}
@@ -479,7 +479,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                     className={`flex flex-col justify-between gap-2 rounded-2xl border p-3 transition-all duration-300 ${
                       isUnitActive
                         ? 'border-2 border-[#A6331B] bg-[#FFF0EE]/70 shadow-sm -translate-y-0.5'
-                        : 'border-[#F0DBD7] bg-white'
+                        : 'border-[#E0BFB9] bg-white'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -495,7 +495,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                     </div>
                     <div>
                       <div className="text-xs font-extrabold text-[#251916]">{unit.title}</div>
-                      <div className="text-[10px] text-[#6E5E5A]">{unit.subtitle}</div>
+                      <div className="text-[10px] text-[#58413C]">{unit.subtitle}</div>
                     </div>
                   </div>
                 );
@@ -557,7 +557,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 <h2 className="text-base font-bold text-[#251916] sm:text-[17px]">
                   Simulasi Aliran Daya &amp; Kipas CPU
                 </h2>
-                <p className="mt-0.5 text-[11px] text-[#6E5E5A]">
+                <p className="mt-0.5 text-[11px] text-[#58413C]">
                   Uji perubahan daya PSU dan kecepatan putaran kipas saat beban kerja berubah.
                 </p>
               </div>
@@ -572,7 +572,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                   className={`rounded-full border px-3 py-1 text-[11px] font-bold transition ${
                     powerProfileId === profile.id
                       ? 'border-[#C84B31] bg-[#FBE3DE] text-[#A6331B]'
-                      : 'border-[#F0DBD7] bg-white text-[#6E5E5A] hover:border-[#C84B31]/40'
+                      : 'border-[#E0BFB9] bg-white text-[#58413C] hover:border-[#C84B31]/40'
                   }`}
                 >
                   {profile.label}
@@ -589,10 +589,10 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
               statusText={powerPlaying ? `${displayedWatts}W aktif` : 'Daya dimatikan'}
             />
 
-            <div className="grid grid-cols-12 items-center gap-3 rounded-2xl border border-[#F0DBD7] bg-[#FFF8F6] p-3">
+            <div className="grid grid-cols-12 items-center gap-3 rounded-2xl border border-[#E0BFB9] bg-[#FFF8F6] p-3">
               <div className="col-span-5 flex flex-col items-center justify-center gap-1.5 rounded-xl bg-white p-3">
                 <div
-                  className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#F0DBD7] bg-[#FFF8F6]"
+                  className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#E0BFB9] bg-[#FFF8F6]"
                   style={{ '--fan-duration': powerProfile.fanDuration }}
                 >
                   <Fan
@@ -604,12 +604,12 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 <span className="font-mono text-[11px] font-extrabold text-[#251916]">
                   {displayedRpm} RPM
                 </span>
-                <span className="text-[9px] font-semibold text-[#6E5E5A]">Kipas Pendingin CPU</span>
+                <span className="text-[9px] font-semibold text-[#58413C]">Kipas Pendingin CPU</span>
               </div>
 
               <div className="col-span-7 flex flex-col gap-2.5">
                 <div className="rounded-xl bg-white p-2.5">
-                  <div className="flex items-center justify-between text-[10px] font-bold text-[#6E5E5A]">
+                  <div className="flex items-center justify-between text-[10px] font-bold text-[#58413C]">
                     <span className="inline-flex items-center gap-1">
                       <Zap className="h-3.5 w-3.5 text-[#C84B31]" /> Beban PSU
                     </span>
@@ -628,7 +628,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 </div>
 
                 <div className="rounded-xl bg-white p-2.5">
-                  <div className="flex items-center justify-between text-[10px] font-bold text-[#6E5E5A]">
+                  <div className="flex items-center justify-between text-[10px] font-bold text-[#58413C]">
                     <span className="inline-flex items-center gap-1">
                       <Thermometer className="h-3.5 w-3.5 text-[#A6331B]" /> Suhu CPU
                     </span>
@@ -637,7 +637,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                   <div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-[#F4E2DF]">
                     <div
                       className={`h-full rounded-full transition-all duration-300 ${
-                        displayedTemp >= 70 ? 'bg-[#A6331B]' : 'bg-[#1E7E4C]'
+                        displayedTemp >= 70 ? 'bg-[#A6331B]' : 'bg-[#2C694E]'
                       }`}
                       style={{ width: `${Math.min(100, Math.round((displayedTemp / 100) * 100))}%` }}
                     />
@@ -650,7 +650,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
           <div className="flex flex-col gap-2 rounded-2xl bg-[#FFF0EE] p-3.5">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-bold text-[#A6331B]">Jalur Tegangan PSU 80+ Gold</span>
-              <span className="text-[10px] font-bold text-[#6E5E5A]">
+              <span className="text-[10px] font-bold text-[#58413C]">
                 {powerPlaying ? 'Mengalir' : 'Standby'}
               </span>
             </div>
@@ -674,7 +674,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
               </div>
             ))}
 
-            <p className="mt-0.5 text-[10px] leading-relaxed text-[#6E5E5A]">
+            <p className="mt-0.5 text-[10px] leading-relaxed text-[#58413C]">
               {powerPlaying
                 ? powerProfile.summary
                 : 'Tekan Play untuk mengaktifkan suplai tegangan PSU dan melihat putaran kipas CPU.'}

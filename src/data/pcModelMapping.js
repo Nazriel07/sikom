@@ -19,7 +19,7 @@ export const PART_META = {
     explodeOffset: [0, 0, -0.35],
     dropOffset: [0, 0, 1.3],
     bounds: { center: [-0.498, 0.385, -0.428], size: [2.553, 2.904, 0.314] },
-    focusCamera: { position: [0.45, 0.55, 3.85], target: [-0.45, 0.35, -0.35] },
+    focusCamera: { position: [0.05, 0.38, 3.75], target: [-0.45, 0.38, -0.45] },
   },
   cpu: {
     id: 'cpu',

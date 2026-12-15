@@ -245,6 +245,7 @@ export default function Pc3DViewer({
     const fanRecords = [];
     let currentExplode = 0;
     let cpuCoolerHideProgress = 0;
+    let boardAddonsHideProgress = 0;
     let currentFanRadPerSec = 0;
     let hoveredPartLocal = null;
 
@@ -372,6 +373,14 @@ export default function Pc3DViewer({
           const isPowerIo = POWER_IO_MESHES.has(obj.name);
           const isCaseShell = CASE_SHELL_MESHES.has(obj.name);
           const isCpuCoolerFan = CPU_COOLER_FAN_MESHES.has(obj.name);
+          const isBoardObstructor = partId === 'gpu' || partId === 'ram';
+          const revealOffsetVec = isCpuCoolerFan
+            ? [0.18, 0.28, 0.92]
+            : partId === 'gpu'
+              ? [-0.1, -0.18, 1.05]
+              : partId === 'ram'
+                ? [0.22, 0.08, 0.92]
+                : [0, 0, 0];
           const matName = obj.material?.name || '';
           const isAcrylic = matName === 'AcrilicoFans';
           const isEmisRoxo = matName === 'Emis.Roxo';
@@ -395,6 +404,7 @@ export default function Pc3DViewer({
             isPowerIo,
             isCaseShell,
             isCpuCoolerFan,
+            isBoardObstructor,
             isAcrylic,
             isEmisRoxo,
             isEmisAzul,
@@ -405,9 +415,10 @@ export default function Pc3DViewer({
             origTransparent: Boolean(mat.transparent),
             origDepthWrite: mat.depthWrite !== undefined ? mat.depthWrite : true,
             explodeLocalDelta: toParentLocalDelta(obj, explodeVec),
-            cpuCoolerRevealLocalDelta: isCpuCoolerFan
-              ? toParentLocalDelta(obj, [0.18, 0.28, 0.92])
-              : new THREE.Vector3(0, 0, 0),
+            revealLocalDelta:
+              isCpuCoolerFan || isBoardObstructor
+                ? toParentLocalDelta(obj, revealOffsetVec)
+                : new THREE.Vector3(0, 0, 0),
           });
 
           if (FAN_MESH_CONFIG[obj.name]) {
@@ -464,6 +475,7 @@ export default function Pc3DViewer({
         const rec = meshRecords.find((r) => r.mesh === hit.object);
         if (!rec) continue;
         if (rec.isCpuCoolerFan && cpuCoolerHideProgress > 0.15) continue;
+        if (rec.isBoardObstructor && boardAddonsHideProgress > 0.15) continue;
         if (rec.isAcrylic && intersects.length > 1) continue;
         if (simStateRef.current.xrayCase && rec.isCaseShell && intersects.length > 1) continue;
         return rec;
@@ -630,16 +642,18 @@ export default function Pc3DViewer({
       const selectedPart = st.selectedInspectId || null;
       const selectedMeta = selectedPart ? PART_META[selectedPart] : null;
       const autoXrayForInspect = Boolean(selectedPart && selectedPart !== 'case');
-      const shouldHideCpuFan = selectedPart === 'cpu';
+      const shouldHideCpuFan = selectedPart === 'cpu' || selectedPart === 'mainboard';
+      const shouldHideBoardAddons = selectedPart === 'mainboard';
 
-      cpuCoolerHideProgress = THREE.MathUtils.lerp(
-        cpuCoolerHideProgress,
-        shouldHideCpuFan ? 1 : 0,
-        Math.min(1, dt * 5.2),
-      );
-      if (Math.abs(cpuCoolerHideProgress - (shouldHideCpuFan ? 1 : 0)) < 0.002) {
-        cpuCoolerHideProgress = shouldHideCpuFan ? 1 : 0;
-      }
+      const stepHideProgress = (prev, active) => {
+        if (meshRecords.length === 0) return 0;
+        const speed = active ? 1.45 : 1.7;
+        return active
+          ? Math.min(1, prev + dt * speed)
+          : Math.max(0, prev - dt * speed);
+      };
+      cpuCoolerHideProgress = stepHideProgress(cpuCoolerHideProgress, shouldHideCpuFan);
+      boardAddonsHideProgress = stepHideProgress(boardAddonsHideProgress, shouldHideBoardAddons);
 
       if (selectedMeta?.bounds) {
         const { center, size } = selectedMeta.bounds;
@@ -678,14 +692,21 @@ export default function Pc3DViewer({
         const { mesh, partId } = rec;
         const mat = mesh.material;
         const isSelectedPart = selectedPart === partId;
-        const fanOpacity = rec.isCpuCoolerFan ? Math.max(0, 1 - cpuCoolerHideProgress * 1.18) : 1;
+        const hideProgress = rec.isCpuCoolerFan
+          ? cpuCoolerHideProgress
+          : rec.isBoardObstructor
+            ? boardAddonsHideProgress
+            : 0;
+        const moveEase = hideProgress > 0.001 ? 1 - Math.pow(1 - hideProgress, 2.2) : 0;
+        const revealOpacity =
+          hideProgress <= 0.45 ? 1 : Math.max(0, 1 - (hideProgress - 0.45) / 0.55);
 
-        mesh.visible = fanOpacity > 0.02;
+        mesh.visible = revealOpacity > 0.02;
         mesh.position.copy(rec.explodeLocalDelta).multiplyScalar(currentExplode);
-        if (rec.isCpuCoolerFan && cpuCoolerHideProgress > 0.001) {
+        if (moveEase > 0.001) {
           tmpDeltaVec
-            .copy(rec.cpuCoolerRevealLocalDelta)
-            .multiplyScalar(cpuCoolerHideProgress);
+            .copy(rec.revealLocalDelta)
+            .multiplyScalar(moveEase);
           mesh.position.add(tmpDeltaVec);
         }
         mat.wireframe = Boolean(st.showWireframe);
@@ -694,10 +715,10 @@ export default function Pc3DViewer({
           const wireHex = PART_META[partId]?.darkAccent || '#FFB4A4';
           mat.color.set(wireHex);
           mat.transparent =
-            fanOpacity < 0.99 ||
+            revealOpacity < 0.99 ||
             (!isSelectedPart && (Boolean(selectedPart) || rec.isCaseShell || rec.isAcrylic));
-          if (rec.isCpuCoolerFan && fanOpacity < 0.99) {
-            mat.opacity = fanOpacity;
+          if (revealOpacity < 0.99) {
+            mat.opacity = revealOpacity;
             mat.depthWrite = false;
           } else if (isSelectedPart) {
             mat.opacity = 1;
@@ -718,9 +739,9 @@ export default function Pc3DViewer({
             mat.color.multiplyScalar(0.55);
           }
 
-          if (rec.isCpuCoolerFan && fanOpacity < 0.99) {
+          if (revealOpacity < 0.99) {
             mat.transparent = true;
-            mat.opacity = fanOpacity;
+            mat.opacity = revealOpacity;
             mat.depthWrite = false;
           } else if ((st.xrayCase || autoXrayForInspect) && rec.isCaseShell && !isSelectedPart) {
             mat.transparent = true;

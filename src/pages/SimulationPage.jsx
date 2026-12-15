@@ -58,7 +58,7 @@ export default function SimulationPage({
   onBootSuccess,
   onGoToGame,
 }) {
-  const [selectedInspectId, setSelectedInspectId] = useState('cpu');
+  const [selectedInspectId, setSelectedInspectId] = useState(null);
   const [workloadId, setWorkloadId] = useState('belajar');
   const [isPoweredOn, setIsPoweredOn] = useState(false);
   const [bootStep, setBootStep] = useState(-1);

@@ -23,6 +23,7 @@ import {
 import {
   CAMERA_PRESETS,
   CASE_SHELL_MESHES,
+  CPU_COOLER_FAN_MESHES,
   FAN_MESH_CONFIG,
   PART_META,
   POWER_IO_MESHES,
@@ -243,6 +244,7 @@ export default function Pc3DViewer({
     const meshRecords = [];
     const fanRecords = [];
     let currentExplode = 0;
+    let cpuCoolerHideProgress = 0;
     let currentFanRadPerSec = 0;
     let hoveredPartLocal = null;
 
@@ -369,6 +371,7 @@ export default function Pc3DViewer({
           const partId = resolveMeshPartId(obj.name);
           const isPowerIo = POWER_IO_MESHES.has(obj.name);
           const isCaseShell = CASE_SHELL_MESHES.has(obj.name);
+          const isCpuCoolerFan = CPU_COOLER_FAN_MESHES.has(obj.name);
           const matName = obj.material?.name || '';
           const isAcrylic = matName === 'AcrilicoFans';
           const isEmisRoxo = matName === 'Emis.Roxo';
@@ -391,6 +394,7 @@ export default function Pc3DViewer({
             partId,
             isPowerIo,
             isCaseShell,
+            isCpuCoolerFan,
             isAcrylic,
             isEmisRoxo,
             isEmisAzul,
@@ -401,6 +405,9 @@ export default function Pc3DViewer({
             origTransparent: Boolean(mat.transparent),
             origDepthWrite: mat.depthWrite !== undefined ? mat.depthWrite : true,
             explodeLocalDelta: toParentLocalDelta(obj, explodeVec),
+            cpuCoolerRevealLocalDelta: isCpuCoolerFan
+              ? toParentLocalDelta(obj, [0.18, 0.28, 0.92])
+              : new THREE.Vector3(0, 0, 0),
           });
 
           if (FAN_MESH_CONFIG[obj.name]) {
@@ -456,6 +463,7 @@ export default function Pc3DViewer({
       for (const hit of intersects) {
         const rec = meshRecords.find((r) => r.mesh === hit.object);
         if (!rec) continue;
+        if (rec.isCpuCoolerFan && cpuCoolerHideProgress > 0.15) continue;
         if (rec.isAcrylic && intersects.length > 1) continue;
         if (simStateRef.current.xrayCase && rec.isCaseShell && intersects.length > 1) continue;
         return rec;
@@ -546,6 +554,7 @@ export default function Pc3DViewer({
     const tmpHotColor = new THREE.Color('#C84B31');
     const tmpCoolColor = new THREE.Color('#77D2F3');
     const tmpWarmColor = new THREE.Color('#FFB4A4');
+    const tmpDeltaVec = new THREE.Vector3();
 
     const animate = (now) => {
       if (disposed) return;
@@ -621,6 +630,16 @@ export default function Pc3DViewer({
       const selectedPart = st.selectedInspectId || null;
       const selectedMeta = selectedPart ? PART_META[selectedPart] : null;
       const autoXrayForInspect = Boolean(selectedPart && selectedPart !== 'case');
+      const shouldHideCpuFan = selectedPart === 'cpu';
+
+      cpuCoolerHideProgress = THREE.MathUtils.lerp(
+        cpuCoolerHideProgress,
+        shouldHideCpuFan ? 1 : 0,
+        Math.min(1, dt * 5.2),
+      );
+      if (Math.abs(cpuCoolerHideProgress - (shouldHideCpuFan ? 1 : 0)) < 0.002) {
+        cpuCoolerHideProgress = shouldHideCpuFan ? 1 : 0;
+      }
 
       if (selectedMeta?.bounds) {
         const { center, size } = selectedMeta.bounds;
@@ -659,15 +678,28 @@ export default function Pc3DViewer({
         const { mesh, partId } = rec;
         const mat = mesh.material;
         const isSelectedPart = selectedPart === partId;
+        const fanOpacity = rec.isCpuCoolerFan ? Math.max(0, 1 - cpuCoolerHideProgress * 1.18) : 1;
 
+        mesh.visible = fanOpacity > 0.02;
         mesh.position.copy(rec.explodeLocalDelta).multiplyScalar(currentExplode);
+        if (rec.isCpuCoolerFan && cpuCoolerHideProgress > 0.001) {
+          tmpDeltaVec
+            .copy(rec.cpuCoolerRevealLocalDelta)
+            .multiplyScalar(cpuCoolerHideProgress);
+          mesh.position.add(tmpDeltaVec);
+        }
         mat.wireframe = Boolean(st.showWireframe);
 
         if (st.showWireframe) {
           const wireHex = PART_META[partId]?.darkAccent || '#FFB4A4';
           mat.color.set(wireHex);
-          mat.transparent = !isSelectedPart && (Boolean(selectedPart) || rec.isCaseShell || rec.isAcrylic);
-          if (isSelectedPart) {
+          mat.transparent =
+            fanOpacity < 0.99 ||
+            (!isSelectedPart && (Boolean(selectedPart) || rec.isCaseShell || rec.isAcrylic));
+          if (rec.isCpuCoolerFan && fanOpacity < 0.99) {
+            mat.opacity = fanOpacity;
+            mat.depthWrite = false;
+          } else if (isSelectedPart) {
             mat.opacity = 1;
             mat.depthWrite = true;
           } else if (selectedPart) {
@@ -686,7 +718,11 @@ export default function Pc3DViewer({
             mat.color.multiplyScalar(0.55);
           }
 
-          if ((st.xrayCase || autoXrayForInspect) && rec.isCaseShell && !isSelectedPart) {
+          if (rec.isCpuCoolerFan && fanOpacity < 0.99) {
+            mat.transparent = true;
+            mat.opacity = fanOpacity;
+            mat.depthWrite = false;
+          } else if ((st.xrayCase || autoXrayForInspect) && rec.isCaseShell && !isSelectedPart) {
             mat.transparent = true;
             mat.opacity = autoXrayForInspect ? 0.14 : 0.16;
             mat.depthWrite = false;

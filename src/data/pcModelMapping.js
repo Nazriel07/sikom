@@ -35,8 +35,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [0, 0.15, 1.15],
     dropOffset: [0, 0.3, 1.8],
-    bounds: { center: [-0.491, 0.815, -0.403], size: [0.99, 0.99, 0.265] },
-    focusCamera: { position: [0.25, 1.05, 2.75], target: [-0.49, 0.81, -0.35] },
+    bounds: { center: [-0.485, 0.82, -0.48], size: [0.76, 0.78, 0.14] },
+    focusCamera: { position: [0.18, 1.0, 2.55], target: [-0.48, 0.82, -0.48] },
   },
   ram: {
     id: 'ram',
@@ -126,7 +126,14 @@ export const PART_META = {
 };
 
 // Daftar eksplisit nama mesh pada `public/models/pc.glb` untuk setiap komponen.
+export const CPU_COOLER_FAN_MESHES = new Set([
+  'Cylinder.058_TexturaComp_0',
+  'Gear.018_TexturaComp_0',
+  'Cylinder.057_Ems.Azul_0',
+]);
+
 const CPU_MESHES = new Set([
+  'Cube.080_TexturaComp_0',
   'Cube.143_TexturaComp_0',
   'Cube.144_TexturaComp_0',
   'Cylinder.058_TexturaComp_0',
@@ -184,7 +191,6 @@ const GPU_MESHES = new Set([
 
 const MAINBOARD_MESHES = new Set([
   'Cube.078_TexturaComp_0',
-  'Cube.080_TexturaComp_0',
   'Cube.081_TexturaComp_0',
   'Cube.082_TexturaComp_0',
   'Cube.083_TexturaComp_0',

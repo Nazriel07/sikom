@@ -809,7 +809,7 @@ export default function Pc3DViewer({
       {/* Interactive Three.js Canvas Stage */}
       <div
         className={`relative w-full select-none ${
-          isExpanded ? 'min-h-0 flex-1' : 'h-[480px] sm:h-[560px]'
+          isExpanded ? 'min-h-0 flex-1' : 'h-[430px] sm:h-[490px]'
         }`}
       >
         <div
@@ -919,8 +919,8 @@ export default function Pc3DViewer({
           </div>
         )}
 
-        {/* Interactive Component Inspector Card */}
-        {inspectedMeta && (
+        {/* Interactive Component Inspector Card (shown inside canvas in Fullscreen mode) */}
+        {isExpanded && inspectedMeta && (
           <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-[#F29D89]/35 bg-[#1D110F]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:w-[440px] md:w-[500px] sm:p-5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -974,7 +974,7 @@ export default function Pc3DViewer({
         )}
 
         {/* Navigation Hint */}
-        {!inspectedMeta && (
+        {(!isExpanded || !inspectedMeta) && (
           <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-full bg-black/45 px-3 py-1 text-[10px] font-medium text-[#D5CAC7] ring-1 ring-white/10 backdrop-blur-md sm:inline-flex">
             <RotateCcw className="h-3 w-3 text-[#F29D89]" />
             Seret untuk putar &bull; Scroll untuk zoom &bull; Klik komponen untuk inspeksi

@@ -94,6 +94,18 @@ export default function Pc3DViewer({
 
   const cameraRequestRef = useRef(null);
 
+  useEffect(() => {
+    if (!selectedInspectId) return;
+    const focusCam = PART_META[selectedInspectId]?.focusCamera;
+    if (!focusCam) return;
+    setActiveCameraId(selectedInspectId === 'case' ? 'isometric' : '');
+    cameraRequestRef.current = {
+      position: new THREE.Vector3(...focusCam.position),
+      target: new THREE.Vector3(...focusCam.target),
+      progress: 0,
+    };
+  }, [selectedInspectId]);
+
   const handleSelectCamera = (presetId) => {
     const preset = CAMERA_PRESETS.find((c) => c.id === presetId);
     if (!preset) return;
@@ -170,6 +182,9 @@ export default function Pc3DViewer({
     rgbLightFront.position.set(1.4, -0.1, 0.35);
     scene.add(rgbLightFront);
 
+    const focusLight = new THREE.PointLight('#FFB4A4', 0, 3.6, 1.3);
+    scene.add(focusLight);
+
     // Studio floor disk & subtle grid matching dark SiskomLab tokens
     const floorGeo = new THREE.CircleGeometry(3.3, 48);
     const floorMat = new THREE.MeshStandardMaterial({
@@ -210,6 +225,20 @@ export default function Pc3DViewer({
     scene.add(airflowGroup);
     const powerGroup = new THREE.Group();
     scene.add(powerGroup);
+
+    const selectionBoxBaseGeo = new THREE.BoxGeometry(1, 1, 1);
+    const selectionBoxGeo = new THREE.EdgesGeometry(selectionBoxBaseGeo);
+    selectionBoxBaseGeo.dispose();
+    const selectionBoxMat = new THREE.LineBasicMaterial({
+      color: '#FFB4A4',
+      transparent: true,
+      opacity: 0.92,
+      depthTest: false,
+    });
+    const selectionBox = new THREE.LineSegments(selectionBoxGeo, selectionBoxMat);
+    selectionBox.visible = false;
+    selectionBox.renderOrder = 25;
+    scene.add(selectionBox);
 
     const meshRecords = [];
     const fanRecords = [];
@@ -589,11 +618,47 @@ export default function Pc3DViewer({
       }
 
       const activeHoverPart = hoveredPartLocal === 'power_io' ? null : hoveredPartLocal;
+      const selectedPart = st.selectedInspectId || null;
+      const selectedMeta = selectedPart ? PART_META[selectedPart] : null;
+      const autoXrayForInspect = Boolean(selectedPart && selectedPart !== 'case');
+
+      if (selectedMeta?.bounds) {
+        const { center, size } = selectedMeta.bounds;
+        const exp = selectedMeta.explodeOffset || [0, 0, 0];
+        const pad = selectedPart === 'case' ? 0.08 : 0.07;
+        const pulseScale = 1 + 0.014 * Math.sin(tSec * 5.5);
+
+        selectionBox.visible = true;
+        selectionBox.position.set(
+          center[0] + exp[0] * currentExplode,
+          center[1] + exp[1] * currentExplode,
+          center[2] + exp[2] * currentExplode,
+        );
+        selectionBox.scale.set(
+          (size[0] + pad) * pulseScale,
+          (size[1] + pad) * pulseScale,
+          (size[2] + pad) * pulseScale,
+        );
+        selectionBoxMat.color.set(selectedMeta.darkAccent || '#FFB4A4');
+        selectionBoxMat.opacity = 0.72 + 0.25 * Math.sin(tSec * 5.5);
+
+        focusLight.color.set(selectedMeta.darkAccent || '#FFB4A4');
+        focusLight.position.set(
+          selectionBox.position.x + 0.25,
+          selectionBox.position.y + 0.25,
+          selectionBox.position.z + 1.05,
+        );
+        focusLight.intensity = 2.6;
+      } else {
+        selectionBox.visible = false;
+        focusLight.intensity = 0;
+      }
 
       for (let i = 0; i < meshRecords.length; i++) {
         const rec = meshRecords[i];
         const { mesh, partId } = rec;
         const mat = mesh.material;
+        const isSelectedPart = selectedPart === partId;
 
         mesh.position.copy(rec.explodeLocalDelta).multiplyScalar(currentExplode);
         mat.wireframe = Boolean(st.showWireframe);
@@ -601,15 +666,29 @@ export default function Pc3DViewer({
         if (st.showWireframe) {
           const wireHex = PART_META[partId]?.darkAccent || '#FFB4A4';
           mat.color.set(wireHex);
-          mat.transparent = rec.isCaseShell || rec.isAcrylic;
-          mat.opacity = rec.isCaseShell ? 0.35 : rec.isAcrylic ? 0.2 : 1;
-          mat.depthWrite = !(rec.isCaseShell || rec.isAcrylic);
+          mat.transparent = !isSelectedPart && (Boolean(selectedPart) || rec.isCaseShell || rec.isAcrylic);
+          if (isSelectedPart) {
+            mat.opacity = 1;
+            mat.depthWrite = true;
+          } else if (selectedPart) {
+            mat.opacity = rec.isCaseShell || rec.isAcrylic ? 0.14 : 0.25;
+            mat.depthWrite = false;
+          } else {
+            mat.opacity = rec.isCaseShell ? 0.35 : rec.isAcrylic ? 0.2 : 1;
+            mat.depthWrite = !(rec.isCaseShell || rec.isAcrylic);
+          }
         } else {
           mat.color.copy(rec.origColor);
+          if (isSelectedPart) {
+            tmpColor.set(PART_META[partId]?.darkAccent || '#FFB4A4');
+            mat.color.lerp(tmpColor, 0.24);
+          } else if (selectedPart) {
+            mat.color.multiplyScalar(0.55);
+          }
 
-          if (st.xrayCase && rec.isCaseShell) {
+          if ((st.xrayCase || autoXrayForInspect) && rec.isCaseShell && !isSelectedPart) {
             mat.transparent = true;
-            mat.opacity = 0.16;
+            mat.opacity = autoXrayForInspect ? 0.14 : 0.16;
             mat.depthWrite = false;
           } else {
             mat.transparent = rec.origTransparent;
@@ -623,11 +702,17 @@ export default function Pc3DViewer({
         if (st.showWireframe) {
           const isFocus =
             activeHoverPart === partId ||
-            st.selectedInspectId === partId ||
+            isSelectedPart ||
             activeBootPart === partId;
           mat.emissive.set(PART_META[partId]?.darkAccent || '#FFB4A4');
-          mat.emissiveIntensity = isFocus ? 1.4 : 0.45;
-        } else if (rec.isEmisRoxo || rec.isEmisAzul) {
+          mat.emissiveIntensity = isSelectedPart
+            ? 1.65 + 0.35 * Math.sin(tSec * 5.5)
+            : isFocus
+              ? 1.35
+              : selectedPart
+                ? 0.22
+                : 0.45;
+        } else if ((rec.isEmisRoxo || rec.isEmisAzul) && !(isSelectedPart && (!lightsActive || rgbOff))) {
           if (lightsActive && !rgbOff) {
             if (st.rgbModeId === 'rainbow') {
               const hueShift = rec.isEmisRoxo ? 0 : 0.35;
@@ -650,15 +735,17 @@ export default function Pc3DViewer({
           const isPostHighlight = activeBootPart === partId;
           const isInteractiveHighlight =
             activeHoverPart === partId ||
-            st.selectedInspectId === partId ||
             (hoveredPartLocal === 'power_io' && rec.isPowerIo);
 
           if (isPostHighlight) {
             mat.emissive.set('#C84B31');
             mat.emissiveIntensity = 0.55 + 0.3 * Math.sin(tSec * 9);
+          } else if (isSelectedPart) {
+            mat.emissive.set(PART_META[partId]?.darkAccent || '#FFB4A4');
+            mat.emissiveIntensity = 0.95 + 0.4 * Math.sin(tSec * 5.5);
           } else if (isInteractiveHighlight) {
             mat.emissive.set(PART_META[partId]?.darkAccent || '#FFB4A4');
-            mat.emissiveIntensity = 0.42;
+            mat.emissiveIntensity = 0.52;
           } else {
             mat.emissive.copy(rec.origEmissive);
             mat.emissiveIntensity = rec.origEmissiveIntensity;
@@ -759,6 +846,8 @@ export default function Pc3DViewer({
       powerOrbs.forEach((o) => o.material.dispose());
       floorGeo.dispose();
       floorMat.dispose();
+      selectionBoxGeo.dispose();
+      selectionBoxMat.dispose();
       envTarget.dispose();
 
       const seenTextures = new Set();

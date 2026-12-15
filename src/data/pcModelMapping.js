@@ -18,6 +18,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [0, 0, -0.35],
     dropOffset: [0, 0, 1.3],
+    bounds: { center: [-0.498, 0.385, -0.428], size: [2.553, 2.904, 0.314] },
+    focusCamera: { position: [0.45, 0.55, 3.85], target: [-0.45, 0.35, -0.35] },
   },
   cpu: {
     id: 'cpu',
@@ -33,6 +35,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [0, 0.15, 1.15],
     dropOffset: [0, 0.3, 1.8],
+    bounds: { center: [-0.491, 0.815, -0.403], size: [0.99, 0.99, 0.265] },
+    focusCamera: { position: [0.25, 1.05, 2.75], target: [-0.49, 0.81, -0.35] },
   },
   ram: {
     id: 'ram',
@@ -48,6 +52,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [0.35, 0.12, 1.15],
     dropOffset: [0.25, 0.25, 1.6],
+    bounds: { center: [0.298, 0.847, -0.327], size: [0.567, 1.585, 0.424] },
+    focusCamera: { position: [1.05, 1.05, 2.85], target: [0.3, 0.85, -0.3] },
   },
   ssd: {
     id: 'ssd',
@@ -63,6 +69,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [0.85, -0.25, 0.85],
     dropOffset: [1.1, -0.1, 1.4],
+    bounds: { center: [1.156, -1.03, -0.156], size: [0.606, 0.329, 0.599] },
+    focusCamera: { position: [2.1, -0.55, 2.75], target: [1.15, -1.03, -0.15] },
   },
   psu: {
     id: 'psu',
@@ -78,6 +86,8 @@ export const PART_META = {
     installable: true,
     explodeOffset: [-0.55, -0.75, 0.75],
     dropOffset: [-0.9, -0.35, 1.4],
+    bounds: { center: [-1.009, -1.549, 0.009], size: [1.475, 0.744, 1.103] },
+    focusCamera: { position: [-0.25, -0.85, 3.15], target: [-1.0, -1.55, 0.0] },
   },
   gpu: {
     id: 'gpu',
@@ -93,6 +103,8 @@ export const PART_META = {
     installable: false,
     explodeOffset: [-0.15, -0.22, 1.45],
     dropOffset: [0, -0.2, 1.7],
+    bounds: { center: [-0.738, -0.235, -0.003], size: [2.018, 0.424, 1.065] },
+    focusCamera: { position: [0.2, 0.15, 3.25], target: [-0.74, -0.24, 0.0] },
   },
   case: {
     id: 'case',
@@ -108,6 +120,8 @@ export const PART_META = {
     installable: false,
     explodeOffset: [0, 0, -0.2],
     dropOffset: [0, 0, 0],
+    bounds: { center: [0.029, 0, 0], size: [3.491, 4.2, 1.403] },
+    focusCamera: { position: [2.75, 1.25, 4.7], target: [0.05, -0.05, 0] },
   },
 };
 

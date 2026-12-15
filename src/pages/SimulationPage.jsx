@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   Activity,
   ArrowRight,
+  Box,
   CheckCircle2,
   Cpu,
   Gamepad2,
@@ -9,6 +10,7 @@ import {
   HardDrive,
   Info,
   Layers,
+  LayoutGrid,
   MemoryStick,
   Pause,
   Play,
@@ -20,7 +22,9 @@ import {
 } from 'lucide-react';
 import ActionButton from '../components/ActionButton';
 import BentoCard from '../components/BentoCard';
+import Pc3DViewer from '../components/Pc3DViewer';
 import SimulationAnimationsLab from '../components/SimulationAnimationsLab';
+import { PART_META } from '../data/pcModelMapping';
 import { PC_COMPONENTS } from '../data/siskomData';
 
 const PART_ICON_MAP = {
@@ -61,6 +65,7 @@ export default function SimulationPage({
     message: 'Pasang Mainboard terlebih dahulu, lalu tambahkan Processor, Memory, Storage, dan Power supply.',
   });
   const [isPoweredOn, setIsPoweredOn] = useState(false);
+  const [stageTab, setStageTab] = useState('3d');
 
   // Animasi simulasi
   const [autoPlaying, setAutoPlaying] = useState(false);
@@ -499,27 +504,84 @@ export default function SimulationPage({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold text-[#18191D] sm:text-[17px]">Area perakitan</h2>
-              <p className="text-[11px] text-[#5F6472]">Motherboard &middot; ATX</p>
+              <p className="text-[11px] text-[#5F6472]">
+                {stageTab === '3d' ? 'Simulasi PC 3D Interaktif • pc.glb' : 'Motherboard • ATX'}
+              </p>
             </div>
-            <span className="rounded-full bg-[#F3F3F6] px-3 py-1 text-[10px] font-bold text-[#5F6472] sm:px-3.5 sm:py-1.5 sm:text-[11px]">
-              {installedCount} / {totalParts} TERPASANG
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex items-center rounded-full bg-[#F3F3F6] p-1">
+                <button
+                  type="button"
+                  onClick={() => setStageTab('3d')}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-[11px] ${
+                    stageTab === '3d'
+                      ? 'bg-white text-[#7D78E8] shadow-2xs'
+                      : 'text-[#777984] hover:text-[#18191D]'
+                  }`}
+                >
+                  <Box className="h-3 w-3" /> Simulasi 3D
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStageTab('2d')}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-[11px] ${
+                    stageTab === '2d'
+                      ? 'bg-white text-[#7D78E8] shadow-2xs'
+                      : 'text-[#777984] hover:text-[#18191D]'
+                  }`}
+                >
+                  <LayoutGrid className="h-3 w-3" /> Skema 2D
+                </button>
+              </div>
+              <span className="rounded-full bg-[#F3F3F6] px-3 py-1 text-[10px] font-bold text-[#5F6472] sm:px-3.5 sm:py-1.5 sm:text-[11px]">
+                {installedCount} / {totalParts} TERPASANG
+              </span>
+            </div>
           </div>
 
-          <div className="relative flex flex-col justify-between rounded-[20px] bg-[#F7F7FA] p-3.5 sm:p-5">
-            <div className="mb-3 flex flex-wrap items-start justify-between gap-2 sm:mb-4">
-              <div>
-                <div className="text-xs font-bold text-[#5F6472]">ASUS PRIME B650</div>
-                <div className="text-[10px] text-[#858894]">ATX &middot; Socket AM5 &middot; DDR5</div>
+          {stageTab === '3d' ? (
+            <Pc3DViewer
+              installedParts={installedParts}
+              selectedPartId={selectedPartId}
+              draggedPartId={draggedPartId}
+              animatingPartId={animatingPartId}
+              isBooting={isBooting}
+              bootStep={bootStep}
+              isPoweredOn={isPoweredOn}
+              hasPsu={hasPsu}
+              allInstalled={allInstalled}
+              onAttemptInstall={attemptInstall}
+              onClearDropState={() => {
+                setDraggedPartId(null);
+                setHoverSlotId(null);
+              }}
+              onPowerTest={handlePowerTest}
+              onSelectPartFrom3D={(partId) => {
+                const meta = PART_META[partId];
+                if (meta) {
+                  setFeedback({
+                    type: 'info',
+                    title: `Inspeksi 3D: ${meta.name}`,
+                    message: meta.role,
+                  });
+                }
+              }}
+            />
+          ) : (
+            <div className="relative flex flex-col justify-between rounded-[20px] bg-[#F7F7FA] p-3.5 sm:p-5">
+              <div className="mb-3 flex flex-wrap items-start justify-between gap-2 sm:mb-4">
+                <div>
+                  <div className="text-xs font-bold text-[#5F6472]">ASUS PRIME B650</div>
+                  <div className="text-[10px] text-[#858894]">ATX &middot; Socket AM5 &middot; DDR5</div>
+                </div>
+                {selectedPartId && (
+                  <span className="rounded-full bg-[#7D78E8] px-3 py-1 text-[10px] font-bold text-white">
+                    Ketuk Slot Target
+                  </span>
+                )}
               </div>
-              {selectedPartId && (
-                <span className="rounded-full bg-[#7D78E8] px-3 py-1 text-[10px] font-bold text-white">
-                  Ketuk Slot Target
-                </span>
-              )}
-            </div>
 
-            <div className="mx-auto w-full max-w-[430px]">
+              <div className="mx-auto w-full max-w-[430px]">
               <div
                 onDragOver={(e) => {
                   if (!hasMainboard) {
@@ -683,9 +745,11 @@ export default function SimulationPage({
                 </div>
               </div>
             </div>
+          </div>
+          )}
 
-            {isBooting && (
-              <div className="mt-3 rounded-2xl border border-[#7D78E8]/30 bg-[#EEEEFC] p-3 sm:mt-4 sm:p-3.5">
+          {isBooting && (
+            <div className="rounded-2xl border border-[#7D78E8]/30 bg-[#EEEEFC] p-3 sm:p-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="flex items-center gap-1.5 text-[11px] font-bold text-[#7D78E8]">
                     <Activity className="h-3.5 w-3.5 animate-pulse" /> Sesi POST berjalan
@@ -725,29 +789,28 @@ export default function SimulationPage({
               </div>
             )}
 
-            <div className="mt-3 flex items-center justify-between sm:mt-4">
-              <div className="inline-flex items-center gap-2 rounded-xl bg-white px-3 py-1.5 text-[11px] font-semibold text-[#18191D] shadow-2xs sm:px-3.5 sm:py-2">
-                <span
-                  className={`h-2.5 w-2.5 rounded-full ${
-                    isPoweredOn
-                      ? 'bg-emerald-500 animate-pulse'
-                      : isBooting
-                        ? 'bg-[#7D78E8] animate-pulse'
-                        : allInstalled
-                          ? 'bg-[#7D78E8]'
-                          : 'bg-[#F79B59]'
-                  }`}
-                />
-                <span>
-                  {isPoweredOn
-                    ? 'Sistem menyala normal'
+          <div className="flex items-center justify-between">
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#F7F7FA] px-3 py-1.5 text-[11px] font-semibold text-[#18191D] sm:px-3.5 sm:py-2">
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  isPoweredOn
+                    ? 'bg-emerald-500 animate-pulse'
                     : isBooting
-                      ? 'Menjalankan POST...'
+                      ? 'bg-[#7D78E8] animate-pulse'
                       : allInstalled
-                        ? 'Semua komponen terpasang'
-                        : 'Papan siap dirakit'}
-                </span>
-              </div>
+                        ? 'bg-[#7D78E8]'
+                        : 'bg-[#F79B59]'
+                }`}
+              />
+              <span>
+                {isPoweredOn
+                  ? 'Sistem menyala normal'
+                  : isBooting
+                    ? 'Menjalankan POST...'
+                    : allInstalled
+                      ? 'Semua komponen terpasang'
+                      : 'Papan siap dirakit'}
+              </span>
             </div>
           </div>
 

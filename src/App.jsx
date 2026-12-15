@@ -10,16 +10,25 @@ import SimulationPage from './pages/SimulationPage';
 export default function App() {
   const [activeTab, setActiveTab] = useState('beranda');
   const [activeModuleId, setActiveModuleId] = useState(CATEGORY_MODULES[0].id);
+  const [materiViewMode, setMateriViewMode] = useState('list');
   const [xp, setXp] = useState(420);
   const [installedParts, setInstalledParts] = useState([]);
 
   const totalParts = PC_COMPONENTS.length;
   const progressPercent = Math.round((installedParts.length / totalParts) * 100);
 
-  const handleOpenMateri = (moduleId) => {
+  const handleSelectTab = (tabId) => {
+    if (tabId === 'materi') {
+      setMateriViewMode('list');
+    }
+    setActiveTab(tabId);
+  };
+
+  const handleOpenMateri = (moduleId, openDetail = true) => {
     if (moduleId) {
       setActiveModuleId(moduleId);
     }
+    setMateriViewMode(openDetail ? 'detail' : 'list');
     setActiveTab('materi');
   };
 
@@ -45,9 +54,9 @@ export default function App() {
     <div className="flex min-h-screen flex-col bg-[#FFF8F6] text-[#251916]">
       <Navbar
         activeTab={activeTab}
-        onSelectTab={(tabId) => setActiveTab(tabId)}
+        onSelectTab={handleSelectTab}
         xp={xp}
-        onStartLearning={() => handleOpenMateri(CATEGORY_MODULES[0].id)}
+        onStartLearning={() => handleOpenMateri(CATEGORY_MODULES[0].id, true)}
       />
 
       <main className="flex-1">
@@ -57,7 +66,7 @@ export default function App() {
             progressPercent={progressPercent}
             installedCount={installedParts.length}
             totalParts={totalParts}
-            onOpenModule={(mod) => handleOpenMateri(mod.id)}
+            onOpenModule={(mod, openDetail = true) => handleOpenMateri(mod?.id, openDetail)}
             onStartSimulation={() => setActiveTab('simulasi')}
             onStartGame={() => setActiveTab('game')}
           />
@@ -67,6 +76,8 @@ export default function App() {
           <MateriPage
             modules={CATEGORY_MODULES}
             activeModuleId={activeModuleId}
+            viewMode={materiViewMode}
+            onChangeViewMode={setMateriViewMode}
             onSelectModule={setActiveModuleId}
             onBack={() => setActiveTab('beranda')}
             onStartSimulation={() => setActiveTab('simulasi')}
@@ -93,7 +104,7 @@ export default function App() {
         )}
       </main>
 
-      <Footer onSelectTab={(tabId) => setActiveTab(tabId)} />
+      <Footer onSelectTab={handleSelectTab} />
     </div>
   );
 }

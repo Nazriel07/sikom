@@ -324,7 +324,7 @@ export default function DashboardPage({
             </div>
             <button
               type="button"
-              onClick={() => onOpenModule(modules[0])}
+              onClick={() => onOpenModule(modules[0], false)}
               className="inline-flex w-fit items-center gap-1 text-xs font-bold text-[#A6331B] transition hover:underline sm:text-sm"
             >
               Lihat rincian bab <ArrowRight className="h-4 w-4" />

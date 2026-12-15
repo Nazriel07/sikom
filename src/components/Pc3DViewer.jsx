@@ -887,9 +887,9 @@ export default function Pc3DViewer({
 
         {/* Hover Tooltip Pill */}
         {hoveredInfo && (
-          <div className="pointer-events-none absolute right-3 top-3 z-10 max-w-[230px] rounded-2xl border border-white/15 bg-[#291D1A]/90 px-3 py-2 text-right backdrop-blur-md">
-            <div className="text-[11px] font-extrabold text-white">{hoveredInfo.name}</div>
-            <div className="text-[10px] font-medium text-[#D5CAC7]">{hoveredInfo.subtitle}</div>
+          <div className="pointer-events-none absolute right-3 top-3 z-10 max-w-[300px] rounded-2xl border border-[#F29D89]/35 bg-[#1E1210]/95 px-3.5 py-2.5 text-right shadow-lg backdrop-blur-md">
+            <div className="text-xs font-extrabold text-white">{hoveredInfo.name}</div>
+            <div className="mt-0.5 text-[11px] font-medium text-[#FBE3DE]">{hoveredInfo.subtitle}</div>
           </div>
         )}
 
@@ -921,37 +921,54 @@ export default function Pc3DViewer({
 
         {/* Interactive Component Inspector Card */}
         {inspectedMeta && (
-          <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-white/15 bg-[#291D1A]/95 p-3 text-white shadow-xl backdrop-blur-md sm:left-auto sm:w-[320px] sm:p-3.5">
-            <div className="flex items-start justify-between gap-2">
+          <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-[#F29D89]/35 bg-[#1D110F]/95 p-4 text-white shadow-2xl backdrop-blur-md sm:left-auto sm:w-[440px] md:w-[500px] sm:p-5">
+            <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <span
-                  className="inline-block rounded-full px-2 py-0.5 text-[9px] font-extrabold tracking-wider"
-                  style={{
-                    backgroundColor: `${inspectedMeta.accentColor}26`,
-                    color: inspectedMeta.accentColor,
-                  }}
-                >
+                <span className="inline-block rounded-full bg-[#A6331B] px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white">
                   {inspectedMeta.badge}
                 </span>
-                <h3 className="mt-1 truncate text-xs font-extrabold text-white sm:text-sm">
+                <h3 className="mt-1.5 text-sm font-extrabold text-white sm:text-base">
                   {inspectedMeta.name}
                 </h3>
-                <p className="text-[10px] font-semibold text-[#D5CAC7]">{inspectedMeta.spec}</p>
+                <p className="text-[11px] font-semibold text-[#F29D89] sm:text-xs">
+                  {inspectedMeta.spec}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => onInspectPart?.(null)}
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#D5CAC7] hover:bg-white/20 hover:text-white"
+                aria-label="Tutup panel penjelasan"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#FBE3DE] transition hover:bg-white/20 hover:text-white"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="mt-2 text-[11px] leading-relaxed text-[#F4E2DF]">{inspectedMeta.role}</p>
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-white/10 pt-3">
+              <div>
+                <div className="text-[10px] font-bold tracking-wider text-[#F29D89] uppercase">
+                  Fungsi Utama
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#FFF8F6] sm:text-[13px]">
+                  {inspectedMeta.role}
+                </p>
+              </div>
 
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-xl bg-white/5 px-2.5 py-1.5 text-[10px]">
-              <span className="text-[#D5CAC7]">Jalur Daya:</span>
-              <span className="font-mono font-bold text-[#F29D89]">{inspectedMeta.powerRail}</span>
+              {inspectedMeta.howItWorks && (
+                <div>
+                  <div className="text-[10px] font-bold tracking-wider text-[#D5CAC7] uppercase">
+                    Cara Kerja di Sistem
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-[#E6D5D1] sm:text-xs">
+                    {inspectedMeta.howItWorks}
+                  </p>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#291D1A] px-3 py-2 text-[11px]">
+              <span className="font-semibold text-[#D5CAC7]">Jalur Daya:</span>
+              <span className="font-mono font-bold text-[#FBE3DE]">{inspectedMeta.powerRail}</span>
             </div>
           </div>
         )}

@@ -4,140 +4,233 @@ export const CATEGORY_MODULES = [
     tag: 'Konsep Dasar',
     title: 'Definisi Sistem Komputer',
     shortDesc:
-      'Sistem yang terdiri dari perangkat keras, perangkat lunak, dan pengguna yang saling bekerja sama.',
-    meta: '3 Pilar • Dasar',
+      'Sekumpulan perangkat yang saling terhubung dan bekerja sistematis menerima data, mengolahnya, dan menghasilkan informasi.',
+    meta: '3 Komponen • Dasar',
     accentColor: '#0E7490',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
-      'Sistem komputer adalah gabungan hardware, software, dan brainware yang terorganisasi untuk menerima data, mengolahnya, menyimpan, serta menampilkan hasil.',
+      'Sistem komputer adalah sekumpulan perangkat yang saling terhubung dan bekerja secara sistematis untuk menerima data, mengolahnya, dan menghasilkan informasi yang bermanfaat bagi pengguna. Agar bisa berfungsi dan membantu pekerjaan sehari-hari, sistem komputer wajib memiliki tiga komponen utama yang tidak bisa dipisahkan, yaitu perangkat keras, perangkat lunak, dan pengguna.',
     subTopics: [
-      { name: 'Hardware', detail: 'Komponen fisik yang dapat dilihat dan disentuh, seperti CPU, RAM, keyboard, dan monitor.' },
-      { name: 'Software', detail: 'Program dan instruksi yang mengatur serta menjalankan fungsi perangkat keras.' },
-      { name: 'Brainware', detail: 'Manusia yang merancang, mengoperasikan, mengelola, dan memanfaatkan sistem komputer.' },
+      {
+        name: 'Perangkat Keras (Hardware)',
+        detail:
+          'Seluruh komponen fisik komputer yang memiliki bentuk nyata, dapat dilihat secara langsung, dan dapat disentuh.',
+      },
+      {
+        name: 'Perangkat Lunak (Software)',
+        detail:
+          'Sekumpulan data elektronik, program, dan instruksi digital yang tersimpan di dalam komputer untuk mengatur serta mengendalikan cara kerja hardware.',
+      },
+      {
+        name: 'Pengguna (Brainware)',
+        detail:
+          'Manusia yang mengoperasikan, mengendalikan, merancang, dan mengelola sistem komputer.',
+      },
     ],
-    funFact: 'Ketiga pilar sistem komputer tidak dapat bekerja optimal jika hanya satu komponennya yang ada!',
+    funFact:
+      'Ketiga komponen utama sistem komputer (Hardware, Software, dan Brainware) saling bergantung dan tidak bisa dipisahkan agar komputer dapat berfungsi!',
   },
   {
     id: 'input',
     tag: 'Hardware',
     title: 'Perangkat Input',
     shortDesc:
-      'Komponen untuk memasukkan data atau perintah ke dalam sistem komputer.',
-    meta: '5 Perangkat • Input',
+      'Pintu masuk pertama komputer untuk menangkap data atau perintah lalu mengubahnya menjadi sinyal biner 0 dan 1.',
+    meta: '3 Perangkat • Input',
     accentColor: '#A6331B',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
-      'Perangkat input mengubah aksi, suara, gambar, atau dokumen fisik menjadi sinyal digital yang dapat diproses komputer.',
+      'Perangkat input adalah pintu masuk pertama pada komputer. Fungsinya adalah menangkap data, perintah, atau sinyal dari dunia luar (manusia/lingkungan) dan mengubahnya menjadi sinyal digital berupa kode biner 0 dan 1, agar bisa dibaca serta diolah oleh komputer. Tanpa perangkat input, pengguna tidak bisa memberikan perintah apa pun kepada komputer.',
     subTopics: [
-      { name: 'Keyboard', detail: 'Memasukkan teks, angka, simbol, dan shortcut perintah melalui tombol.' },
-      { name: 'Mouse', detail: 'Menggerakkan penunjuk, memilih objek, dan memberikan perintah dengan tombol atau gulir.' },
-      { name: 'Mikrofon', detail: 'Mengubah gelombang suara menjadi sinyal digital untuk rekaman atau komunikasi.' },
-      { name: 'Scanner', detail: 'Mengubah dokumen atau gambar fisik menjadi data digital.' },
-      { name: 'Webcam', detail: 'Menangkap gambar atau video untuk digunakan dalam komunikasi visual.' },
+      {
+        name: 'Keyboard',
+        detail:
+          'Perangkat input yang berisi susunan tombol huruf, angka, simbol, dan tombol fungsi khusus (Enter, Esc, dan Ctrl). Saat ditekan, keyboard dapat mengirimkan sinyal ke komputer untuk diterjemahkan.',
+      },
+      {
+        name: 'Mouse',
+        detail:
+          'Perangkat yang mendeteksi gerakan tangan di permukaan datar untuk menggerakkan kursor di layar.',
+      },
+      {
+        name: 'Mikrofon',
+        detail:
+          'Perangkat input audio yang menangkap getaran gelombang suara analog dari manusia atau lingkungan sekitar, lalu mengubahnya menjadi data audio digital.',
+      },
     ],
-    funFact: 'Touchscreen adalah perangkat input sekaligus output karena menerima sentuhan dan menampilkan hasil.',
+    funFact:
+      'Semua perintah dari perangkat input diterjemahkan menjadi kode biner 0 dan 1 sebelum diproses komputer!',
   },
   {
     id: 'process',
     tag: 'Hardware',
     title: 'Perangkat Proses',
     shortDesc:
-      'Komponen yang mengolah data dan mengatur jalannya instruksi pada komputer.',
-    meta: '4 Komponen • Proses',
+      'Pusat kendali dan ruang kerja utama tempat seluruh data mentah dihitung, diterjemahkan, dan diolah menjadi informasi.',
+    meta: '3 Komponen • Proses',
     accentColor: '#0E7490',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
-      'CPU, RAM, GPU, dan motherboard bekerja bersama untuk memproses instruksi, menyimpan data aktif, menghasilkan grafis, serta menghubungkan seluruh komponen.',
+      'Setelah data masuk lewat perangkat input, data tersebut dikirim ke perangkat proses. Bagian ini adalah pusat kendali dan ruang kerja utama komputer tempat seluruh data mentah dihitung, diterjemahkan, dan diolah menjadi informasi.',
     subTopics: [
-      { name: 'CPU', detail: 'Mengambil, menerjemahkan, dan menjalankan instruksi melalui ALU dan Control Unit.' },
-      { name: 'RAM', detail: 'Menampung data dan program yang sedang aktif; bersifat sementara atau volatil.' },
-      { name: 'GPU', detail: 'Memproses dan mempercepat rendering gambar, video, animasi, dan komputasi paralel.' },
-      { name: 'Motherboard', detail: 'Papan utama sebagai penghubung CPU, RAM, penyimpanan, daya, dan perangkat lain.' },
+      {
+        name: 'CPU (Central Processing Unit)',
+        detail:
+          'CPU merupakan “otak” komputer yang bertugas mengambil instruksi dari memori, menerjemahkannya, lalu mengeksekusi perhitungan aritmatika dan logika.',
+      },
+      {
+        name: 'RAM (Random Access Memory)',
+        detail:
+          'Ruang penyimpanan sementara berkecepatan sangat tinggi yang berfungsi agar CPU bisa mengaksesnya dengan instan tanpa harus menunggu lama dari penyimpanan utama, namun RAM bergantung pada daya listrik.',
+      },
+      {
+        name: 'GPU (Graphics Processing Unit)',
+        detail:
+          'Prosesor khusus yang dirancang untuk mengolah dan merender data visual seperti gambar, video, animasi, dan objek 3D guna meringankan beban kerja CPU dan membuat tampilan antarmuka berjalan mulus.',
+      },
     ],
-    funFact: 'Satu prosesor modern dapat menjalankan miliaran siklus instruksi setiap detik!',
+    funFact:
+      'GPU membantu meringankan beban kerja CPU saat komputer merender gambar, video, animasi, maupun objek 3D!',
   },
   {
     id: 'output',
     tag: 'Hardware',
     title: 'Perangkat Output',
     shortDesc:
-      'Komponen yang menampilkan atau mengeluarkan hasil pengolahan komputer.',
-    meta: '4 Perangkat • Output',
+      'Menerjemahkan sinyal digital hasil olahan komputer menjadi bentuk fisik yang dapat dilihat, didengar, atau dibaca manusia.',
+    meta: '3 Perangkat • Output',
     accentColor: '#3B2D2A',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
-      'Perangkat output menyajikan hasil proses dalam bentuk visual, suara, cetakan, atau media fisik lain.',
+      'Meskipun data telah selesai diolah oleh perangkat proses, hasilnya masih berupa sinyal digital yang tidak bisa dipahami langsung oleh manusia. Di sinilah peran perangkat output, yaitu menerjemahkan sinyal digital komputer menjadi bentuk fisik yang bisa dilihat, didengar, atau dibaca oleh pengguna.',
     subTopics: [
-      { name: 'Monitor', detail: 'Menampilkan teks, gambar, video, dan antarmuka aplikasi secara visual.' },
-      { name: 'Speaker', detail: 'Mengubah sinyal audio digital menjadi suara yang dapat didengar.' },
-      { name: 'Headphone', detail: 'Mengeluarkan audio langsung ke telinga pengguna secara pribadi.' },
-      { name: 'Printer', detail: 'Mencetak dokumen atau gambar dari bentuk digital menjadi media kertas.' },
+      {
+        name: 'Monitor',
+        detail:
+          'Perangkat output visual utama yang menampilkan informasi dalam bentuk teks, gambar, dan video secara real-time melalui piksel.',
+      },
+      {
+        name: 'Speaker',
+        detail:
+          'Perangkat output audio yang menggetarkan membran di dalamnya untuk menghasilkan gelombang suara.',
+      },
+      {
+        name: 'Printer',
+        detail:
+          'Perangkat output yang mencetak hasil olahan digital seperti dokumen atau foto ke atas media fisik berupa kertas menggunakan tinta.',
+      },
     ],
-    funFact: 'Monitor adalah alat output, sedangkan webcam yang menyertainya berfungsi sebagai input!',
+    funFact:
+      'Tanpa perangkat output, hasil olahan komputer hanyalah sinyal digital yang tidak bisa dilihat atau didengar manusia secara langsung!',
   },
   {
     id: 'software',
     tag: 'Perangkat Lunak',
-    title: 'Software',
+    title: 'Komponen Perangkat Lunak (Software)',
     shortDesc:
-      'Program yang mengatur perangkat keras dan membantu pengguna menyelesaikan pekerjaan.',
-    meta: '4 Jenis • Software',
+      'Sekumpulan data elektronik, program, dan instruksi digital untuk mengatur serta mengendalikan cara kerja hardware.',
+    meta: '4 Kategori • Software',
     accentColor: '#1E7E4C',
     tintBg: '#AEEECB',
     iconColor: '#1E7E4C',
     overview:
-      'Software adalah sekumpulan instruksi digital yang mengendalikan perangkat keras dan menyediakan layanan kepada pengguna.',
+      'Software atau perangkat lunak adalah sekumpulan data elektronik, program, dan instruksi digital yang tersimpan di dalam komputer untuk mengatur serta mengendalikan cara kerja perangkat keras (hardware). Berbeda dengan hardware, software tidak memiliki bentuk fisik yang bisa disentuh dan berupa kode-kode perintah yang membuat komputer dapat menjalankan berbagai tugas sesuai keinginan pengguna.',
     subTopics: [
-      { name: 'Sistem Operasi', detail: 'Jembatan antara hardware dan pengguna. Contoh: Windows, macOS, dan Linux.' },
-      { name: 'Program Aplikasi', detail: 'Digunakan untuk tugas tertentu, misalnya Microsoft Word, Chrome, dan Adobe Photoshop.' },
-      { name: 'Bahasa Pemrograman', detail: 'Alat untuk menulis instruksi komputer, seperti C, Python, dan JavaScript.' },
-      { name: 'Program Bantu', detail: 'Membantu pemeliharaan, keamanan, dan optimasi, seperti antivirus dan disk cleaner.' },
+      {
+        name: 'Sistem Operasi',
+        detail:
+          'Perangkat lunak inti yang pertama kali berjalan saat komputer dinyalakan dan bertugas sebagai jembatan penghubung antara pengguna, program aplikasi, dan perangkat keras. OS mengelola alokasi RAM, penyimpanan file, perangkat I/O, dan tampilan antarmuka. Contoh: Windows, Linux, dan macOS.',
+      },
+      {
+        name: 'Program Aplikasi',
+        detail:
+          'Perangkat lunak yang dirancang khusus untuk membantu pengguna menyelesaikan aktivitas spesifik secara langsung. Contohnya seperti Microsoft Word, Google Docs, dan Adobe Photoshop.',
+      },
+      {
+        name: 'Bahasa Pemrograman',
+        detail:
+          'Perangkat lunak berupa kosakata, simbol, dan aturan tata bahasa (sintaks) khusus yang digunakan oleh programmer untuk menulis daftar instruksi agar komputer mau melakukan tugas tertentu—mulai dari sistem operasi, aplikasi, situs web, hingga gim.',
+      },
+      {
+        name: 'Utility Software (Program Bantu)',
+        detail:
+          'Perangkat lunak pendukung yang dirancang khusus untuk merawat, mengamankan, mendiagnosis, dan mengoptimalkan kinerja sistem komputer agar tetap berjalan stabil, cepat, dan terhindar dari kerusakan sistem. Contohnya seperti antivirus dan disk cleaner.',
+      },
     ],
-    funFact: 'Tanpa sistem operasi, pengguna tidak dapat mengatur penggunaan hardware secara praktis!',
+    funFact:
+      'Tanpa sistem operasi, komputer hanyalah rangkaian elektronik mati yang tidak bisa memahami perintah manusia!',
   },
   {
     id: 'brainware',
     tag: 'Pengguna',
-    title: 'Brainware',
+    title: 'Komponen Pengguna (Brainware)',
     shortDesc:
-      'Manusia yang merancang, mengoperasikan, mengelola, dan memanfaatkan sistem komputer.',
-    meta: 'Peran Manusia • Pengguna',
+      'Manusia yang mengoperasikan, mengendalikan, merancang, dan mengelola sistem komputer.',
+    meta: '4 Tingkatan • Brainware',
     accentColor: '#A6331B',
     tintBg: '#FFE9E5',
     iconColor: '#A6331B',
     overview:
-      'Brainware adalah peran manusia dalam sistem komputer. Mereka menentukan tujuan, memberi instruksi, mengelola data, dan mengambil manfaat dari hasil komputer.',
+      'Brainware adalah manusia yang mengoperasikan, mengendalikan, merancang, dan mengelola sistem komputer. Secanggih apa pun spesifikasi perangkat keras dan selengkap apa pun perangkat lunaknya, komputer tetap membutuhkan kendali dan kecerdasan manusia untuk menentukan tujuan penggunaannya.',
     subTopics: [
-      { name: 'Operator', detail: 'Mengoperasikan komputer dan aplikasi untuk menjalankan tugas sehari-hari.' },
-      { name: 'Programmer', detail: 'Merancang dan menulis kode untuk membuat atau memelihara perangkat lunak.' },
-      { name: 'Administrator', detail: 'Mengelola, mengamankan, dan memantau pengguna serta sistem komputer.' },
-      { name: 'Pengguna Akhir', detail: 'Memanfaatkan aplikasi untuk belajar, bekerja, berkomunikasi, atau berkreativitas.' },
+      {
+        name: 'Operator / End-User',
+        detail:
+          'Orang yang menjalankan aplikasi komputer untuk kebutuhan sehari-hari, seperti pelajar yang mengetik tugas, kasir minimarket, atau desainer grafis.',
+      },
+      {
+        name: 'Programmer',
+        detail:
+          'Orang yang merancang dan menulis kode program menggunakan bahasa pemrograman untuk menciptakan perangkat lunak baru.',
+      },
+      {
+        name: 'System Analyst',
+        detail:
+          'Orang yang merancang alur kerja sistem secara keseluruhan, menganalisis kebutuhan pengguna, serta merumuskan solusi teknologi sebelum dibuat oleh programmer.',
+      },
+      {
+        name: 'Administrator',
+        detail:
+          'Orang yang bertugas mengelola, memelihara keamanan, dan memastikan server atau jaringan komputer suatu instansi berjalan lancar tanpa kendala.',
+      },
     ],
-    funFact: 'Komputer hanya mengerjakan instruksi; penentuan tujuan, kreativitas, dan keputusan tetap berasal dari manusia.',
+    funFact:
+      'Secanggih apa pun hardware dan selengkap apa pun software, komputer tetap membutuhkan kecerdasan manusia untuk menentukan tujuan penggunaannya!',
   },
   {
     id: 'sistem-kerja',
     tag: 'Alur Sistem',
-    title: 'Sistem Kerja Komputer',
+    title: 'Siklus Kerja Hardware (Input → Proses → Output)',
     shortDesc:
-      'Memahami alur input, proses, dan output beserta penyimpanan hasil.',
-    meta: 'IPOS • Siklus Kerja',
+      'Alur kerja sistematis perangkat keras dalam menerima, mengolah, dan menyajikan informasi.',
+    meta: 'IPOS • Siklus Data',
     accentColor: '#3B2D2A',
     tintBg: '#FBE3DE',
     iconColor: '#A6331B',
     overview:
-      'Sistem kerja komputer berlangsung berurutan: menerima data melalui input, memproses data pada CPU dan RAM, lalu menampilkan atau menyimpan hasil.',
+      'Hardware atau perangkat keras adalah seluruh komponen fisik komputer yang memiliki bentuk nyata, dapat dilihat secara langsung, dan dapat disentuh. Dalam cara kerjanya, hardware tidak bekerja secara acak, melainkan mengikuti siklus pengolahan data Input, Proses, dan Output.',
     subTopics: [
-      { name: 'Input', detail: 'Keyboard atau perangkat lain mengirim data dan perintah ke sistem.' },
-      { name: 'Proses', detail: 'CPU mengambil instruksi dari RAM, memprosesnya, dan mengatur komponen lain.' },
-      { name: 'Output', detail: 'Hasil ditampilkan melalui monitor, dicetak, atau dikirim sebagai sinyal audio.' },
-      { name: 'Storage', detail: 'Hasil dapat disimpan permanen pada SSD atau HDD untuk digunakan kembali.' },
+      {
+        name: '1. Tahap Input',
+        detail:
+          'Perangkat input (Keyboard, Mouse, Mikrofon) menangkap data atau perintah manusia lalu mengubahnya menjadi kode biner 0 dan 1.',
+      },
+      {
+        name: '2. Tahap Proses',
+        detail:
+          'Data biner dikirim ke perangkat proses (CPU, RAM, GPU) untuk dihitung, diterjemahkan, dan dirender menjadi informasi.',
+      },
+      {
+        name: '3. Tahap Output',
+        detail:
+          'Hasil digital diterjemahkan perangkat output (Monitor, Speaker, Printer) menjadi tampilan visual, suara, atau cetakan kertas.',
+      },
     ],
-    funFact: 'Alur dasarnya dapat diringkas menjadi Input → Proses → Output → (Storage)',
+    funFact: 'Siklus dasar hardware berlangsung terstruktur: Input → Proses → Output!',
   },
 ];
 

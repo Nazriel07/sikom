@@ -328,7 +328,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
           />
         </div>
 
-        <div className="mt-4 flex items-stretch gap-2 overflow-x-auto pb-2">
+        <div className="mt-1.5 flex items-stretch gap-2 overflow-x-auto px-1 pt-2.5 pb-4">
           {iposScenario.stages.map((stage, index) => {
             const FlowIcon = STAGE_ICON_MAP[stage.id] || Cpu;
             const style = STAGE_STYLE_MAP[stage.id] || STAGE_STYLE_MAP.process;
@@ -346,7 +346,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
                 <div
                   className={`min-w-[195px] flex-1 rounded-2xl border p-3 transition-all duration-300 sm:p-3.5 ${
                     isActive
-                      ? 'border-2 border-[#7D78E8] bg-[#EEEEFC]/45 shadow-[0_10px_24px_rgba(125,120,232,0.16)] -translate-y-0.5'
+                      ? 'border-2 border-[#7D78E8] bg-[#EEEEFC]/45 shadow-[0_8px_20px_rgba(125,120,232,0.16)] -translate-y-0.5'
                       : isCompleted
                         ? 'border-emerald-200 bg-emerald-50/40'
                         : 'border-[#E6E8EF] bg-white'
@@ -469,7 +469,7 @@ export default function SimulationAnimationsLab({ isPoweredOn, hasPsu, isBooting
               }
             />
 
-            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 pt-1 pb-1 sm:grid-cols-4">
               {CPU_UNITS.map((unit) => {
                 const UnitIcon = unit.icon;
                 const isUnitActive = activeCpuStep?.activeUnit === unit.id;

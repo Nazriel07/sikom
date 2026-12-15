@@ -11,11 +11,9 @@ import {
   Layers,
   Maximize2,
   Minimize2,
-  MousePointerClick,
   Palette,
   Power,
   RotateCcw,
-  Sparkles,
   Thermometer,
   Wind,
   X,
@@ -36,24 +34,19 @@ import { POWER_WORKLOAD_PROFILES } from '../data/siskomData';
 const BOOT_STEP_PART = ['psu', 'cpu', 'ram', 'ssd', 'mainboard'];
 
 /**
- * Interactive 3D PC viewer & simulator powered by Three.js using `public/models/pc.glb`.
- * Supports 3D assembly raycasting, drag-and-drop onto slots, 10 spinning fans,
- * RGB & thermal lighting, exploded view, X-Ray casing, 3D airflow particles, and power flow.
+ * Interactive 3D PC viewer & hardware simulator powered by Three.js (`public/models/pc.glb`).
+ * Supports click-to-inspect raycasting, 10 spinning fans, RGB & thermal lighting,
+ * exploded view, X-Ray casing, 3D airflow particles, and power delivery flow.
  */
 export default function Pc3DViewer({
-  installedParts,
-  selectedPartId,
-  draggedPartId,
-  animatingPartId,
+  selectedInspectId,
   isBooting,
   bootStep,
   isPoweredOn,
-  hasPsu,
-  allInstalled,
-  onAttemptInstall,
-  onClearDropState,
-  onPowerTest,
-  onSelectPartFrom3D,
+  workloadId,
+  onChangeWorkload,
+  onTogglePower,
+  onInspectPart,
 }) {
   const mountRef = useRef(null);
 
@@ -61,10 +54,7 @@ export default function Pc3DViewer({
   const [isLoaded, setIsLoaded] = useState(false);
   const [loadError, setLoadError] = useState(null);
 
-  // Interactive 3D simulation states
-  const [viewMode, setViewMode] = useState('assembly'); // 'assembly' | 'showcase'
-  const [showcasePowered, setShowcasePowered] = useState(true);
-  const [workloadId, setWorkloadId] = useState('belajar');
+  // Interactive 3D visual simulation controls
   const [rgbModeId, setRgbModeId] = useState('default');
   const [isExploded, setIsExploded] = useState(false);
   const [xrayCase, setXrayCase] = useState(false);
@@ -74,41 +64,32 @@ export default function Pc3DViewer({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const [hoveredInfo, setHoveredInfo] = useState(null);
-  const [inspectedPartId, setInspectedPartId] = useState(null);
 
   const workload =
     POWER_WORKLOAD_PROFILES.find((item) => item.id === workloadId) || POWER_WORKLOAD_PROFILES[1];
   const rgbMode = RGB_MODES.find((item) => item.id === rgbModeId) || RGB_MODES[0];
 
-  const effectivePowerOn =
-    viewMode === 'showcase' ? isPoweredOn || showcasePowered : isPoweredOn;
-
-  // Refs to keep Three.js animation loop synchronized with latest React state/callbacks
   const simStateRef = useRef({});
   simStateRef.current = {
-    installedParts,
-    selectedPartId,
-    draggedPartId,
-    animatingPartId,
+    selectedInspectId,
     isBooting,
     bootStep,
     isPoweredOn,
-    effectivePowerOn,
-    hasPsu,
-    allInstalled,
-    viewMode,
     workload,
     rgbModeId,
     isExploded,
     xrayCase,
     showAirflow,
     showPowerFlow,
-    inspectedPartId,
   };
 
-  // Trigger camera transition from React controls
+  const callbacksRef = useRef({});
+  callbacksRef.current = {
+    onTogglePower,
+    onInspectPart,
+  };
+
   const cameraRequestRef = useRef(null);
-  const raycastDropRef = useRef(null);
 
   const handleSelectCamera = (presetId) => {
     const preset = CAMERA_PRESETS.find((c) => c.id === presetId);
@@ -121,34 +102,12 @@ export default function Pc3DViewer({
     };
   };
 
-  const handlePowerButton3D = () => {
-    if (viewMode === 'showcase' && !allInstalled) {
-      setShowcasePowered((prev) => !prev);
-      return;
-    }
-    if (!allInstalled || (!isPoweredOn && !isBooting)) {
-      callbacksRef.current.onPowerTest?.();
-    } else if (viewMode === 'showcase') {
-      setShowcasePowered((prev) => !prev);
-    }
-  };
-
-  const callbacksRef = useRef({});
-  callbacksRef.current = {
-    onAttemptInstall,
-    onClearDropState,
-    onPowerTest,
-    onSelectPartFrom3D,
-    onPowerClick3D: handlePowerButton3D,
-  };
-
   const handleCycleRgb = () => {
     const idx = RGB_MODES.findIndex((m) => m.id === rgbModeId);
     const next = RGB_MODES[(idx + 1) % RGB_MODES.length];
     setRgbModeId(next.id);
   };
 
-  // Main Three.js setup & render loop
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return undefined;
@@ -156,8 +115,8 @@ export default function Pc3DViewer({
     let disposed = false;
     let rafId = 0;
 
-    const width = container.clientWidth || 640;
-    const height = container.clientHeight || 460;
+    const width = container.clientWidth || 720;
+    const height = container.clientHeight || 500;
 
     const scene = new THREE.Scene();
 
@@ -208,7 +167,7 @@ export default function Pc3DViewer({
     rgbLightFront.position.set(1.4, -0.1, 0.35);
     scene.add(rgbLightFront);
 
-    // Subtle studio floor disk & grid
+    // Studio floor disk & subtle grid
     const floorGeo = new THREE.CircleGeometry(3.3, 48);
     const floorMat = new THREE.MeshStandardMaterial({
       color: '#171920',
@@ -236,7 +195,6 @@ export default function Pc3DViewer({
     controls.target.set(0.05, -0.05, 0);
     controls.update();
 
-    // Cancel camera preset lerp if the user manually interacts
     const cancelPresetLerp = () => {
       cameraRequestRef.current = null;
     };
@@ -245,46 +203,30 @@ export default function Pc3DViewer({
     const modelPivot = new THREE.Group();
     scene.add(modelPivot);
 
-    // Dynamic particle groups (Airflow & Power Delivery)
     const airflowGroup = new THREE.Group();
     scene.add(airflowGroup);
     const powerGroup = new THREE.Group();
     scene.add(powerGroup);
 
-    // Collected mesh records & fan references
     const meshRecords = [];
     const fanRecords = [];
-    const partDropProgress = {
-      mainboard: 1,
-      cpu: 1,
-      ram: 1,
-      ssd: 1,
-      psu: 1,
-      gpu: 1,
-      case: 1,
-    };
-    let prevInstalledSet = new Set(simStateRef.current.installedParts);
-    let prevAnimatingId = simStateRef.current.animatingPartId;
     let currentExplode = 0;
     let currentFanRadPerSec = 0;
     let hoveredPartLocal = null;
 
-    // Airflow particle state
+    // Airflow particles
     const airflowParticles = [];
     const AIRFLOW_COUNT = 78;
     const airflowSphereGeo = new THREE.SphereGeometry(0.032, 8, 8);
 
-    // Power pulse state
-    const powerCurves = [];
+    // Power delivery pulses
     const powerOrbs = [];
     const powerTubeMeshes = [];
     const powerOrbGeo = new THREE.SphereGeometry(0.045, 10, 10);
 
     const buildPowerAndAirflow = (partCenters, modelBounds) => {
-      const min = modelBounds.min;
-      const max = modelBounds.max;
+      const { min, max } = modelBounds;
 
-      // 1. Airflow particles entering from front (+X) to rear (-X) & top (+Y)
       for (let i = 0; i < AIRFLOW_COUNT; i++) {
         const mat = new THREE.MeshBasicMaterial({
           color: '#38BDF8',
@@ -306,11 +248,10 @@ export default function Pc3DViewer({
         airflowParticles.push(dot);
       }
 
-      // 2. Power delivery curves from PSU -> Mainboard -> CPU / RAM / SSD / GPU
       const psuCenter = partCenters.psu || new THREE.Vector3(-0.6, -1.3, 0.2);
       const mbCenter = partCenters.mainboard || new THREE.Vector3(0, 0.1, -0.18);
       const targets = [
-        { key: 'mainboard', color: '#F79B59', pt: mbCenter.clone().add(new THREE.Vector3(0.45, 0.0, 0.08)) },
+        { key: 'mainboard', color: '#F79B59', pt: mbCenter.clone().add(new THREE.Vector3(0.45, 0, 0.08)) },
         { key: 'cpu', color: '#7D78E8', pt: partCenters.cpu || new THREE.Vector3(0, 0.45, 0.1) },
         { key: 'ram', color: '#F79B59', pt: partCenters.ram || new THREE.Vector3(0.6, 0.45, 0.12) },
         { key: 'ssd', color: '#38A779', pt: partCenters.ssd || new THREE.Vector3(1.1, -0.9, 0.12) },
@@ -327,13 +268,11 @@ export default function Pc3DViewer({
         const tubeMat = new THREE.MeshBasicMaterial({
           color: target.color,
           transparent: true,
-          opacity: 0.35,
+          opacity: 0.32,
         });
         const tube = new THREE.Mesh(tubeGeo, tubeMat);
-        tube.userData.targetKey = target.key;
         powerGroup.add(tube);
         powerTubeMeshes.push(tube);
-        powerCurves.push({ curve, targetKey: target.key, color: target.color });
 
         for (let k = 0; k < 2; k++) {
           const orbMat = new THREE.MeshBasicMaterial({
@@ -342,18 +281,13 @@ export default function Pc3DViewer({
             opacity: 0.95,
           });
           const orb = new THREE.Mesh(powerOrbGeo, orbMat);
-          orb.userData = {
-            curve,
-            targetKey: target.key,
-            t: k * 0.5,
-          };
+          orb.userData = { curve, t: k * 0.5 };
           powerGroup.add(orb);
           powerOrbs.push(orb);
         }
       });
     };
 
-    // Load pc.glb
     const loader = new GLTFLoader();
     const modelUrl = `${import.meta.env.BASE_URL}models/pc.glb`;
 
@@ -370,15 +304,10 @@ export default function Pc3DViewer({
         const scale = 4.2 / maxDim;
 
         root.scale.setScalar(scale);
-        root.position.set(
-          -rawCenter.x * scale,
-          -rawCenter.y * scale,
-          -rawCenter.z * scale,
-        );
+        root.position.set(-rawCenter.x * scale, -rawCenter.y * scale, -rawCenter.z * scale);
         modelPivot.add(root);
         modelPivot.updateMatrixWorld(true);
 
-        // Adjust floor precisely beneath the model feet
         const normBox = new THREE.Box3().setFromObject(modelPivot);
         floorMesh.position.y = normBox.min.y - 0.01;
         gridHelper.position.y = normBox.min.y - 0.005;
@@ -413,7 +342,6 @@ export default function Pc3DViewer({
           const isEmisRoxo = matName === 'Emis.Roxo';
           const isEmisAzul = matName === 'Ems.Azul';
 
-          // Clone material per mesh so hover/ghost/xray/RGB states don't bleed across parts
           const mat = obj.material.clone();
           if (isAcrylic) {
             mat.transparent = true;
@@ -425,9 +353,8 @@ export default function Pc3DViewer({
           obj.material = mat;
 
           const explodeVec = getCustomExplodeOffset(obj.name, partId);
-          const dropVec = PART_META[partId]?.dropOffset || [0, 0, 0];
 
-          const record = {
+          meshRecords.push({
             mesh: obj,
             partId,
             isPowerIo,
@@ -442,9 +369,7 @@ export default function Pc3DViewer({
             origTransparent: Boolean(mat.transparent),
             origDepthWrite: mat.depthWrite !== undefined ? mat.depthWrite : true,
             explodeLocalDelta: toParentLocalDelta(obj, explodeVec),
-            dropLocalDelta: toParentLocalDelta(obj, dropVec),
-          };
-          meshRecords.push(record);
+          });
 
           if (FAN_MESH_CONFIG[obj.name]) {
             fanRecords.push({
@@ -453,7 +378,6 @@ export default function Pc3DViewer({
             });
           }
 
-          // Accumulate world bounds per logical part for power-flow targeting
           const meshBox = new THREE.Box3().setFromObject(obj);
           if (!partBoxes[partId]) {
             partBoxes[partId] = meshBox;
@@ -484,7 +408,6 @@ export default function Pc3DViewer({
       },
     );
 
-    // Raycasting helpers
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
     let pointerDownPos = null;
@@ -498,7 +421,6 @@ export default function Pc3DViewer({
       const intersects = raycaster.intersectObjects(modelPivot.children, true);
       if (!intersects.length) return null;
 
-      // Prefer non-shell / installable components if user hovers behind translucent X-ray or glass
       for (const hit of intersects) {
         const rec = meshRecords.find((r) => r.mesh === hit.object);
         if (!rec) continue;
@@ -507,24 +429,6 @@ export default function Pc3DViewer({
         return rec;
       }
       return meshRecords.find((r) => r.mesh === intersects[0].object) || null;
-    };
-
-    // Expose raycast drop resolver to React container's onDrop
-    raycastDropRef.current = (clientX, clientY, droppedPartId) => {
-      const hit = getHitRecord(clientX, clientY);
-      const st = simStateRef.current;
-      if (hit && PART_META[hit.partId]?.installable) {
-        callbacksRef.current.onAttemptInstall?.(hit.partId, droppedPartId);
-        return;
-      }
-      // If dropped onto empty case/chassis before mainboard is installed, allow installing mainboard
-      if (droppedPartId === 'mainboard' && !st.installedParts.includes('mainboard')) {
-        callbacksRef.current.onAttemptInstall?.('mainboard', 'mainboard');
-        return;
-      }
-      if (hit) {
-        callbacksRef.current.onAttemptInstall?.(droppedPartId, droppedPartId);
-      }
     };
 
     const handlePointerMove = (e) => {
@@ -544,26 +448,14 @@ export default function Pc3DViewer({
         renderer.domElement.style.cursor = 'pointer';
         if (hit.isPowerIo) {
           setHoveredInfo({
-            partId: 'case',
-            isPowerIo: true,
             name: 'Panel Depan & Tombol Power',
-            subtitle: 'Klik untuk Uji Nyala / Power PC',
+            subtitle: 'Klik untuk nyalakan / matikan PC',
           });
         } else {
           const meta = PART_META[hit.partId];
-          const isInstalled = simStateRef.current.installedParts.includes(hit.partId);
           setHoveredInfo({
-            partId: hit.partId,
-            isPowerIo: false,
             name: meta?.name || hit.partId,
-            subtitle:
-              simStateRef.current.viewMode === 'assembly' && meta?.installable
-                ? isInstalled
-                  ? 'Terpasang • Klik untuk inspeksi'
-                  : simStateRef.current.selectedPartId
-                    ? `Slot kosong • Klik untuk pasang ${PART_META[simStateRef.current.selectedPartId]?.name}`
-                    : 'Slot belum terpasang • Klik untuk info / pasang'
-                : 'Klik untuk inspeksi komponen',
+            subtitle: 'Klik komponen untuk melihat detail & fungsi',
           });
         }
       }
@@ -577,33 +469,20 @@ export default function Pc3DViewer({
       if (!pointerDownPos) return;
       const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
       pointerDownPos = null;
-      if (dist > 6) return; // Ignore orbit drags
+      if (dist > 6) return;
 
       const hit = getHitRecord(e.clientX, e.clientY);
       if (!hit) {
-        setInspectedPartId(null);
+        callbacksRef.current.onInspectPart?.(null);
         return;
       }
 
       if (hit.isPowerIo) {
-        callbacksRef.current.onPowerClick3D?.();
+        callbacksRef.current.onTogglePower?.();
         return;
       }
 
-      const st = simStateRef.current;
-      const meta = PART_META[hit.partId];
-
-      // In Assembly mode, clicking a slot while a part is selected installs into that slot
-      if (st.viewMode === 'assembly' && st.selectedPartId && meta?.installable) {
-        if (!st.installedParts.includes(hit.partId)) {
-          callbacksRef.current.onAttemptInstall?.(hit.partId, st.selectedPartId);
-          setInspectedPartId(hit.partId);
-          return;
-        }
-      }
-
-      setInspectedPartId(hit.partId);
-      callbacksRef.current.onSelectPartFrom3D?.(hit.partId);
+      callbacksRef.current.onInspectPart?.(hit.partId);
     };
 
     const handlePointerLeave = () => {
@@ -618,7 +497,6 @@ export default function Pc3DViewer({
     renderer.domElement.addEventListener('pointerup', handlePointerUp);
     renderer.domElement.addEventListener('pointerleave', handlePointerLeave);
 
-    // Responsive ResizeObserver
     const resizeObserver = new ResizeObserver(() => {
       if (disposed || !container) return;
       const w = container.clientWidth;
@@ -631,7 +509,6 @@ export default function Pc3DViewer({
     });
     resizeObserver.observe(container);
 
-    // Main animation loop
     let prevTime = performance.now();
     const tmpColor = new THREE.Color();
     const tmpHotColor = new THREE.Color('#EF4444');
@@ -646,32 +523,16 @@ export default function Pc3DViewer({
       const tSec = now * 0.001;
 
       const st = simStateRef.current;
-      const installedSet = new Set(st.installedParts);
 
-      // Detect newly installed parts to trigger 3D drop-in animation
-      installedSet.forEach((id) => {
-        if (!prevInstalledSet.has(id)) {
-          partDropProgress[id] = 0;
-        }
-      });
-      if (st.animatingPartId && st.animatingPartId !== prevAnimatingId) {
-        partDropProgress[st.animatingPartId] = 0;
-      }
-      prevInstalledSet = installedSet;
-      prevAnimatingId = st.animatingPartId;
+      // Exploded view interpolation
+      currentExplode = THREE.MathUtils.lerp(
+        currentExplode,
+        st.isExploded ? 1 : 0,
+        Math.min(1, dt * 6),
+      );
 
-      Object.keys(partDropProgress).forEach((k) => {
-        if (partDropProgress[k] < 1) {
-          partDropProgress[k] = Math.min(1, partDropProgress[k] + dt * 1.75);
-        }
-      });
-
-      // Smooth Exploded View interpolation
-      const targetExplode = st.isExploded ? 1 : 0;
-      currentExplode = THREE.MathUtils.lerp(currentExplode, targetExplode, Math.min(1, dt * 6));
-
-      // Smooth Fan RPM speed
-      const targetFanSpeed = st.effectivePowerOn
+      // Fan rotation speed with inertia
+      const targetFanSpeed = st.isPoweredOn
         ? st.workload.id === 'render'
           ? 28
           : st.workload.id === 'belajar'
@@ -686,19 +547,15 @@ export default function Pc3DViewer({
         Math.min(1, dt * 3.2),
       );
 
-      fanRecords.forEach((fan) => {
-        const partActive =
-          st.viewMode === 'showcase' ||
-          fan.partId === 'case' ||
-          fan.partId === 'gpu' ||
-          installedSet.has(fan.partId);
-        if (partActive && currentFanRadPerSec > 0.05) {
+      if (currentFanRadPerSec > 0.05) {
+        for (let i = 0; i < fanRecords.length; i++) {
+          const fan = fanRecords[i];
           fan.mesh.rotation.z -= currentFanRadPerSec * fan.speedScale * dt;
         }
-      });
+      }
 
-      // Compute RGB lighting color & intensity
-      const lightsActive = st.effectivePowerOn || st.isBooting;
+      // RGB & internal point lights
+      const lightsActive = st.isPoweredOn || st.isBooting;
       const rgbOff = st.rgbModeId === 'off';
       const activeBootPart = st.isBooting ? BOOT_STEP_PART[st.bootStep] || null : null;
 
@@ -710,7 +567,8 @@ export default function Pc3DViewer({
           rgbLightTop.color.set('#7D78E8');
           rgbLightFront.color.set('#A5A1FF');
         } else if (st.rgbModeId === 'thermal') {
-          const heatRatio = st.workload.id === 'render' ? 0.9 : st.workload.id === 'belajar' ? 0.45 : 0.1;
+          const heatRatio =
+            st.workload.id === 'render' ? 0.9 : st.workload.id === 'belajar' ? 0.45 : 0.1;
           tmpColor.copy(tmpCoolColor).lerp(tmpHotColor, heatRatio);
           rgbLightTop.color.copy(tmpColor);
           rgbLightFront.color.copy(tmpColor);
@@ -726,7 +584,6 @@ export default function Pc3DViewer({
         rgbLightFront.intensity = THREE.MathUtils.lerp(rgbLightFront.intensity, 0, dt * 5);
       }
 
-      // Update every mesh position & material appearance
       const activeHoverPart = hoveredPartLocal === 'power_io' ? null : hoveredPartLocal;
 
       for (let i = 0; i < meshRecords.length; i++) {
@@ -734,37 +591,7 @@ export default function Pc3DViewer({
         const { mesh, partId } = rec;
         const mat = mesh.material;
 
-        const dropT = partDropProgress[partId] ?? 1;
-        const easedDrop = 1 - Math.pow(1 - dropT, 3);
-
-        // Apply exploded & drop-in offsets cleanly in parent local space
-        mesh.position
-          .copy(rec.explodeLocalDelta)
-          .multiplyScalar(currentExplode)
-          .addScaledVector(rec.dropLocalDelta, 1 - easedDrop);
-
-        const meta = PART_META[partId];
-        const isInstalled =
-          st.viewMode === 'showcase' ||
-          partId === 'case' ||
-          (partId === 'gpu' ? installedSet.has('mainboard') : installedSet.has(partId));
-
-        // Ghost slot appearance for uninstalled installable components in Assembly mode
-        if (!isInstalled) {
-          const isTargetHighlight =
-            activeHoverPart === partId || st.selectedPartId === partId || st.draggedPartId === partId;
-          mat.transparent = true;
-          mat.depthWrite = false;
-          mat.opacity = isTargetHighlight ? 0.42 + 0.1 * Math.sin(tSec * 6) : 0.16;
-          mat.color.set(meta?.accentColor || '#7D78E8');
-          if (mat.emissive) {
-            mat.emissive.set(meta?.accentColor || '#7D78E8');
-            mat.emissiveIntensity = isTargetHighlight ? 0.95 : 0.35;
-          }
-          continue;
-        }
-
-        // Solid installed component
+        mesh.position.copy(rec.explodeLocalDelta).multiplyScalar(currentExplode);
         mat.color.copy(rec.origColor);
 
         if (st.xrayCase && rec.isCaseShell) {
@@ -799,22 +626,18 @@ export default function Pc3DViewer({
             mat.emissiveIntensity = 0.04;
           }
         } else {
-          // Highlight on POST, Hover, Inspect, or Power-IO hover
           const isPostHighlight = activeBootPart === partId;
           const isInteractiveHighlight =
             activeHoverPart === partId ||
-            st.inspectedPartId === partId ||
+            st.selectedInspectId === partId ||
             (hoveredPartLocal === 'power_io' && rec.isPowerIo);
 
           if (isPostHighlight) {
             mat.emissive.set('#7D78E8');
             mat.emissiveIntensity = 0.55 + 0.3 * Math.sin(tSec * 9);
           } else if (isInteractiveHighlight) {
-            mat.emissive.set(meta?.accentColor || '#7D78E8');
+            mat.emissive.set(PART_META[partId]?.accentColor || '#7D78E8');
             mat.emissiveIntensity = 0.38;
-          } else if (st.animatingPartId === partId) {
-            mat.emissive.set('#38A779');
-            mat.emissiveIntensity = 0.42;
           } else {
             mat.emissive.copy(rec.origEmissive);
             mat.emissiveIntensity = rec.origEmissiveIntensity;
@@ -823,7 +646,7 @@ export default function Pc3DViewer({
       }
 
       // Update 3D Airflow Particles
-      const airflowVisible = st.showAirflow && (st.effectivePowerOn || st.isBooting);
+      const airflowVisible = st.showAirflow && (st.isPoweredOn || st.isBooting);
       airflowGroup.visible = airflowVisible;
       if (airflowVisible) {
         const flowSpeedScale =
@@ -844,7 +667,6 @@ export default function Pc3DViewer({
             p.position.set(x, y, ud.laneZ);
           }
 
-          // Cool blue intake -> warm amber exhaust
           p.material.color.copy(tmpCoolColor).lerp(
             st.workload.id === 'render' ? tmpHotColor : new THREE.Color('#F79B59'),
             Math.max(0, (t - 0.35) / 0.65),
@@ -854,33 +676,21 @@ export default function Pc3DViewer({
       }
 
       // Update 3D Power Delivery Pulses
-      const powerVisible =
-        st.showPowerFlow && (st.hasPsu || st.viewMode === 'showcase');
+      const powerVisible = st.showPowerFlow;
       powerGroup.visible = powerVisible;
       if (powerVisible) {
-        const pulseSpeed = st.effectivePowerOn
+        const pulseSpeed = st.isPoweredOn
           ? st.workload.id === 'render'
             ? 0.95
             : 0.62
           : 0.25;
         for (let i = 0; i < powerTubeMeshes.length; i++) {
-          const tube = powerTubeMeshes[i];
-          const key = tube.userData.targetKey;
-          const activeTarget =
-            st.viewMode === 'showcase' ||
-            key === 'gpu' ||
-            installedSet.has(key);
-          tube.visible = activeTarget;
-          tube.material.opacity = st.effectivePowerOn ? 0.32 : 0.12;
+          powerTubeMeshes[i].material.opacity = st.isPoweredOn ? 0.32 : 0.1;
         }
         for (let i = 0; i < powerOrbs.length; i++) {
           const orb = powerOrbs[i];
           const ud = orb.userData;
-          const activeTarget =
-            st.viewMode === 'showcase' ||
-            ud.targetKey === 'gpu' ||
-            installedSet.has(ud.targetKey);
-          orb.visible = activeTarget && (st.effectivePowerOn || st.isBooting);
+          orb.visible = st.isPoweredOn || st.isBooting;
           if (orb.visible) {
             ud.t = (ud.t + dt * pulseSpeed) % 1;
             ud.curve.getPointAt(ud.t, orb.position);
@@ -888,7 +698,6 @@ export default function Pc3DViewer({
         }
       }
 
-      // Smooth Camera Preset Transition
       if (cameraRequestRef.current) {
         const req = cameraRequestRef.current;
         req.progress = Math.min(1, req.progress + dt * 3.5);
@@ -950,26 +759,10 @@ export default function Pc3DViewer({
     };
   }, []);
 
-  const inspectedMeta = inspectedPartId ? PART_META[inspectedPartId] : null;
-  const isInspectedInstalled = inspectedPartId
-    ? installedParts.includes(inspectedPartId)
-    : false;
-
-  const displayedRpm = effectivePowerOn
-    ? workload.rpm
-    : isBooting
-      ? 1100
-      : 0;
-  const displayedTemp = effectivePowerOn
-    ? workload.tempC
-    : isBooting
-      ? 35
-      : 28;
-  const displayedWatts = effectivePowerOn
-    ? workload.watts
-    : isBooting
-      ? 95
-      : 0;
+  const inspectedMeta = selectedInspectId ? PART_META[selectedInspectId] : null;
+  const displayedRpm = isPoweredOn ? workload.rpm : isBooting ? 1100 : 0;
+  const displayedTemp = isPoweredOn ? workload.tempC : isBooting ? 35 : 28;
+  const displayedWatts = isPoweredOn ? workload.watts : isBooting ? 95 : 0;
 
   return (
     <div
@@ -979,36 +772,11 @@ export default function Pc3DViewer({
           : 'relative flex flex-col overflow-hidden rounded-[22px] border border-[#2B2E36] bg-[#13151B]'
       }
     >
-      {/* Top 3D Viewport Header Controls */}
+      {/* Top 3D Viewport Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#191B23]/95 px-3 py-2.5 sm:px-4">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <div className="flex items-center rounded-full bg-[#242733] p-0.5">
-            <button
-              type="button"
-              onClick={() => setViewMode('assembly')}
-              className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-[11px] ${
-                viewMode === 'assembly'
-                  ? 'bg-[#7D78E8] text-white shadow-xs'
-                  : 'text-[#A9B0BE] hover:text-white'
-              }`}
-            >
-              Mode Rakit 3D
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode('showcase')}
-              className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition sm:text-[11px] ${
-                viewMode === 'showcase'
-                  ? 'bg-[#F79B59] text-[#18191D] shadow-xs'
-                  : 'text-[#A9B0BE] hover:text-white'
-              }`}
-            >
-              Mode PC Lengkap
-            </button>
-          </div>
-
-          <span className="hidden rounded-full bg-white/5 px-2.5 py-1 text-[10px] font-semibold text-[#A9B0BE] sm:inline-flex sm:items-center sm:gap-1">
-            <Box className="h-3 w-3 text-[#7D78E8]" /> pc.glb
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7D78E8]/20 px-3 py-1 text-[10px] font-bold text-[#B8B4FF] sm:text-[11px]">
+            <Box className="h-3.5 w-3.5 text-[#7D78E8]" /> Model PC 3D Interaktif (pc.glb)
           </span>
         </div>
 
@@ -1018,7 +786,7 @@ export default function Pc3DViewer({
               key={cam.id}
               type="button"
               onClick={() => handleSelectCamera(cam.id)}
-              className={`rounded-full px-2 py-1 text-[10px] font-bold transition ${
+              className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
                 activeCameraId === cam.id
                   ? 'bg-white/15 text-white'
                   : 'text-[#8F96A6] hover:bg-white/5 hover:text-white'
@@ -1041,18 +809,8 @@ export default function Pc3DViewer({
       {/* Interactive Three.js Canvas Stage */}
       <div
         className={`relative w-full select-none ${
-          isExpanded ? 'min-h-0 flex-1' : 'h-[400px] sm:h-[460px]'
+          isExpanded ? 'min-h-0 flex-1' : 'h-[430px] sm:h-[510px]'
         }`}
-        onDragOver={(e) => {
-          if (draggedPartId) e.preventDefault();
-        }}
-        onDrop={(e) => {
-          e.preventDefault();
-          if (draggedPartId && raycastDropRef.current) {
-            raycastDropRef.current(e.clientX, e.clientY, draggedPartId);
-          }
-          callbacksRef.current.onClearDropState?.();
-        }}
       >
         <div
           ref={mountRef}
@@ -1092,7 +850,7 @@ export default function Pc3DViewer({
         <div className="pointer-events-none absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md ${
-              effectivePowerOn
+              isPoweredOn
                 ? 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40'
                 : isBooting
                   ? 'bg-[#7D78E8]/25 text-[#C5C2FF] ring-1 ring-[#7D78E8]/50'
@@ -1101,14 +859,14 @@ export default function Pc3DViewer({
           >
             <span
               className={`h-2 w-2 rounded-full ${
-                effectivePowerOn
+                isPoweredOn
                   ? 'animate-pulse bg-emerald-400'
                   : isBooting
                     ? 'animate-ping bg-[#7D78E8]'
                     : 'bg-[#686E7E]'
               }`}
             />
-            {effectivePowerOn ? 'PC MENYALA' : isBooting ? 'POST AKTIF' : 'SIAGA (MATI)'}
+            {isPoweredOn ? 'PC MENYALA' : isBooting ? 'POST AKTIF' : 'SIAGA (MATI)'}
           </span>
 
           <span className="inline-flex items-center gap-1 rounded-full bg-black/45 px-2.5 py-1 text-[10px] font-bold text-white/90 ring-1 ring-white/10 backdrop-blur-md">
@@ -1127,16 +885,6 @@ export default function Pc3DViewer({
           </span>
         </div>
 
-        {/* Selected Part Banner (while assembling) */}
-        {viewMode === 'assembly' && (selectedPartId || draggedPartId) && (
-          <div className="pointer-events-none absolute top-12 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#7D78E8] px-3 py-1 text-[10px] font-bold text-white shadow-lg">
-            <Sparkles className="h-3 w-3" />
-            {draggedPartId
-              ? `Lepaskan ${PART_META[draggedPartId]?.name} di slot 3D`
-              : `Klik slot 3D untuk pasang ${PART_META[selectedPartId]?.name}`}
-          </div>
-        )}
-
         {/* Hover Tooltip Pill */}
         {hoveredInfo && (
           <div className="pointer-events-none absolute right-3 top-3 z-10 max-w-[230px] rounded-2xl border border-white/15 bg-[#191B23]/90 px-3 py-2 text-right backdrop-blur-md">
@@ -1145,7 +893,7 @@ export default function Pc3DViewer({
           </div>
         )}
 
-        {/* Interactive Component Inspector Card (when user clicks a 3D part) */}
+        {/* Interactive Component Inspector Card */}
         {inspectedMeta && (
           <div className="absolute right-3 bottom-3 left-3 z-20 rounded-2xl border border-white/15 bg-[#191B23]/95 p-3 text-white shadow-xl backdrop-blur-md sm:left-auto sm:w-[320px] sm:p-3.5">
             <div className="flex items-start justify-between gap-2">
@@ -1166,7 +914,7 @@ export default function Pc3DViewer({
               </div>
               <button
                 type="button"
-                onClick={() => setInspectedPartId(null)}
+                onClick={() => onInspectPart?.(null)}
                 className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#A9B0BE] hover:bg-white/20 hover:text-white"
               >
                 <X className="h-3.5 w-3.5" />
@@ -1179,135 +927,113 @@ export default function Pc3DViewer({
               <span className="text-[#8F96A6]">Jalur Daya:</span>
               <span className="font-mono font-bold text-[#F79B59]">{inspectedMeta.powerRail}</span>
             </div>
-
-            {viewMode === 'assembly' && inspectedMeta.installable && !isInspectedInstalled && (
-              <button
-                type="button"
-                onClick={() => onAttemptInstall?.(inspectedMeta.id, inspectedMeta.id)}
-                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#7D78E8] px-3 py-2 text-[11px] font-bold text-white transition hover:brightness-110"
-              >
-                <MousePointerClick className="h-3.5 w-3.5" /> Pasang {inspectedMeta.name} di Slot Ini
-              </button>
-            )}
           </div>
         )}
 
-        {/* Bottom-Left Navigation Hint */}
+        {/* Navigation Hint */}
         {!inspectedMeta && (
           <div className="pointer-events-none absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-full bg-black/45 px-3 py-1 text-[10px] font-medium text-[#B7B8C0] ring-1 ring-white/10 backdrop-blur-md sm:inline-flex">
             <RotateCcw className="h-3 w-3 text-[#7D78E8]" />
-            Seret untuk putar &bull; Scroll untuk zoom &bull; Klik komponen untuk inspeksi / pasang
+            Seret untuk putar &bull; Scroll untuk zoom &bull; Klik komponen untuk inspeksi
           </div>
         )}
       </div>
 
       {/* Bottom Interactive 3D Simulation Controls */}
-      <div className="flex flex-col gap-2.5 border-t border-white/10 bg-[#191B23] px-3 py-3 sm:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* Power & Workload Selector */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={handlePowerButton3D}
-              disabled={isBooting}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-50 ${
-                effectivePowerOn
-                  ? 'bg-emerald-500 text-[#0F172A] shadow-[0_0_16px_rgba(16,185,129,0.45)]'
-                  : 'bg-[#F79B59] text-[#18191D] hover:brightness-105'
-              }`}
-            >
-              <Power className="h-3.5 w-3.5" />
-              {isBooting
-                ? 'POST...'
-                : effectivePowerOn
-                  ? viewMode === 'showcase' && !allInstalled
-                    ? 'Matikan Uji 3D'
-                    : 'PC Menyala'
-                  : viewMode === 'showcase' && !allInstalled
-                    ? 'Nyalakan Uji 3D'
-                    : 'Uji Nyala 3D'}
-            </button>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-[#191B23] px-3 py-3 sm:px-4">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onTogglePower}
+            disabled={isBooting}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition disabled:opacity-50 ${
+              isPoweredOn
+                ? 'bg-emerald-500 text-[#0F172A] shadow-[0_0_16px_rgba(16,185,129,0.45)]'
+                : 'bg-[#F79B59] text-[#18191D] hover:brightness-105'
+            }`}
+          >
+            <Power className="h-3.5 w-3.5" />
+            {isBooting ? 'POST...' : isPoweredOn ? 'Matikan PC' : 'Nyalakan PC (POST)'}
+          </button>
 
-            <div className="flex items-center gap-1 rounded-full bg-[#242733] p-0.5">
-              {POWER_WORKLOAD_PROFILES.map((prof) => (
-                <button
-                  key={prof.id}
-                  type="button"
-                  onClick={() => setWorkloadId(prof.id)}
-                  className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
-                    workloadId === prof.id
-                      ? 'bg-[#7D78E8] text-white'
-                      : 'text-[#9DA4B5] hover:text-white'
-                  }`}
-                >
-                  {prof.id === 'idle' ? 'Idle' : prof.id === 'belajar' ? 'Belajar' : 'Render 3D'}
-                </button>
-              ))}
-            </div>
+          <div className="flex items-center gap-1 rounded-full bg-[#242733] p-0.5">
+            {POWER_WORKLOAD_PROFILES.map((prof) => (
+              <button
+                key={prof.id}
+                type="button"
+                onClick={() => onChangeWorkload?.(prof.id)}
+                className={`rounded-full px-2.5 py-1 text-[10px] font-bold transition ${
+                  workloadId === prof.id
+                    ? 'bg-[#7D78E8] text-white'
+                    : 'text-[#9DA4B5] hover:text-white'
+                }`}
+              >
+                {prof.id === 'idle' ? 'Idle' : prof.id === 'belajar' ? 'Belajar' : 'Render 3D'}
+              </button>
+            ))}
           </div>
+        </div>
 
-          {/* Interactive 3D Visual Toggles */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setIsExploded((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
-                isExploded
-                  ? 'bg-[#7D78E8] text-white'
-                  : 'bg-[#242733] text-[#C2C7D4] hover:bg-[#2E3242]'
-              }`}
-            >
-              <Layers className="h-3 w-3" /> {isExploded ? 'Satukan' : 'Bongkar 3D'}
-            </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setIsExploded((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
+              isExploded
+                ? 'bg-[#7D78E8] text-white'
+                : 'bg-[#242733] text-[#C2C7D4] hover:bg-[#2E3242]'
+            }`}
+          >
+            <Layers className="h-3 w-3" /> {isExploded ? 'Satukan' : 'Bongkar 3D'}
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setXrayCase((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
-                xrayCase
-                  ? 'bg-[#7D78E8] text-white'
-                  : 'bg-[#242733] text-[#C2C7D4] hover:bg-[#2E3242]'
-              }`}
-            >
-              <Eye className="h-3 w-3" /> X-Ray Casing
-            </button>
+          <button
+            type="button"
+            onClick={() => setXrayCase((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
+              xrayCase
+                ? 'bg-[#7D78E8] text-white'
+                : 'bg-[#242733] text-[#C2C7D4] hover:bg-[#2E3242]'
+            }`}
+          >
+            <Eye className="h-3 w-3" /> X-Ray Casing
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setShowAirflow((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
-                showAirflow
-                  ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/40'
-                  : 'bg-[#242733] text-[#8F96A6] hover:bg-[#2E3242]'
-              }`}
-            >
-              <Wind className="h-3 w-3" /> Airflow
-            </button>
+          <button
+            type="button"
+            onClick={() => setShowAirflow((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
+              showAirflow
+                ? 'bg-sky-500/20 text-sky-300 ring-1 ring-sky-400/40'
+                : 'bg-[#242733] text-[#8F96A6] hover:bg-[#2E3242]'
+            }`}
+          >
+            <Wind className="h-3 w-3" /> Airflow
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setShowPowerFlow((prev) => !prev)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
-                showPowerFlow
-                  ? 'bg-[#F79B59]/20 text-[#F79B59] ring-1 ring-[#F79B59]/40'
-                  : 'bg-[#242733] text-[#8F96A6] hover:bg-[#2E3242]'
-              }`}
-            >
-              <Zap className="h-3 w-3" /> Aliran Daya
-            </button>
+          <button
+            type="button"
+            onClick={() => setShowPowerFlow((prev) => !prev)}
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[10px] font-bold transition ${
+              showPowerFlow
+                ? 'bg-[#F79B59]/20 text-[#F79B59] ring-1 ring-[#F79B59]/40'
+                : 'bg-[#242733] text-[#8F96A6] hover:bg-[#2E3242]'
+            }`}
+          >
+            <Zap className="h-3 w-3" /> Aliran Daya
+          </button>
 
-            <button
-              type="button"
-              onClick={handleCycleRgb}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#242733] px-2.5 py-1.5 text-[10px] font-bold text-[#C2C7D4] transition hover:bg-[#2E3242]"
-            >
-              <span
-                className="h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: rgbMode.swatch }}
-              />
-              <Palette className="h-3 w-3" /> {rgbMode.label}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleCycleRgb}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#242733] px-2.5 py-1.5 text-[10px] font-bold text-[#C2C7D4] transition hover:bg-[#2E3242]"
+          >
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{ backgroundColor: rgbMode.swatch }}
+            />
+            <Palette className="h-3 w-3" /> {rgbMode.label}
+          </button>
         </div>
       </div>
     </div>

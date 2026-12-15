@@ -6,8 +6,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Sistem yang terdiri dari perangkat keras, perangkat lunak, dan pengguna yang saling bekerja sama.',
     meta: '3 Pilar • Dasar',
-    accentColor: '#7D78E8',
-    tintBg: '#EEEEFC',
+    accentColor: '#0E7490',
+    tintBg: '#FFE9E5',
+    iconColor: '#A6331B',
     overview:
       'Sistem komputer adalah gabungan hardware, software, dan brainware yang terorganisasi untuk menerima data, mengolahnya, menyimpan, serta menampilkan hasil.',
     subTopics: [
@@ -24,8 +25,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Komponen untuk memasukkan data atau perintah ke dalam sistem komputer.',
     meta: '5 Perangkat • Input',
-    accentColor: '#F79B59',
-    tintBg: '#FFF1E6',
+    accentColor: '#A6331B',
+    tintBg: '#FFE9E5',
+    iconColor: '#A6331B',
     overview:
       'Perangkat input mengubah aksi, suara, gambar, atau dokumen fisik menjadi sinyal digital yang dapat diproses komputer.',
     subTopics: [
@@ -44,8 +46,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Komponen yang mengolah data dan mengatur jalannya instruksi pada komputer.',
     meta: '4 Komponen • Proses',
-    accentColor: '#7D78E8',
-    tintBg: '#EEEEFC',
+    accentColor: '#0E7490',
+    tintBg: '#FFE9E5',
+    iconColor: '#A6331B',
     overview:
       'CPU, RAM, GPU, dan motherboard bekerja bersama untuk memproses instruksi, menyimpan data aktif, menghasilkan grafis, serta menghubungkan seluruh komponen.',
     subTopics: [
@@ -63,8 +66,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Komponen yang menampilkan atau mengeluarkan hasil pengolahan komputer.',
     meta: '4 Perangkat • Output',
-    accentColor: '#1E2025',
-    tintBg: '#EEF0F4',
+    accentColor: '#3B2D2A',
+    tintBg: '#FFE9E5',
+    iconColor: '#A6331B',
     overview:
       'Perangkat output menyajikan hasil proses dalam bentuk visual, suara, cetakan, atau media fisik lain.',
     subTopics: [
@@ -82,8 +86,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Program yang mengatur perangkat keras dan membantu pengguna menyelesaikan pekerjaan.',
     meta: '4 Jenis • Software',
-    accentColor: '#38A779',
-    tintBg: '#E8F7F0',
+    accentColor: '#1E7E4C',
+    tintBg: '#AEEECB',
+    iconColor: '#1E7E4C',
     overview:
       'Software adalah sekumpulan instruksi digital yang mengendalikan perangkat keras dan menyediakan layanan kepada pengguna.',
     subTopics: [
@@ -101,8 +106,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Manusia yang merancang, mengoperasikan, mengelola, dan memanfaatkan sistem komputer.',
     meta: 'Peran Manusia • Pengguna',
-    accentColor: '#C66FB0',
-    tintBg: '#FAEDF6',
+    accentColor: '#A6331B',
+    tintBg: '#FFE9E5',
+    iconColor: '#A6331B',
     overview:
       'Brainware adalah peran manusia dalam sistem komputer. Mereka menentukan tujuan, memberi instruksi, mengelola data, dan mengambil manfaat dari hasil komputer.',
     subTopics: [
@@ -120,8 +126,9 @@ export const CATEGORY_MODULES = [
     shortDesc:
       'Memahami alur input, proses, dan output beserta penyimpanan hasil.',
     meta: 'IPOS • Siklus Kerja',
-    accentColor: '#1E2025',
-    tintBg: '#EEF0F4',
+    accentColor: '#3B2D2A',
+    tintBg: '#FBE3DE',
+    iconColor: '#A6331B',
     overview:
       'Sistem kerja komputer berlangsung berurutan: menerima data melalui input, memproses data pada CPU dan RAM, lalu menampilkan atau menyimpan hasil.',
     subTopics: [
@@ -429,9 +436,9 @@ export const POWER_WORKLOAD_PROFILES = [
     rpm: 1050,
     fanDuration: '1.8s',
     rails: [
-      { label: '+12V (CPU & GPU)', percent: 18, color: '#7D78E8' },
-      { label: '+5V (SSD & USB)', percent: 25, color: '#F79B59' },
-      { label: '+3.3V (Chipset Board)', percent: 22, color: '#38A779' },
+      { label: '+12V (CPU & GPU)', percent: 18, color: '#A6331B' },
+      { label: '+5V (SSD & USB)', percent: 25, color: '#C84B31' },
+      { label: '+3.3V (Chipset Board)', percent: 22, color: '#1E7E4C' },
     ],
     summary: 'Konsumsi daya rendah, kipas berputar pelan menjaga suhu tetap sejuk.',
   },
@@ -444,9 +451,9 @@ export const POWER_WORKLOAD_PROFILES = [
     rpm: 1650,
     fanDuration: '0.95s',
     rails: [
-      { label: '+12V (CPU & GPU)', percent: 45, color: '#7D78E8' },
-      { label: '+5V (SSD & USB)', percent: 48, color: '#F79B59' },
-      { label: '+3.3V (Chipset Board)', percent: 38, color: '#38A779' },
+      { label: '+12V (CPU & GPU)', percent: 45, color: '#A6331B' },
+      { label: '+5V (SSD & USB)', percent: 48, color: '#C84B31' },
+      { label: '+3.3V (Chipset Board)', percent: 38, color: '#1E7E4C' },
     ],
     summary: 'Beban prosesor meningkat, suplai +12V naik dan RPM kipas menyesuaikan suhu.',
   },
@@ -459,9 +466,9 @@ export const POWER_WORKLOAD_PROFILES = [
     rpm: 2450,
     fanDuration: '0.45s',
     rails: [
-      { label: '+12V (CPU & GPU)', percent: 82, color: '#7D78E8' },
-      { label: '+5V (SSD & USB)', percent: 68, color: '#F79B59' },
-      { label: '+3.3V (Chipset Board)', percent: 56, color: '#38A779' },
+      { label: '+12V (CPU & GPU)', percent: 82, color: '#A6331B' },
+      { label: '+5V (SSD & USB)', percent: 68, color: '#C84B31' },
+      { label: '+3.3V (Chipset Board)', percent: 56, color: '#1E7E4C' },
     ],
     summary: 'Beban puncak aktif: kipas berputar cepat dan PSU menyalurkan daya tinggi stabil.',
   },
@@ -475,8 +482,8 @@ export const PC_COMPONENTS = [
     tag: 'PAPAN',
     slotLabel: 'Motherboard ATX',
     compatText: 'Mainboard ↔ ATX',
-    tintBg: '#E8F7F0',
-    accentColor: '#38A779',
+    tintBg: '#DDF6E8',
+    accentColor: '#1E7E4C',
     hint: 'Pasang Mainboard terlebih dahulu sebagai papan sirkuit utama tempat semua komponen terhubung.',
   },
   {
@@ -486,8 +493,8 @@ export const PC_COMPONENTS = [
     tag: 'PROSES',
     slotLabel: 'Soket Prosesor AM5',
     compatText: 'CPU ↔ Socket AM5',
-    tintBg: '#EEEEFC',
-    accentColor: '#7D78E8',
+    tintBg: '#FFE9E5',
+    accentColor: '#A6331B',
     hint: 'Sejajarkan tanda segitiga pada Processor dengan Soket Prosesor AM5 lalu turunkan perlahan.',
   },
   {
@@ -497,8 +504,8 @@ export const PC_COMPONENTS = [
     tag: 'MEMORI',
     slotLabel: 'DIMM A1 / A2',
     compatText: 'RAM ↔ Slot DDR5',
-    tintBg: '#FFF1E6',
-    accentColor: '#F79B59',
+    tintBg: '#FBE3DE',
+    accentColor: '#C84B31',
     hint: 'Cocokkan lekukan modul Memory DDR5 dengan slot DIMM A1 / A2 hingga klip pengunci berbunyi klik.',
   },
   {
@@ -508,8 +515,8 @@ export const PC_COMPONENTS = [
     tag: 'SIMPAN',
     slotLabel: 'Slot M.2 NVMe',
     compatText: 'SSD ↔ M.2 NVMe',
-    tintBg: '#EEEEFC',
-    accentColor: '#7D78E8',
+    tintBg: '#FFE9E5',
+    accentColor: '#A6331B',
     hint: 'Sisipkan SSD Storage ke slot M.2 NVMe jalur PCIe untuk kecepatan baca/tulis maksimal.',
   },
   {
@@ -519,8 +526,8 @@ export const PC_COMPONENTS = [
     tag: 'DAYA',
     slotLabel: 'Konektor 24-PIN ATX',
     compatText: 'PSU ↔ 24-PIN ATX',
-    tintBg: '#FFF1E6',
-    accentColor: '#F79B59',
+    tintBg: '#FBE3DE',
+    accentColor: '#C84B31',
     hint: 'Hubungkan kabel utama Power supply ke konektor 24-PIN agar seluruh sistem memperoleh aliran daya.',
   },
 ];

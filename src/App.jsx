@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import { CATEGORY_MODULES, PC_COMPONENTS } from './data/siskomData';
 import DashboardPage from './pages/DashboardPage';
@@ -41,7 +42,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F6F9] text-[#18191D]">
+    <div className="flex min-h-screen flex-col bg-[#FFF8F6] text-[#251916]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tabId) => setActiveTab(tabId)}
@@ -49,7 +50,7 @@ export default function App() {
         onStartLearning={() => handleOpenMateri(CATEGORY_MODULES[0].id)}
       />
 
-      <main>
+      <main className="flex-1">
         {activeTab === 'beranda' && (
           <DashboardPage
             modules={CATEGORY_MODULES}
@@ -91,6 +92,8 @@ export default function App() {
           />
         )}
       </main>
+
+      <Footer onSelectTab={(tabId) => setActiveTab(tabId)} />
     </div>
   );
 }

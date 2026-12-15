@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Tahap 3 — Proses Pengembangan Multimedia SIKOM</title>
+<style>
+  @page { size: A4; margin: 17mm 15mm 18mm; }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #251916;
+    background: #fff;
+  }
+
+  p { margin: 0 0 7pt; text-align: justify; }
+
+  .doc-header {
+    border-bottom: 3px solid #A6331B;
+    padding-bottom: 12pt;
+    margin-bottom: 16pt;
+  }
+  .doc-kicker {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 1.2pt;
+    text-transform: uppercase;
+    color: #A6331B;
+    margin-bottom: 4pt;
+  }
+  h1 {
+    font-size: 21pt;
+    line-height: 1.25;
+    margin: 0 0 6pt;
+    color: #1E2025;
+  }
+  .doc-subtitle {
+    font-size: 11pt;
+    color: #6E5E5A;
+    margin: 0;
+  }
+
+  .lead {
+    background: #FFF3EF;
+    border-left: 4px solid #A6331B;
+    padding: 9pt 12pt;
+    margin: 0 0 16pt;
+    font-size: 10pt;
+  }
+  .lead p { margin: 0; }
+
+  h2 {
+    font-size: 14pt;
+    color: #A6331B;
+    margin: 18pt 0 8pt;
+    padding-bottom: 4pt;
+    border-bottom: 1px solid #F0DBD7;
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #7D78E8;
+    margin: 12pt 0 6pt;
+    break-after: avoid;
+  }
+
+  ol, ul { margin: 4pt 0 8pt; padding-left: 18pt; }
+  li { margin-bottom: 4pt; text-align: justify; }
+  li::marker { color: #A6331B; font-weight: 700; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8pt 0 12pt;
+    font-size: 9.2pt;
+  }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th {
+    background: #A6331B;
+    color: #fff;
+    text-align: left;
+    font-weight: 700;
+    padding: 6pt 7pt;
+    border: 1px solid #8E2B18;
+  }
+  td {
+    padding: 5pt 7pt;
+    border: 1px solid #E6E0DE;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) td { background: #FFF8F6; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.8pt;
+    background: #F3F1F5;
+    color: #3B2D2A;
+    padding: 0.5pt 3pt;
+    border-radius: 3pt;
+    white-space: nowrap;
+  }
+
+  .note {
+    margin-top: 18pt;
+    padding: 9pt 12pt;
+    background: #F6F6F9;
+    border-left: 4px solid #7D78E8;
+    font-size: 9.5pt;
+  }
+  .note strong { color: #7D78E8; }
+
+  .flow {
+    margin: 8pt 0 4pt;
+    padding: 9pt 12pt;
+    background: #FFF8F6;
+    border: 1px solid #F0DBD7;
+    border-radius: 6pt;
+    font-weight: 600;
+    text-align: center;
+    font-size: 10pt;
+  }
+  .flow span { color: #A6331B; }
+</style>
+</head>
+<body>
+
+<header class="doc-header">
+  <div class="doc-kicker">MULMED · Media Pembelajaran Interaktif</div>
+  <h1>Tahap 3 — Proses Pengembangan Multimedia</h1>
+  <p class="doc-subtitle">Proyek SIKOM: Media Pembelajaran Interaktif Sistem Komputer</p>
+</header>
+
+<div class="lead">
+  <p>SIKOM dikembangkan sebagai media pembelajaran interaktif yang menggabungkan <strong>teks, grafis 2D, model 3D, animasi, dan simulasi</strong> dalam satu aplikasi web. Proses pengembangannya dibagi ke dalam pembagian peran, produksi aset, dan penggunaan tool.</p>
+</div>
+
+<h2>1. Pembagian Peran</h2>
+<p>Nama peran di bawah dapat diganti dengan nama anggota tim; pembagian ini mengikuti modul kerja yang benar-benar ada di proyek.</p>
+
+<table>
+  <thead>
+    <tr><th style="width:23%">Peran</th><th style="width:40%">Tanggung Jawab Utama</th><th>Hasil di Proyek</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Produser / Koordinator Proyek</strong></td>
+      <td>Menentukan ruang lingkup 4 halaman (Beranda, Materi, Simulasi, Game), mengatur alur navigasi dan state global, menyatukan semua bagian.</td>
+      <td><code>src/App.jsx</code> (state <code>activeTab</code>, <code>xp</code>, <code>installedParts</code>, progres)</td>
+    </tr>
+    <tr>
+      <td><strong>Desainer Instruksional / Penulis Materi</strong></td>
+      <td>Riset materi sistem komputer, menyusun materi, skenario, soal, dan narasi pembelajaran.</td>
+      <td><code>src/data/siskomData.js</code> (7 modul, 3 skenario IPOS, 3 preset siklus CPU, 3 profil daya, 10 soal kuis)</td>
+    </tr>
+    <tr>
+      <td><strong>Desainer UI/UX</strong></td>
+      <td>Sistem warna, tipografi, layout responsif bento, dan komponen antarmuka.</td>
+      <td><code>src/index.css</code>, <code>index.html</code>, komponen <code>Navbar</code>, <code>BentoCard</code>, <code>CategoryCard</code>, <code>ActionButton</code>, <code>Footer</code></td>
+    </tr>
+    <tr>
+      <td><strong>Developer Aset 3D</strong></td>
+      <td>Menyiapkan model PC, memetakan mesh ke komponen, mengatur kipas/RGB/<em>exploded view</em>, dan membangun viewer.</td>
+      <td><code>public/models/pc.glb</code>, <code>src/data/pcModelMapping.js</code>, <code>src/components/Pc3DViewer.jsx</code></td>
+    </tr>
+    <tr>
+      <td><strong>Front-end Developer</strong></td>
+      <td>Mengimplementasikan halaman dan logika interaksi: klik inspeksi, POST bertahap, play/pause/stop animasi, dan kuis.</td>
+      <td><code>src/pages/*</code>, <code>src/components/SimulationAnimationsLab.jsx</code></td>
+    </tr>
+    <tr>
+      <td><strong>QA / Tester</strong></td>
+      <td>Menguji alur belajar, responsivitas, kompatibilitas browser, serta memperbaiki bug.</td>
+      <td>Pengujian lewat <code>npm run dev</code> / <code>npm run preview</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Proses Pembuatan Aset</h2>
+
+<h3>a. Aset model 3D (aset utama)</h3>
+<ol>
+  <li><strong>Pemodelan &amp; ekspor</strong> — model rakitan PC disiapkan dalam format <strong>glTF biner (<code>.glb</code>)</strong> lalu disimpan di <code>public/models/pc.glb</code>.</li>
+  <li><strong>Pemetaan mesh</strong> — setiap bagian model memiliki nama mesh (mis. <code>Cube.079_TexturaComp_0</code>, <code>Gear.018_TexturaComp_0</code>). Nama-nama ini dipetakan ke komponen logis seperti <code>cpu</code>, <code>ram</code>, <code>ssd</code>, <code>psu</code>, <code>gpu</code>, <code>mainboard</code>, dan <code>case</code> melalui <code>resolveMeshPartId()</code> serta kumpulan <code>Set</code> di <code>pcModelMapping.js</code>.</li>
+  <li><strong>Metadata komponen</strong> — disusun <code>PART_META</code> berisi nama, spesifikasi, fungsi, jalur daya, warna aksen, dan offset untuk mode <em>exploded view</em>. Juga dibuat <code>FAN_MESH_CONFIG</code> untuk <strong>10 kipas</strong> (CPU, GPU, PSU, casing), <code>RGB_MODES</code>, dan <code>CAMERA_PRESETS</code>.</li>
+  <li><strong>Integrasi rendering</strong> — <code>GLTFLoader</code> memuat model ke dalam scene <strong>Three.js</strong>; disiapkan kamera perspektif, renderer WebGL dengan <em>shadow</em> dan <em>tone mapping</em>, pencahayaan studio + lampu RGB dinamis, lantai dan grid, serta <code>OrbitControls</code> untuk putar/zoom.</li>
+  <li><strong>Interaksi &amp; animasi</strong> — <code>Raycaster</code> dipakai untuk hover dan klik komponen (sekaligus tombol power). Aliran udara divisualkan dengan <strong>78 partikel</strong>, sedangkan aliran daya memakai kurva <code>CatmullRomCurve3</code> + <code>TubeGeometry</code> + bola yang bergerak. Animasi berjalan tiap frame via <code>requestAnimationFrame</code>, lengkap dengan mode <em>Bongkar 3D</em>, <em>X-Ray Casing</em>, dan pergantian preset kamera.</li>
+  <li><strong>Optimasi</strong> — saat komponen ditutup, geometry, material, dan tekstur di-<em>dispose</em>; <code>ResizeObserver</code> menjaga ukuran canvas tetap responsif.</li>
+</ol>
+
+<h3>b. Aset grafis 2D dan identitas visual</h3>
+<ul>
+  <li><strong>Logo/favicon</strong>: <code>src/assets/logo-siskom.jpg</code> dan <code>public/logo-siskom.jpg</code>.</li>
+  <li><strong>Ikon vektor</strong>: memakai pustaka <code>lucide-react</code> (Cpu, Fan, Zap, Thermometer, Power, Layers, dll.), sehingga tidak perlu menggambar ikon satu per satu.</li>
+  <li><strong>Tipografi</strong>: font <strong>Plus Jakarta Sans</strong> dari Google Fonts.</li>
+  <li><strong>Palet warna</strong>: terracotta (<code>#A6331B</code>), ungu (<code>#7D78E8</code>), hijau (<code>#1E7E4C</code>) dipakai konsisten lewat utility Tailwind.</li>
+  <li><strong>Komponen UI dibuat sekali lalu dipakai ulang</strong> di semua halaman agar tampilan konsisten.</li>
+</ul>
+
+<h3>c. Aset animasi dan simulasi 2D</h3>
+<ul>
+  <li>Animasi dibuat dengan <strong>CSS <code>@keyframes</code></strong> di <code>src/index.css</code>: <code>part-drop</code>, <code>slot-flash</code>, <code>power-glow</code>, <code>flow-move</code>, <code>node-pulse</code>, <code>power-wave</code>, <code>fan-spin</code>, dan <code>packet-slide</code>. Kelas seperti <code>.flow-live</code>, <code>.power-live</code>, dan <code>.fan-running</code> mengaktifkan efek ketika simulasi berjalan.</li>
+  <li>Urutan/langkah animasi dikendalikan oleh <strong>state React</strong> + <code>setTimeout</code>/<code>setInterval</code> di <code>SimulationAnimationsLab.jsx</code>, menghasilkan tiga laboratorium visual:
+    <ol>
+      <li><strong>Alur data IPOS</strong> — 3 skenario (ketik huruf “A”, putar audio, cetak tugas) dengan 4 tahap: Input → Proses → Output → Storage, lengkap dengan paket data biner dan pengatur kecepatan.</li>
+      <li><strong>Siklus CPU</strong> — Fetch → Decode → Execute → Store untuk 3 instruksi (<code>ADD 5+3</code>, <code>MUL 4×6</code>, <code>CMP 9&gt;4</code>) menampilkan register PC, IR, dan ACC.</li>
+      <li><strong>Daya &amp; termal</strong> — 3 profil beban (Idle, Belajar, Render 3D) yang mengubah watt, suhu, RPM kipas, dan jalur tegangan PSU.</li>
+    </ol>
+  </li>
+  <li>Setiap laboratorium dilengkapi kontrol <strong>Play / Jeda / Stop</strong>, sehingga animasi bisa dihentikan dan dilanjutkan kapan saja.</li>
+</ul>
+
+<h3>d. Aset konten edukatif</h3>
+<p>Materi tidak ditulis langsung di tampilan, melainkan disimpan sebagai <strong>data</strong> di <code>siskomData.js</code>: <code>CATEGORY_MODULES</code>, <code>IPOS_SCENARIOS</code>, <code>CPU_CYCLE_PRESETS</code>, <code>POWER_WORKLOAD_PROFILES</code>, <code>PC_COMPONENTS</code>, dan <code>QUIZ_QUESTIONS</code>. Dengan begitu, satu sumber data yang sama dipakai oleh halaman Materi, Simulasi, dan Game—mudah diperbarui tanpa mengubah komponen UI.</p>
+
+<h2>3. Tool yang Digunakan</h2>
+
+<table>
+  <thead>
+    <tr><th style="width:20%">Kategori</th><th style="width:38%">Tool</th><th>Fungsi di SIKOM</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Build &amp; dev server</td><td><strong>Vite 6</strong> + <code>@vitejs/plugin-react</code></td><td>Menjalankan aplikasi (<code>npm run dev</code>) dan membuat build produksi (<code>npm run build</code>), dengan <code>base: '/sikom/'</code>.</td></tr>
+    <tr><td>UI</td><td><strong>React 19</strong>, JSX, ES Module</td><td>Arsitektur berbasis komponen dan pengelolaan state interaktif.</td></tr>
+    <tr><td>Styling</td><td><strong>Tailwind CSS v4</strong> (<code>@tailwindcss/vite</code>) + CSS keyframes</td><td>Tampilan responsif, palet warna, dan animasi 2D.</td></tr>
+    <tr><td>Grafis 3D</td><td><strong>Three.js 0.187</strong> — <code>GLTFLoader</code>, <code>OrbitControls</code>, <code>RoomEnvironment</code>, <code>Raycaster</code>, <code>PMREMGenerator</code></td><td>Memuat, menerangi, menganimasikan, dan membuat model 3D bisa diklik.</td></tr>
+    <tr><td>Aset 3D</td><td><strong>Blender / tool ekspor glTF</strong></td><td>Menyiapkan dan mengekspor model PC menjadi <code>pc.glb</code> (tahap produksi aset).</td></tr>
+    <tr><td>Ikon</td><td><strong>lucide-react</strong></td><td>Pustaka ikon vektor ringan.</td></tr>
+    <tr><td>Font</td><td><strong>Google Fonts</strong> (Plus Jakarta Sans)</td><td>Tipografi antarmuka.</td></tr>
+    <tr><td>Kolaborasi</td><td><strong>Git &amp; GitHub</strong></td><td>Version control dan dokumentasi proyek.</td></tr>
+    <tr><td>Pengujian</td><td>Browser modern (Chrome/Edge/Firefox/Safari)</td><td>Uji coba interaksi, 3D, dan responsivitas.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Alur Proses Singkat</h2>
+<div class="flow">
+  Perencanaan <span>(scope &amp; alur halaman)</span> → Produksi aset <span>(3D, visual, animasi, konten)</span> → Integrasi <span>(komponen React + data + Three.js)</span> → Pengujian &amp; revisi → Build &amp; publish
+</div>
+
+<div class="note">
+  <p><strong>Catatan:</strong> <code>README.md</code> masih mendeskripsikan versi awal proyek (HTML/CSS/JS vanilla). Implementasi yang sekarang sudah bermigrasi ke <strong>React + Vite + Tailwind + Three.js</strong>, jadi sebaiknya laporan mengacu pada kondisi kode aktual.</p>
+</div>
+
+</body>
+</html>

@@ -4,11 +4,12 @@ export default function BentoCard({
   className = '',
 }) {
   const variantStyles = {
-    white: 'border border-[#E6E8EF] bg-white text-[#18191D] shadow-[0_8px_24px_rgba(24,25,29,0.04)]',
-    periwinkle: 'bg-[#7D78E8] text-white shadow-[0_14px_32px_rgba(125,120,232,0.22)]',
-    peach: 'bg-[#F79B59] text-[#18191D]',
-    peachTint: 'bg-[#FFF1E6] text-[#18191D]',
-    dark: 'bg-[#1E2025] text-white',
+    white: 'border border-[#F0DBD7] bg-white text-[#251916] shadow-[0_6px_22px_rgba(37,25,22,0.04)]',
+    periwinkle: 'bg-[#A6331B] text-white shadow-[0_14px_32px_rgba(166,51,27,0.22)]',
+    terracotta: 'bg-[#A6331B] text-white shadow-[0_14px_32px_rgba(166,51,27,0.22)]',
+    peach: 'border border-[#F0DBD7] bg-[#FBE3DE] text-[#251916]',
+    peachTint: 'border border-[#F0DBD7] bg-[#FFF0EE] text-[#251916]',
+    dark: 'bg-[#3B2D2A] text-white',
   };
 
   return (

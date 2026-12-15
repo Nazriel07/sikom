@@ -7,11 +7,12 @@ export default function ActionButton({
   type = 'button',
 }) {
   const variantStyles = {
-    dark: 'bg-[#1E2025] text-white hover:bg-[#2B2E36]',
-    peach: 'bg-[#F79B59] text-[#18191D] hover:brightness-105',
-    white: 'bg-white text-[#18191D] hover:bg-[#F6F6F9]',
-    outline: 'border border-[#E6E8EF] bg-white text-[#18191D] hover:bg-[#F6F6F9]',
-    periwinkle: 'bg-[#7D78E8] text-white hover:brightness-105',
+    dark: 'bg-[#291D1A] text-white hover:bg-[#3B2D2A]',
+    peach: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
+    primary: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
+    white: 'bg-white text-[#251916] hover:bg-[#FFF0EE]',
+    outline: 'border border-[#F0DBD7] bg-white text-[#251916] hover:bg-[#FFF0EE]',
+    periwinkle: 'bg-[#A6331B] text-white hover:bg-[#C84B31]',
   };
 
   const stateStyle = disabled
